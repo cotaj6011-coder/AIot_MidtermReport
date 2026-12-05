@@ -16,15 +16,17 @@
 | 簡報／資訊圖表／口試 | PPT 24 頁、A3 單頁 PDF／PNG、十題口試與三分鐘 Demo 流程已完成；見 [final/](final/README.md) |
 | 當次重驗／展示包 | 53 Python、2 前端 tests、build、8 個 replay 均符合預期；Source ZIP 乾淨解壓與全新 Windows Python 3.11 runtime 安裝／HTTP 驗證通過 |
 | 影片／紀錄 | [影片](final/video/ParkLens_Final_Presentation.mp4) **19:01.223**，24 頁＋4 段真實 Demo，全片解碼、字幕與抽幀驗證通過；[本次對話](final/logs/20261205_Codex對話匯出.md) 與 [紀錄彙整](final/logs/開發紀錄彙整.md) 已完成 |
-| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) 為 public／main；**本次提交／推送例外授權已取得，發布中，待遠端驗證**。Demo 已選 **Render 免費 Web Service**，準備部署，尚未宣稱發布成功 |
+| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) 的 **首批期末成果已推送並驗證（`6cc065e`）**。Render 免費設定及隔離 host／port 測試通過，Dashboard 停在登入頁，尚未部署；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
 
 [DESIGN.md](DESIGN.md) 說明目前實作；[PROGRESS.md](PROGRESS.md) 記錄交付狀態；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容，其中舊版 Planned／當時測試數不代表目前狀態。
 
-公開 GitHub 採 Source manifest 白名單；模型權重、完整 raw、logs 與影片不會隨本次提交公開推送。此文件中的相關產物連結是本機交付入口，不代表公開 Repository 含有這些檔案。
+公開 GitHub 已依 Source manifest 白名單推送；模型權重、完整 raw、logs 與影片未公開推送。此文件中的相關產物連結是本機交付入口，不代表公開 Repository 含有這些檔案。
 
 影片驗證範圍見 [VIDEO_VALIDATION.md](final/video/VIDEO_VALIDATION.md)：Demo 於 16:35.300 起；287 段字幕採逐句近似時間，非逐字對齊。Trace 畫面只顯示標題與第一步頂端，未宣稱完整呈現所有步驟；音訊已完整解碼與量測，未全片人工聽審。
 
 ## 交付包快速重播
+
+GitHub 訪客可使用 **Code → Download ZIP** 取得新副本，解壓並進入專案根目錄後，直接依 [部署說明第 2 步](final/deployment/README.md) 建立 venv、安裝 runtime、啟動 Demo；公開副本已含 `demo_data` 與 `dist`，不必另取得下列內部 Source ZIP。
 
 [Source ZIP](final/deployment/release/ParkLens_Final_Source_20261205.zip) 已附前端建置檔與兩來源固定快照；[Snapshots ZIP](final/deployment/release/ParkLens_Frozen_Snapshots_20261205.zip) 可獨立檢查資料。依 [部署說明](final/deployment/README.md) 解壓到新目錄再啟動，不在正式資料目錄執行展示初始化。此包只有兩筆來源觀測，不是全量訓練資料包。
 

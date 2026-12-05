@@ -4,6 +4,8 @@
 
 ## 老師快速啟動
 
+從公開 GitHub 使用 **Code → Download ZIP** 取得的新副本已含 `demo_data` 與 `dist`；解壓並進入專案根目錄後，可直接從下方第 2 步建立 venv、安裝 runtime、啟動 Demo，不必先取得未公開的 Source ZIP。
+
 1. 將 `ParkLens_Final_Source_20261205.zip` 解壓到**新目錄**，進入 `ParkLens_Final_Source`。
 2. 安裝 Python 3.11，在該目錄執行：
 
@@ -50,9 +52,9 @@ docker compose -f final/deployment/compose.yaml up --build
 
 Docker build 會下載官方 Node／Python image、npm 與 PyPI dependencies。現有環境沒有 Docker／Podman 引擎，**尚未驗證 container image build**。乾淨解壓與全新 venv 的成功項目都是 Windows Python 展示 runtime 與 HTTP 檢查，不是 Docker 測試。
 
-Compose 只發布至本機 `127.0.0.1:8000`。使用者已選定 **Render 免費 Web Service** 作為對外 Demo 目標，目前準備部署，尚未宣稱公開服務成功。需依實際 Render 服務網址設定與驗證外部訪問；本機 smoke 不代替雲端部署驗證。
+Compose 只發布至本機 `127.0.0.1:8000`。**Render 免費 Web Service 設定及隔離 host／port 測試已通過**，見 `render_validation.json`；Dashboard 目前停在登入頁，尚未建立／部署公開服務。後續需依實際服務網址驗證外部訪問，本機 smoke 不代替雲端部署證據。
 
-GitHub 已取得本次提交／推送至現有公開 `main` 的明確例外授權，發布中、待遠端驗證。公開內容採 Source manifest 白名單，不含模型權重、完整 raw、logs 或影片。
+GitHub 的**首批期末成果已推送至現有公開 `main` 並驗證（`6cc065e`）**。公開內容採 Source manifest 白名單，不含模型權重、完整 raw、logs 或影片；後續狀態見 [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md)。
 
 ## 內容與資料來源
 

@@ -155,4 +155,4 @@ Source ZIP 已通過乾淨解壓服務驗證，另於**全新、隔離的 Window
 
 四個模型與實驗產物的獨立 ZIP 已通過 registry、全部成員與內外 manifest／checksum 核對；不含全量重訓資料，見 [實驗交接](final/EXPERIMENT_HANDOVER.md)。新增成果集中 `final/`，完整狀態見 [交付清單](final/SUBMISSION_CHECKLIST.md)。
 
-本次已取得向現有公開 GitHub `main` 提交／推送的明確例外授權，**發布中，待遠端驗證**。公開內容採 Source manifest 白名單，不含模型、完整 raw、logs 或影片。對外 Demo 已選定 **Render 免費 Web Service**，目前準備部署；本機與新 venv 驗證不等於 Render 已發布。
+**首批期末成果已推送至公開 GitHub `main` 並驗證（`6cc065e`）**；公開內容採 Source manifest 白名單，不含模型、完整 raw、logs 或影片。**Render 免費 Web Service** 設定及隔離 host／port 測試已通過，Dashboard 目前停在登入頁，尚未建立／部署公開服務。後續狀態見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md)，不以本機測試代替公開部署證據。

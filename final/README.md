@@ -27,8 +27,8 @@
 
 [SUBMISSION_TEXT.txt](SUBMISSION_TEXT.txt) 已備妥作為平台貼上草稿，仍有對外連結待補，不代表已提交。
 
-GitHub 的**本次提交／推送例外授權已取得，發布中，待遠端驗證**；目標為現有公開 `main`，採 Source manifest 白名單，不公開推送模型、完整 raw、logs 或影片。上述相關連結仍是本機交付入口，不代表公開 Repository 含有檔案。
+GitHub 的**首批期末成果已推送並驗證（`6cc065e`）**；使用現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片。上述相關連結仍是本機交付入口，不代表公開 Repository 含有檔案。後續狀態見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md)。
 
-對外 Demo 已選 **Render 免費 Web Service**，準備部署，尚未宣稱發布成功。YouTube 尚未上傳。iLearning 的作業／課程入口皆導回公開課程資訊頁，需恢復能進入作業的登入狀態，尚未上傳；未看到登入窗，不能據此斷言帳號已過期。各項依實際網址、權限與提交紀錄完成。
+**Render 免費設定及隔離 host／port 測試通過**，Dashboard 目前停在登入頁，尚未建立／部署公開服務。YouTube 尚未上傳。iLearning 的作業／課程入口皆導回公開課程資訊頁，需恢復能進入作業的登入狀態，尚未上傳；未看到登入窗，不能據此斷言帳號已過期。各項依實際網址、權限與提交紀錄完成。
 
 目標 **12/16 前完成**，第 7 組 12/16 第三順位報告；課程最終期限 **12/26、不接受遲交、占 15%**。Final Handover 規格為 >20 頁 PPT、>10 分鐘影片；**24 頁 PPT 與 19:01.223 影片均已達數量門檻**。

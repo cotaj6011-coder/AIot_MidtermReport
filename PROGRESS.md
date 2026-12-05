@@ -23,8 +23,8 @@
 | 項目 | 現況 |
 |---|---|
 | 全量歷史交接 | 獨立權重包已完成；完整原始歷史／Parquet 的接收位置與取得權限仍未完成 |
-| GitHub | **本次例外授權已取得，發布中，待遠端驗證**；使用現有公開 `main` 與 Source manifest 白名單，不公開推送模型、完整 raw、logs 或影片 |
-| 對外 Demo | 已選定 **Render 免費 Web Service**，準備部署；仍需實際服務網址與外部存取驗證，不宣稱已發布 |
+| GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
+| 對外 Demo | **Render 免費設定及隔離 host／port 測試通過**；Dashboard 停在登入頁，尚未部署，尚無可交付 Demo URL |
 | YouTube | 影片已完成且超過 10 分鐘，尚未上傳；依可用帳號操作並驗證觀看權限 |
 | iLearning | 尚未上傳；作業 `/course/homework/77283` 與課程 `/course/46977` 皆導回 `/course/info/46977`。需恢復能進入作業的登入狀態；未見登入窗，不斷言登入已過期 |
 

@@ -19,7 +19,7 @@
 
 影片全片解碼、字幕與抽幀驗證已通過；本次真實 user／assistant 訊息匯出與開發紀錄彙整已完成，範圍明列且不含工具推理。所有正式入口見 [README](README.md)。
 
-GitHub remote：<https://github.com/cotaj6011-coder/AIot_MidtermReport>，已確認 public／main、帳號具 push／admin 權限。**本次提交／推送例外授權已取得，發布中，待遠端驗證**。採 Source manifest 白名單，模型、完整 raw、logs 與影片不公開推送；其本機交付連結不代表公開 Repository 含有檔案。
+GitHub remote：<https://github.com/cotaj6011-coder/AIot_MidtermReport>，**首批期末成果已推送至公開 `main` 並驗證（`6cc065e`）**。已依 Source manifest 白名單推送，模型、完整 raw、logs 與影片未公開；其本機交付連結不代表公開 Repository 含有檔案。後續發布狀態見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md)。
 
 ## Data and Model
 
@@ -70,8 +70,8 @@ Git 不含大型資料、權重、SQLite、raw 與 JSONL，不能單靠 Reposito
 
 ## 外部交付條件
 
-- GitHub commit／push：本次例外授權已取得，現有公開 `main` 發布中，待遠端內容驗證。
-- 公開 Demo：已選定 Render 免費 Web Service，準備部署；需實際服務網址與外部訪問驗證，尚未宣稱發布成功。
+- GitHub：首批期末成果已推送並驗證（`6cc065e`），後續記錄以 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) 為準。
+- 公開 Demo：Render 免費設定及隔離 host／port 測試已通過，Dashboard 停在登入頁，尚未建立／部署公開服務；後續仍需服務網址與外部訪問驗證。
 - YouTube：影片已完成，尚未上傳；依可用帳號操作並核對觀看權限。
 - iLearning：作業 `/course/homework/77283` 與課程 `/course/46977` 皆導回公開課程資訊 `/course/info/46977`，需恢復能進入作業的登入狀態；尚未上傳。未見登入窗，不斷言登入已過期。
 - 全量歷史資料：須確認實際交付位置與接收權限，展示 ZIP 不取代全量資料移交。

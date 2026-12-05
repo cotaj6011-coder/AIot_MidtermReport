@@ -37,8 +37,8 @@
 
 | 項目 | 實際缺口 | 完成條件 |
 |---|---|---|
-| GitHub | **本次例外授權已取得，發布中，待遠端驗證**；現有公開 `main` | Source manifest 白名單提交／推送後驗證遠端；不公開模型、完整 raw、logs 或影片 |
-| 對外 Demo site | 已選 **Render 免費 Web Service**，準備部署，尚未宣稱發布成功 | 完成部署後以實際服務網址驗證外部訪問與主要流程 |
+| GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main` | 已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) |
+| 對外 Demo site | **Render 免費設定及隔離 host／port 測試通過**；Dashboard 停在登入頁，尚未部署 | 登入後建立／部署服務，再以實際網址驗證外部訪問與主要流程 |
 | YouTube | 影片已完成且超過 10 分鐘，尚未上傳 | 以可用帳號上傳並核對觀看權限 |
 | iLearning | 作業 `/course/homework/77283` 與課程 `/course/46977` 皆導回 `/course/info/46977`，尚未上傳 | 恢復能進入作業的登入狀態，再填入連結與附件並保存提交紀錄；未見登入窗，不斷言登入已過期 |
 

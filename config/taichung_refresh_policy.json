@@ -1,0 +1,15 @@
+{
+  "freshness_minutes": 30,
+  "status_cache_ttl_seconds": 10,
+  "minimum_refresh_interval_seconds": 300,
+  "source_minimum_refresh_interval_seconds": {
+    "roadside": 600,
+    "offstreet": 3600
+  },
+  "maximum_requests_per_source_per_hour": 12,
+  "request_timeout_seconds": 30,
+  "maximum_retries": 2,
+  "single_flight_wait_seconds": 105,
+  "circuit_breaker_failure_threshold": 3,
+  "circuit_breaker_cooldown_seconds": 300
+}

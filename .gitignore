@@ -3,3 +3,37 @@ __pycache__/
 .pytest_cache/
 build/
 
+# Local source drops and large New Taipei artifacts
+/新北停車完整模型/
+/新北市路邊停車路段剩餘位歷史資料/
+data/historical/new_taipei_roadside/raw/
+data/historical/new_taipei_roadside/extracted/
+data/historical/new_taipei_roadside/processed/*.sqlite3
+data/historical/new_taipei_roadside/processed/*.partial
+models/**/*.joblib
+data/taichung_capture/raw/
+data/taichung_capture/logs/
+data/taichung_capture/alerts/
+data/taichung_capture/backups/
+data/taichung_capture/.capture.lock
+data/taichung_capture/*.sqlite3
+data/taichung_agent/logs/
+data/historical/new_taipei_roadside/processed/phase2/**/*.parquet
+data/historical/new_taipei_roadside/processed/phase2/**/*.duckdb
+data/historical/new_taipei_roadside/processed/phase2/**/*.sqlite3
+data/historical/new_taipei_roadside/processed/phase2/**/*.sqlite3-*
+data/historical/new_taipei_roadside/processed/phase2/**/.complete/
+data/historical/new_taipei_roadside/processed/phase2/smoke/
+data/historical/new_taipei_roadside/processed/phase2/duckdb_tmp/
+*.zip
+*.jsonl
+*.JSONL
+interval_predictions.csv
+
+.tools/
+.node-shasums.txt
+node-v*-win-x64.zip
+web/frontend/node_modules/
+web/frontend/dist/
+.playwright-mcp/
+/logs/

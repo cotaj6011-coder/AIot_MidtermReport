@@ -1,0 +1,15 @@
+{
+  "mode": "manual_or_user_configured_scheduler",
+  "background_service_created": false,
+  "recommended_interval_minutes": 10,
+  "source_intervals": {"roadside_minutes": 10, "offstreet_minutes": 1440},
+  "minimum_interval_minutes": 5,
+  "pilot_duration_hours": 24,
+  "maximum_requests_per_source_per_hour": 12,
+  "sources_per_run": "roadside every 10 minutes; offstreet once daily",
+  "request_timeout_seconds": 30,
+  "maximum_retries": 2,
+  "deduplication": "SHA-256 per source; duplicate event recorded without duplicate raw file",
+  "failure_record": "capture_events plus logs/capture.jsonl and alerts/alerts.jsonl",
+  "activation": "Explicitly configure Task Scheduler/cron to invoke the one-shot command; this repository does not create or start a schedule."
+}

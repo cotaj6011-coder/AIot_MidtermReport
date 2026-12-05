@@ -1,0 +1,39 @@
+{
+  "cadence": {
+    "status": "UNVERIFIED",
+    "planned_capture_minutes": 10,
+    "rule": "After at least 24 hours, use the median distinct source timestamp interval; do not assume the advertised cadence."
+  },
+  "completeness": {
+    "definition": "valid unique snapshots divided by expected snapshots from the verified empirical cadence",
+    "go_threshold": 0.9
+  },
+  "freshness": {
+    "definition": "ingested_at minus source_updated_at where the source timestamp exists",
+    "warning_minutes": 20,
+    "hard_stale_minutes": 30
+  },
+  "minimum_history": {
+    "continuous_weeks": 8,
+    "major_entities_coverage": 0.9
+  },
+  "ground_truth_pairing": {
+    "prediction_key": ["prediction_id", "source_type", "entity_key", "issued_at", "target_time", "horizon_minutes"],
+    "match_rule": "first valid observation for the same entity in [target_time-5min, target_time+10min]",
+    "missing_rule": "if no valid observation exists in the window, mark ground_truth_status=missing; never impute zero",
+    "audit_fields": ["prediction_payload_hash", "model_sha256", "feature_cutoff", "matched_observed_at", "raw_payload_path"]
+  },
+  "training_go_no_go": {
+    "go": [
+      "at least 8 continuous weeks",
+      "coverage >= 90% for the declared major-entity cohort",
+      "source timestamp and entity key contracts verified",
+      "all features reproducibly available at feature_cutoff",
+      "purged chronological split with target_time inside its split",
+      "MAE improves over Persistence by at least 5%",
+      "near-full recall >= 0.80 on a predeclared threshold",
+      "no unresolved severe quality alert"
+    ],
+    "no_go_action": "Use current-information/Persistence with uncertainty and abstention; do not claim a trained Taichung model."
+  }
+}

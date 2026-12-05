@@ -1,0 +1,72 @@
+{
+  "tested_at_utc": "2026-12-05T08:00:21.329449+00:00",
+  "successful": true,
+  "elapsed_seconds": 1.3349020001478493,
+  "environment": "Freshly extracted directory, actual HTTP server, existing validated Python environment; no dependency reinstall.",
+  "docker_engine_found": false,
+  "docker_image_build_tested": false,
+  "checks": {
+    "health": {
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "database": "ok",
+        "bind_policy": "localhost-only",
+        "admin_token_configured": false,
+        "prediction": {
+          "status": "DISABLED",
+          "evidence_class": "Unknown",
+          "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+        }
+      }
+    },
+    "frontend": {
+      "http_status": 200,
+      "contains_root_element": true
+    },
+    "operations": {
+      "http_status": 200,
+      "observations": {
+        "offstreet": 1,
+        "roadside": 1
+      }
+    },
+    "roadside_replay": {
+      "http_status": 200,
+      "status": "ok",
+      "recommendations": 5,
+      "mode": "OFFLINE_SNAPSHOT_REPLAY",
+      "future_prediction_disabled": true
+    },
+    "refresh_suppressed": {
+      "http_status": 200,
+      "sources": {
+        "roadside": {
+          "source": "roadside",
+          "fresh": false,
+          "capture_age_minutes": 164.01,
+          "captured_at": "2026-12-05T05:16:20.656591+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "content_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+          "action": "refresh_suppressed",
+          "reason": "hourly_rate_limit",
+          "network_request": false
+        },
+        "offstreet": {
+          "source": "offstreet",
+          "fresh": false,
+          "capture_age_minutes": 765.33,
+          "captured_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "content_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "action": "refresh_suppressed",
+          "reason": "hourly_rate_limit",
+          "network_request": false
+        }
+      }
+    },
+    "database_observations_after_queries": 2
+  }
+}

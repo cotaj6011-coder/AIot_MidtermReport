@@ -1,0 +1,103 @@
+{
+  "generated_at_taipei": "2026-12-05T13:38:28.148105+08:00",
+  "data_cutoff_taipei": "2026-12-05T13:21:00+08:00",
+  "files": [
+    {
+      "path": "data/historical/new_taipei_roadside/processed/data_quality_report.json",
+      "bytes": 81373,
+      "sha256": "200b0f9b97a58cd062816397f4d3ccab961d7aa8cc452092bb0c9d6ded1373b4"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/integration_manifest.json",
+      "bytes": 115221,
+      "sha256": "f52821a4841bd24400040d2f3451429af3c7a952c3e8537859e802fdfdc31c8d"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/source_inventory.json",
+      "bytes": 6814,
+      "sha256": "747dfa769faee7ca7da2aa7e918ca4fd1f422edf4726fd6af5116c35546f844e"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/phase2/feature_report.json",
+      "bytes": 334,
+      "sha256": "c48a56a3ac225022334bd05e63ee221cbdbe6ca62b8c9bbf1407380eeffa2eeb"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/phase2/training_report.json",
+      "bytes": 3013,
+      "sha256": "d7bc435ad733a2af6ad68acaac10c09b59145f2c2d336c591bdbdd6f5b7c9b50"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/phase2/model_metrics.csv",
+      "bytes": 2631573,
+      "sha256": "fc36c0359f5427a60676267500a2d4ff756b159c6b47b45129b7a9a5b03d9bba"
+    },
+    {
+      "path": "data/historical/new_taipei_roadside/processed/phase2/phase2_5_audit.json",
+      "bytes": 14349,
+      "sha256": "42f138666df01481c0444f3eb7e75ae98435d06406ee622f870828226afaa923"
+    },
+    {
+      "path": "models/new_taipei/phase2/model_registry.json",
+      "bytes": 503,
+      "sha256": "f6603e501534f8f848730098680db53245d77245e8cf2fc99378d7c854e300d4"
+    },
+    {
+      "path": "config/taichung_capture_pilot.json",
+      "bytes": 767,
+      "sha256": "d67a22794e6b74a8127d5afac1e465f293f543a75515c0a5c0d49677882a32ce"
+    },
+    {
+      "path": "config/taichung_quality_policy.json",
+      "bytes": 1763,
+      "sha256": "1a2addf25d115c72ef922946af233ef94da445a17a615e4c626a25ed5fd919d8"
+    },
+    {
+      "path": "data/taichung_capture/dataset_policy_evidence.json",
+      "bytes": 687,
+      "sha256": "5942bf18daac0f460150dd06f9e8592efcb85b99710ade1e0ec15e49b82ae9c6"
+    },
+    {
+      "path": "tools/final_evidence.py",
+      "bytes": 28216,
+      "sha256": "056c81888ffb47d4eba1b9e8545310f5062c64cfc5471e3262179e3af58baac4"
+    },
+    {
+      "path": "web/backend/app.py",
+      "bytes": 9454,
+      "sha256": "4571cc03aec53dabb61d3ed8190d04c1a945863f35e2fe32cec8f244839e3a5e"
+    },
+    {
+      "path": "src/agent/taichung_mvp.py",
+      "bytes": 14780,
+      "sha256": "70682a292f18d14361c6e2cc71710bdcb895a0c3988cbf05de82a0b6a2418713"
+    },
+    {
+      "path": "src/domain_rules/taichung_ranking.py",
+      "bytes": 1406,
+      "sha256": "37298a7432972033ca2b2b0eb19b551d96bb4f84e3e1e76af19e88230ce4b618"
+    },
+    {
+      "path": "tools/phase2_pipeline.py",
+      "bytes": 31657,
+      "sha256": "4fc473e07cfe097755a2d3efa6d4eacfe7719d99d53b8789703270e88353df3b"
+    }
+  ],
+  "dataset_policy": {
+    "checked_at": "2026-11-11T01:49:00+08:00",
+    "roadside": {
+      "dataset_page": "https://data.gov.tw/dataset/158166",
+      "published_update_frequency": "每10分",
+      "license": "政府資料開放授權條款-第1版",
+      "pricing": "免費"
+    },
+    "offstreet": {
+      "dataset_page": "https://data.gov.tw/dataset/83931",
+      "published_update_frequency": "每1月",
+      "license": "政府資料開放授權條款-第1版",
+      "pricing": "免費"
+    },
+    "interpretation": "Published dataset frequency is not a source_updated_at timestamp and does not prove content freshness. No explicit request quota was found on the dataset pages; conservative local limits remain mandatory."
+  },
+  "note": "Policy metadata is a prior recorded check, not a new web verification. Live SQLite uses one read transaction; no byte hash is assigned to a concurrently scheduled database. Latest replay payload hashes are verified separately."
+}

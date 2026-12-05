@@ -1,0 +1,9 @@
+﻿scenario,http_status,status,recommendations,elapsed_seconds,trace_steps,behavior_check_passed
+roadside_observed,200,ok,5,0.03166439989581704,8,True
+multiple_sources,200,ok,5,0.015191600192338228,11,True
+offstreet_current_replay_contract,200,no_candidates,0,0.003146899864077568,8,True
+unknown_budget_retained,200,ok,5,0.013967900071293116,8,True
+known_fee_required,200,no_candidates,0,0.029433800373226404,11,True
+empty_radius,200,no_candidates,0,0.013431800063699484,11,True
+invalid_radius,422,validation_error,0,0.0016768998466432095,0,True
+stale_snapshot_rejected,200,no_candidates,0,0.002754800021648407,8,True

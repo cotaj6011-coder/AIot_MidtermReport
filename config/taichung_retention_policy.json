@@ -1,0 +1,8 @@
+{
+  "observations": "retain indefinitely unless an approved archival migration exists",
+  "payloads_and_raw": "retain while referenced by payloads or observations",
+  "capture_events": "retain indefinitely for rate-limit and audit evidence",
+  "capture_log_days": 90,
+  "alert_log_days": 180,
+  "cleanup_mode": "dry-run by default; --apply is required"
+}

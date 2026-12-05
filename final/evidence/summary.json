@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "generated_at_taipei": "2026-12-05T13:38:28.148105+08:00",
+  "data_cutoff_taipei": "2026-12-05T13:21:00+08:00",
+  "scope": "Existing persisted data only; no external fetch, training, or data modification.",
+  "taichung_capture": {
+    "database": "data/taichung_capture/capture.sqlite3",
+    "connection_mode": "ro",
+    "transaction_consistent": true,
+    "quick_check": "ok",
+    "sources": {
+      "offstreet": {
+        "capture_events": 31,
+        "successful_events": 31,
+        "failed_events": 0,
+        "duplicate_events": 29,
+        "observations": 31,
+        "distinct_payloads": 2,
+        "qa_valid_observations": 31,
+        "qa_invalid_observations": 0,
+        "qa_invalid_observation_details": [],
+        "observation_record_occurrences": 44010,
+        "qa_valid_record_occurrences": 44010,
+        "distinct_payload_record_occurrences": 2849,
+        "raw_payload_bytes": 746683,
+        "first_observed_at_taipei": "2026-11-10T00:34:06.499068+08:00",
+        "last_success_at_taipei": "2026-12-05T03:15:01.292386+08:00",
+        "last_observed_at_taipei": "2026-12-05T03:15:01.292386+08:00",
+        "last_capture_age_minutes": 605.9784602333333,
+        "expected_interval_minutes": 1440,
+        "consecutive_failures": 0,
+        "capture_gap_status": "ON_SCHEDULE",
+        "latest_record_count": 1436,
+        "latest_quality": {
+          "valid": true,
+          "records": 1436,
+          "key_fields": [
+            "ID"
+          ],
+          "duplicate_keys": 0,
+          "unknown_status": 0,
+          "flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable"
+          ]
+        },
+        "all_payloads_quality_valid": true,
+        "source_timestamp_present_payloads": 0,
+        "source_freshness": "UNVERIFIED",
+        "missing_raw_file_count": 0,
+        "missing_raw_files": [],
+        "complete_calendar_days": 24,
+        "complete_day_slot_coverage": 1.0,
+        "selected_complete_day_window": {
+          "start": "2026-11-12",
+          "end": "2026-12-04",
+          "selection_basis": "Reporting window starts 2026-11-12 as specified for this final audit; all earlier days remain in CSV.",
+          "days": 23,
+          "occupied_time_slots": 23,
+          "qa_valid_time_slots": 23,
+          "expected_slots": 23,
+          "capture_slot_coverage": 1.0,
+          "qa_valid_slot_coverage": 1.0
+        },
+        "latest_payload": {
+          "path": "data/taichung_capture/raw/offstreet/2026/11/26/20261126T191502.315887Z_d3d4aea3e068.json",
+          "sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e"
+        }
+      },
+      "roadside": {
+        "capture_events": 3400,
+        "successful_events": 3389,
+        "failed_events": 11,
+        "duplicate_events": 51,
+        "observations": 3389,
+        "distinct_payloads": 3338,
+        "qa_valid_observations": 3381,
+        "qa_invalid_observations": 8,
+        "qa_invalid_observation_details": [
+          {
+            "observed_at_taipei": "2026-11-15T11:56:21.121172+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-11-25T07:26:21.175965+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-11-25T18:26:20.666440+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-11-25T23:16:20.915832+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-11-27T23:16:21.019868+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-12-02T16:26:20.538904+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-12-02T23:26:20.719306+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          },
+          {
+            "observed_at_taipei": "2026-12-05T01:16:21.106842+08:00",
+            "quality": {
+              "valid": false,
+              "records": 1,
+              "key_fields": [
+                "Section_ID",
+                "PS_ID"
+              ],
+              "duplicate_keys": 0,
+              "unknown_status": 1,
+              "flags": [
+                "missing_fields:PS_ID,Section_ID,status",
+                "unknown_status_values",
+                "source_timestamp_unavailable"
+              ]
+            }
+          }
+        ],
+        "observation_record_occurrences": 34384952,
+        "qa_valid_record_occurrences": 34384944,
+        "distinct_payload_record_occurrences": 33925825,
+        "raw_payload_bytes": 5190553700,
+        "first_observed_at_taipei": "2026-11-10T00:34:05.059927+08:00",
+        "last_success_at_taipei": "2026-12-05T13:16:20.656591+08:00",
+        "last_observed_at_taipei": "2026-12-05T13:16:20.656591+08:00",
+        "last_capture_age_minutes": 4.655723483333333,
+        "expected_interval_minutes": 10,
+        "consecutive_failures": 0,
+        "capture_gap_status": "ON_SCHEDULE",
+        "latest_record_count": 10186,
+        "latest_quality": {
+          "valid": true,
+          "records": 10186,
+          "key_fields": [
+            "Section_ID",
+            "PS_ID"
+          ],
+          "duplicate_keys": 0,
+          "unknown_status": 0,
+          "flags": [
+            "source_timestamp_unavailable"
+          ]
+        },
+        "all_payloads_quality_valid": false,
+        "source_timestamp_present_payloads": 0,
+        "source_freshness": "UNVERIFIED",
+        "missing_raw_file_count": 0,
+        "missing_raw_files": [],
+        "complete_calendar_days": 24,
+        "complete_day_slot_coverage": 0.9560185185185185,
+        "selected_complete_day_window": {
+          "start": "2026-11-12",
+          "end": "2026-12-04",
+          "selection_basis": "Reporting window starts 2026-11-12 as specified for this final audit; all earlier days remain in CSV.",
+          "days": 23,
+          "occupied_time_slots": 3300,
+          "qa_valid_time_slots": 3293,
+          "expected_slots": 3312,
+          "capture_slot_coverage": 0.9963768115942029,
+          "qa_valid_slot_coverage": 0.9942632850241546
+        },
+        "latest_payload": {
+          "path": "data/taichung_capture/raw/roadside/2026/12/05/20261205T051621.813351Z_f7125bbfc1c8.json",
+          "sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2"
+        }
+      }
+    },
+    "counting_contract": "An observation is one successful source response, not one parking space. Record occurrences repeat entities across captures; they are not unique spaces. Distinct payloads remove identical JSON content only.",
+    "coverage_contract": "Local calendar-day capture-slot coverage: at least one persisted observation per 10-minute roadside slot or daily offstreet slot. Current day includes elapsed partial slot; first/current boundary days excluded from complete-day aggregate. This is scheduler capture coverage, not entity coverage, source freshness, or SLA."
+  },
+  "new_taipei_experiment": {
+    "raw_jsonl_files": 363,
+    "raw_record_occurrences": 61550068,
+    "raw_bytes": 25985581936,
+    "invalid_json": 0,
+    "first_source_time_taipei": "2025-05-02T15:31:35+08:00",
+    "last_source_time_taipei": "2026-11-02T23:53:40+08:00",
+    "features": {
+      "rows": 43384609,
+      "first_time": "2025-05-02T15:30:00",
+      "last_target": "2026-11-02T23:30:00",
+      "entities": 2144,
+      "missing_lag_30": 1664689,
+      "missing_historical": 1090200,
+      "regularized_rows": 51205980,
+      "valid_observation_rows": 23939068,
+      "missing_observation_rows": 27266912,
+      "elapsed_seconds": 149.743
+    },
+    "training": {
+      "data_scope": {
+        "rows": 43384609,
+        "first_time": "2025-05-02T15:30:00",
+        "last_time": "2026-11-02T23:00:00",
+        "train_end": "2026-06-01T01:30:00",
+        "validation_end": "2026-07-31T06:30:00",
+        "train_rows": 25072871,
+        "validation_rows": 9132803,
+        "test_rows": 9178935
+      },
+      "features": [
+        "available_spaces",
+        "total_spaces",
+        "lag_30",
+        "lag_60",
+        "lag_1d",
+        "lag_7d",
+        "historical_mean",
+        "historical_median",
+        "rolling_1d_mean",
+        "slot_sin",
+        "slot_cos",
+        "weekday_sin",
+        "weekday_cos",
+        "month_sin",
+        "month_cos",
+        "weekend",
+        "horizon_minutes"
+      ],
+      "target": "remaining available spaces at exact +30/+60 minutes",
+      "split": "global chronological 60/20/20; all models share the same test rows",
+      "fit_seconds": {
+        "random_forest_30": 60.33878029999323,
+        "hist_gradient_boosting_30": 67.77329909987748,
+        "random_forest_60": 56.2721373999957,
+        "hist_gradient_boosting_60": 114.86168679990806
+      },
+      "random_forest_sampling": "standard full-size bootstrap per tree from the complete training split",
+      "overall_metrics": [
+        {
+          "model": "persistence",
+          "scope": "overall",
+          "group": "all",
+          "n": 9178935,
+          "absolute_error_sum": 2999282.0,
+          "squared_error_sum": 15396552.0,
+          "mae": 0.32675708020592803,
+          "rmse": 1.2951366381991354,
+          "inference_seconds": 0.008372100070118904
+        },
+        {
+          "model": "random_forest",
+          "scope": "overall",
+          "group": "all",
+          "n": 9178935,
+          "absolute_error_sum": 3696076.362994421,
+          "squared_error_sum": 14504747.52817335,
+          "mae": 0.40266941240943754,
+          "rmse": 1.2570684879565057,
+          "inference_seconds": 0.7136518000625074
+        },
+        {
+          "model": "hist_gradient_boosting",
+          "scope": "overall",
+          "group": "all",
+          "n": 9178935,
+          "absolute_error_sum": 4934037.576372016,
+          "squared_error_sum": 41576058.003544606,
+          "mae": 0.5375392217476228,
+          "rmse": 2.1282640426989934,
+          "inference_seconds": 14.224590199999511
+        },
+        {
+          "model": "historical_mean",
+          "scope": "overall",
+          "group": "all",
+          "n": 9178935,
+          "absolute_error_sum": 23628577.936861463,
+          "squared_error_sum": 432434652.9411113,
+          "mae": 2.574217808151105,
+          "rmse": 6.863791729799761,
+          "inference_seconds": 0.10315719991922379
+        },
+        {
+          "model": "historical_median",
+          "scope": "overall",
+          "group": "all",
+          "n": 9178935,
+          "absolute_error_sum": 23948575.0,
+          "squared_error_sum": 681113469.0,
+          "mae": 2.6090799204918653,
+          "rmse": 8.614172950702994,
+          "inference_seconds": 0.1010406999848783
+        }
+      ],
+      "best_model_by_mae": "persistence",
+      "baseline_inference_seconds": {
+        "persistence": 0.008372100070118904,
+        "historical_mean": 0.10315719991922379,
+        "historical_median": 0.1010406999848783
+      }
+    },
+    "invariants": {
+      "non_future_targets": 0,
+      "wrong_horizon_rows": 0,
+      "duplicate_sample_keys": 0,
+      "train_labels_crossing_train_boundary": 4966,
+      "validation_labels_crossing_validation_boundary": 5047
+    },
+    "zero_change_ratio": {
+      "30": 0.853507253495934,
+      "60": 0.8075019291882287
+    },
+    "test_period_observation_coverage": {
+      "regular_grid_rows": 9220933,
+      "valid_rows": 5003088,
+      "missing_rows": 4217845,
+      "valid_ratio": 0.5425793680531027,
+      "evaluation_is_conditional_on_exact_future_observation": true
+    },
+    "time_gaps": {
+      "gaps_over_30_minutes": 1760694,
+      "maximum_gap": "78 days, 5:00:00",
+      "gaps_at_least_7_days": 9580,
+      "gaps_at_least_30_days": 5893,
+      "known_source_breaks": [
+        "202511 empty",
+        "202512 invalid ZIP",
+        "202608 absent"
+      ]
+    },
+    "credibility_decision": {
+      "phase2_offline_comparison": "CONDITIONALLY_TRUSTWORTHY",
+      "production_model": "NOT_READY",
+      "reasons": [
+        "targets and horizons are exact and all model features are available by prediction time",
+        "test period is strictly after all training labels; no target leakage into test was found",
+        "small numbers of labels cross the nominal train/validation and validation/test cutoff and should be purged in the next run",
+        "evaluation includes only rows with exact future observations, so missingness can bias the evaluated population",
+        "high zero-change prevalence favors Persistence and aggregate metrics must not be read alone"
+      ]
+    },
+    "reporting_limitations": [
+      "New Taipei offline experiment; not evidence of Taichung predictive performance.",
+      "Persistence has the best overall MAE; Random Forest only improves RMSE.",
+      "Evaluation requires an exact future bucket observation, so results are conditional on observed pairs.",
+      "Train/validation labels cross nominal split boundaries; reserved validation was not used for fitting/tuning. No claim of a purged training split is made.",
+      "Bucket timestamps are floored and each bucket retains its last observation. Horizons refer to next one/two 30-minute buckets, not a validated real-time observed_at cutoff and exact arrival horizon.",
+      "Supervised samples, regularized grid rows, and raw observations are alternative/derived representations; do not add counts.",
+      "Existing model metrics and audit files are preserved; no retraining or fresh model performance run was performed."
+    ]
+  }
+}

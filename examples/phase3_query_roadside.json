@@ -1,0 +1,11 @@
+{
+  "destination": {
+    "label": "API 路邊樣本座標",
+    "lat": 24.142631,
+    "lng": 120.679689
+  },
+  "radius_km": 0.6,
+  "parking_type": "roadside",
+  "max_walk_km": 0.5,
+  "top_k": 3
+}

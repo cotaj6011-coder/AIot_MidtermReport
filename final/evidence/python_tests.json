@@ -1,0 +1,11 @@
+{
+  "started_at_taipei": "2026-12-05T13:36:26.075183+08:00",
+  "elapsed_seconds": 4.55372460000217,
+  "command_equivalent": "python -m unittest discover -s tests -v",
+  "tests_run": 53,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "guard": "Production capture DB forced mode=ro; API decision log redirected to final/evidence. Existing test code unchanged; temporary fixture databases keep their normal behavior."
+}

@@ -1,0 +1,241 @@
+{
+  "started_at_utc": "2026-12-05T08:01:47.857141+00:00",
+  "successful": true,
+  "test_directory": "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_fresh_20261205_py311",
+  "test_directory_retained": true,
+  "test_scope": "Fresh Windows Python 3.11 runtime dependencies and fixed-snapshot HTTP service; no Docker, training or live capture",
+  "base_python": "C:\\Users\\Justin\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "base_python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "installation": {
+    "command": [
+      "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_fresh_20261205_py311\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "--isolated",
+      "install",
+      "--disable-pip-version-check",
+      "--no-input",
+      "--no-cache-dir",
+      "--index-url",
+      "https://pypi.org/simple",
+      "-r",
+      "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_fresh_20261205_py311\\extracted\\ParkLens_Final_Source\\final\\deployment\\requirements-runtime.txt"
+    ],
+    "log": "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_fresh_20261205_py311\\pip_install.log",
+    "exit_code": 0,
+    "pip_check_passed": true
+  },
+  "checks": {
+    "health": {
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "database": "ok",
+        "bind_policy": "localhost-only",
+        "admin_token_configured": false,
+        "prediction": {
+          "status": "DISABLED",
+          "evidence_class": "Unknown",
+          "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+        }
+      }
+    },
+    "database_before_queries": {
+      "observations": 2,
+      "payloads": 2,
+      "capture_events": 2
+    },
+    "homepage": {
+      "http_status": 200,
+      "root_element": true
+    },
+    "frontend_asset": {
+      "path": "/assets/index-BacO9vuM.js",
+      "http_status": 200,
+      "bytes": 361903
+    },
+    "observations_by_source": {
+      "offstreet": 1,
+      "roadside": 1
+    },
+    "roadside_replay": {
+      "http_status": 200,
+      "status": "ok",
+      "mode": "OFFLINE_SNAPSHOT_REPLAY",
+      "recommendations": 5,
+      "future_prediction_disabled": true
+    },
+    "refresh_suppressed": {
+      "http_status": 200,
+      "sources": {
+        "roadside": {
+          "source": "roadside",
+          "fresh": false,
+          "capture_age_minutes": 165.84,
+          "captured_at": "2026-12-05T05:16:20.656591+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "content_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+          "action": "refresh_suppressed",
+          "reason": "hourly_rate_limit",
+          "network_request": false
+        },
+        "offstreet": {
+          "source": "offstreet",
+          "fresh": false,
+          "capture_age_minutes": 767.16,
+          "captured_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "content_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "action": "refresh_suppressed",
+          "reason": "hourly_rate_limit",
+          "network_request": false
+        }
+      }
+    },
+    "database_after_queries": {
+      "observations": 2,
+      "payloads": 2,
+      "capture_events": 2
+    }
+  },
+  "helper_stopped": true,
+  "source_zip_sha256": "b1b852c3f2cac655d4e59d8cbb46cf2e0e6fa74b19312728eb561c4728267a86",
+  "source_zip_bytes": 6036203,
+  "requirements_sha256": "3af6b12f69abbef210ab780d4eab75e7f809aa206a9299c8ca1911b7d23825ae",
+  "runtime_file_hashes": {
+    "config/phase4_service.env.example": "f9c753565f6897eef5c25f2477318ad968801ffa6722185bdd97478963f83246",
+    "config/taichung_capture_pilot.json": "d67a22794e6b74a8127d5afac1e465f293f543a75515c0a5c0d49677882a32ce",
+    "config/taichung_quality_policy.json": "1a2addf25d115c72ef922946af233ef94da445a17a615e4c626a25ed5fd919d8",
+    "config/taichung_refresh_policy.json": "fec074652658d5e39bd2ab8658aa42f8bed1f1ca1910c06de869ae843e8dbbf4",
+    "config/taichung_retention_policy.json": "28d971414c51fed7b161ea62a21943c4a656096ad0d4a8be1efdd66219b57a65",
+    "config/taichung_sources.json": "dd605fdaec57825f14e9f7affcd946a698ad718c58174c6b0c1bd05e4b0a8b9f",
+    "final/deployment/initialize_demo.py": "52ee67a7c753af0df5a74585b01b15b45058a07a40dba8cb9f6fc3b0eb4bed93",
+    "final/deployment/requirements-runtime.txt": "3af6b12f69abbef210ab780d4eab75e7f809aa206a9299c8ca1911b7d23825ae",
+    "final/deployment/start_demo.py": "406d7a2d58d4d0353a62cac72926712314b99aa984dc88318cfe444ffecbf065",
+    "src/__init__.py": "70dde108ca2b4b92aa0e2857960ab68d151ad6ecfd19d1d450cca7b457c18bce",
+    "src/agent/__init__.py": "fde68707938c69ac5ee818ac4de65bd7ae32f33978647f46baa2fd2da563c375",
+    "src/agent/orchestrator.py": "8d382762642c43bc40fac4d51e0a4ce8ade9b6804ea23fe092b5c2dcf1105a8a",
+    "src/agent/taichung_mvp.py": "70682a292f18d14361c6e2cc71710bdcb895a0c3988cbf05de82a0b6a2418713",
+    "src/connectors/__init__.py": "6dc3583c0fbf2694832142bd8becec8b31780a6304056c2fe669506a91b5e1b4",
+    "src/connectors/http_json.py": "bf2598ed7a605b4cdf829ecad5afea233bedd236b1f852d67f8959b00a4c09b2",
+    "src/connectors/taichung_snapshot.py": "b9398e5c8f734d0ac9a7a92388e649c78934e24e02def4cc4d21b87dd61cfc76",
+    "src/domain_rules/__init__.py": "85cd0f7e0aee6096bdbf30d512feb68a32fc0286c18c99057ebb1e24dea4c78d",
+    "src/domain_rules/ranking.py": "cab6a9fcd3f03e596bab0ab3afeb6ad007477dd4a200a3bb50092acf0ab5f4d2",
+    "src/domain_rules/taichung_ranking.py": "37298a7432972033ca2b2b0eb19b551d96bb4f84e3e1e76af19e88230ce4b618",
+    "src/prediction/__init__.py": "b30ad1e528fbf7dff4a74f11223e002bc007db5674e4c015c1764c382f71075c",
+    "src/prediction/baseline.py": "1b2b41649c6cd8f3e6d4d014695f8323942251cb57757334f2357d7810a39711",
+    "src/preprocessing/__init__.py": "3fbd090f733dd88e95c6b05f60198066dda3ab130ed24a147d44cb88fc53b3e1",
+    "src/preprocessing/quality.py": "730d195a58983c29b37e3536744f0dfe9f293f2100c87c2e215a6b04403425f7",
+    "src/services/__init__.py": "de06f41a904bc9a38be8415237a243452f06af83cc503e93265907439ca97dde",
+    "src/services/taichung_refresh.py": "07bf5ab1f8010346d8779346a7bf010c9b0b78739d03da5aeab2fd912ab3fc71",
+    "src/storage/__init__.py": "caa18b3caef0b18b6508fc00650852112d7fdeeb47e01e8a7a9a8239861ae9ce",
+    "src/storage/taichung_sqlite.py": "24d9ae8bab29699fa1833a79798344c247a6d17b1a83e2b1c0d3c6979de6532f",
+    "tools/capture_taichung.py": "820d5feb630337c8856e6553c9eadb831944f3c5ddb2bcb998696663f3caa2e4",
+    "web/backend/__init__.py": "22503c82e29c7a2a9eeb7e7b5b7f1c21b82de2415d3360c025d1ea055c94b8dd",
+    "web/backend/app.py": "4571cc03aec53dabb61d3ed8190d04c1a945863f35e2fe32cec8f244839e3a5e",
+    "web/frontend/dist/assets/index-BacO9vuM.js": "c8f0690e09b321dd06e1f9dbfd8542b20b567b051ae8961b21443c17ef968fb7",
+    "web/frontend/dist/assets/index-DzVWLZZf.css": "c3bf5902ccedbaa79e439738950397bac6c0c9c1df605fd27b3d206e0d013b2e",
+    "web/frontend/dist/index.html": "8a2d8fb2e5510ba5b75e5f515a1a1f7adfc1f08c627337639613960cf56e5ac8"
+  },
+  "venv_isolated": true,
+  "initial_packages": [
+    {
+      "name": "pip",
+      "version": "24.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "65.5.0"
+    }
+  ],
+  "installed_packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.121.3"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "name": "pip",
+      "version": "24.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.3"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.4"
+    },
+    {
+      "name": "setuptools",
+      "version": "65.5.0"
+    },
+    {
+      "name": "starlette",
+      "version": "0.50.0"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.38.0"
+    }
+  ],
+  "service": {
+    "host": "127.0.0.1",
+    "port": 7573,
+    "python": "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_fresh_20261205_py311\\.venv\\Scripts\\python.exe",
+    "pid": 15012
+  },
+  "finished_at_utc": "2026-12-05T08:02:10.930640+00:00",
+  "latest_release_runtime_comparison": {
+    "latest_source_zip_sha256": "b1b852c3f2cac655d4e59d8cbb46cf2e0e6fa74b19312728eb561c4728267a86",
+    "latest_source_zip_bytes": 6036203,
+    "compared_runtime_files": 33,
+    "runtime_differences": [],
+    "runtime_identical": true
+  }
+}

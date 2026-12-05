@@ -30,3 +30,16 @@ python tools/analyze_uci.py
 
 結果：35,717 列、30 場站、4 欄、0 空白儲存格、216 筆完全重複；日期 2016-10-04 至 2016-12-19，各場站 88–1,312 列。間隔不規則並含跨夜缺口。完整結果位於 `uci_quality_report.json`。UCI 只用於原型、QA 與方法驗證，不能當作臺中模型效果證據。
 
+## 新北市路邊停車路段歷史
+
+- 目標路徑：`historical/new_taipei_roadside/`。
+- `raw/`：原始 ZIP 的驗證副本；原來源資料夾不刪除。
+- `extracted/`：安全解壓 JSONL，以月份與日期命名。
+- `processed/`：來源 inventory、續作 manifest、資料品質與模型相容性報告。
+- Schema 以實際 JSONL 為準，不與臺中路邊單格 schema 合併。
+- 大型 ZIP、JSONL、SQLite 指紋庫與模型權重均由 `.gitignore` 排除。
+
+來源完整性目前已知：`202608` 缺失、`202511` 空月、`202512` 無效 ZIP。有效月份不得推論為連續完整的 202505–202611 訓練期間。
+
+Phase 2 產物位於 `processed/phase2/`：全量輸入 61,550,068 筆，建立 51,205,980 列 30 分鐘規則網格（23,939,068 有效、27,266,912 缺失）及 43,384,609 筆 30／60 分鐘監督式樣本。Parquet 由 `.gitignore` 排除；可提交的 JSON／CSV 報告保存計數、識別決策與模型結果。詳見 `PHASE2_REPORT.md`。
+

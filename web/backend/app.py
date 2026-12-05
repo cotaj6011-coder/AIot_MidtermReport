@@ -1,0 +1,225 @@
+from __future__ import annotations
+
+import json
+import hmac
+import os
+import sqlite3
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import httpx
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from src.agent.taichung_mvp import TaichungInformationAgent, ToolSpec
+from src.connectors.taichung_snapshot import TaichungSnapshotConnector
+from tools.monitor_taichung import build_status
+from src.services.taichung_refresh import TaichungRefreshCoordinator
+
+ROOT = Path(__file__).resolve().parents[2]
+DATABASE = ROOT / "data/taichung_capture/capture.sqlite3"
+DIST = ROOT / "web/frontend/dist"
+POLICY = json.loads((ROOT / "config/taichung_quality_policy.json").read_text(encoding="utf-8"))
+HARD_STALE_MINUTES = int(POLICY["freshness"]["hard_stale_minutes"])
+REFRESH_COORDINATOR = TaichungRefreshCoordinator.from_project(ROOT)
+ALLOWED_ORIGINS = [value.strip() for value in os.getenv(
+    "TAICHUNG_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+).split(",") if value.strip()]
+ALLOWED_HOSTS = [value.strip() for value in os.getenv(
+    "TAICHUNG_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver"
+).split(",") if value.strip()]
+
+
+class Destination(BaseModel):
+    label: str = Field(min_length=1, max_length=160)
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+
+
+class AgentQuery(BaseModel):
+    destination: Destination
+    radius_km: float = Field(default=1.0, gt=0, le=10)
+    parking_type: str = Field(default="any", pattern="^(any|roadside|offstreet)$")
+    max_budget: float | None = Field(default=None, ge=0)
+    max_walk_km: float | None = Field(default=None, gt=0, le=10)
+    top_k: int = Field(default=8, ge=1, le=20)
+    require_known_fee: bool = False
+    replay_at_snapshot: bool = False
+    refresh_if_stale: bool = True
+
+
+class RefreshRequest(BaseModel):
+    source: str = Field(default="all", pattern="^(all|roadside|offstreet)$")
+
+
+def _registry(connector: TaichungSnapshotConnector | None = None) -> dict[str, ToolSpec]:
+    connector = connector or TaichungSnapshotConnector(ROOT, DATABASE)
+    return {
+        "taichung_roadside_snapshot": ToolSpec(
+            "taichung_roadside_snapshot", "roadside", "verified persisted roadside snapshot",
+            lambda: connector.fetch("roadside"),
+        ),
+        "taichung_offstreet_snapshot": ToolSpec(
+            "taichung_offstreet_snapshot", "offstreet", "verified persisted offstreet snapshot",
+            lambda: connector.fetch("offstreet"),
+        ),
+    }
+
+
+def _snapshot_replay_time() -> datetime:
+    connector = TaichungSnapshotConnector(ROOT, DATABASE)
+    observed = [connector.fetch(source).observed_at for source in ("roadside", "offstreet")]
+    return max(observed).astimezone(timezone.utc)
+
+
+def _rejection_reasons(trace: list[dict]) -> list[dict]:
+    reasons = []
+    for entry in trace:
+        if entry.get("stage") == "quality_gate" and entry.get("status") == "reject":
+            reasons.append({"scope": entry.get("source"), "reason": entry.get("reason")})
+        elif entry.get("stage") == "tool_result" and entry.get("status") == "error":
+            reasons.append({"scope": entry.get("tool"), "reason": entry.get("error")})
+        elif entry.get("stage") == "human_in_the_loop":
+            reasons.append({"scope": "query", "reason": entry.get("reason")})
+    return reasons
+
+
+def _quality_payload(now: datetime | None = None) -> dict:
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    status = build_status(DATABASE)
+    con = sqlite3.connect(DATABASE)
+    try:
+        failed = con.execute("SELECT count(*) FROM capture_events WHERE success=0").fetchone()[0]
+    finally:
+        con.close()
+    for source in status["sources"].values():
+        observed = datetime.fromisoformat(source["latest_observed_at"]).astimezone(timezone.utc)
+        age = max(0.0, (now - observed).total_seconds() / 60)
+        source["capture_age_minutes"] = round(age, 1)
+        source["capture_freshness"] = "STALE" if age > HARD_STALE_MINUTES else "CURRENT_CAPTURE"
+        source["source_freshness"] = "UNVERIFIED"
+    status["failed_capture_events"] = failed
+    status["freshness_threshold_minutes"] = HARD_STALE_MINUTES
+    status["limitations"] = [
+        "來源更新時間缺失，來源 freshness 未驗證。",
+        "頁面載入時間不是資料來源更新時間。",
+        "Observed 快照不代表抵達時仍有車位。",
+    ]
+    return status
+
+
+app = FastAPI(title="臺中停車資訊型 Domain AI Agent API", version="4.0.0")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+
+def require_local_admin(request: Request, x_admin_token: str | None = Header(default=None)) -> None:
+    client = request.client.host if request.client else ""
+    if client not in {"127.0.0.1", "::1", "testclient"}:
+        raise HTTPException(status_code=403, detail="management endpoint is localhost-only")
+    configured = os.getenv("TAICHUNG_ADMIN_TOKEN")
+    if configured and (x_admin_token is None or not hmac.compare_digest(configured, x_admin_token)):
+        raise HTTPException(status_code=401, detail="invalid management token")
+
+
+@app.get("/api/health")
+def health() -> dict:
+    try:
+        con = sqlite3.connect(DATABASE)
+        database = con.execute("PRAGMA quick_check").fetchone()[0]
+        con.close()
+    except sqlite3.Error:
+        database = "unavailable"
+    return {"status": "ok" if database == "ok" else "degraded", "database": database,
+            "bind_policy": "localhost-only", "admin_token_configured": bool(os.getenv("TAICHUNG_ADMIN_TOKEN")),
+            "prediction": TaichungInformationAgent.prediction_interface()}
+
+
+@app.get("/api/quality")
+def quality() -> dict:
+    try:
+        return _quality_payload()
+    except (OSError, sqlite3.Error) as error:
+        raise HTTPException(status_code=503, detail=f"quality data unavailable: {type(error).__name__}") from error
+
+
+@app.get("/api/operations/status")
+def operations_status() -> dict:
+    try:
+        status = _quality_payload()
+        status["operations"]["service_health"] = "HEALTHY"
+        status["operations"]["bind_policy"] = "localhost-only"
+        return status
+    except (OSError, sqlite3.Error) as error:
+        raise HTTPException(status_code=503, detail=f"operations status unavailable: {type(error).__name__}") from error
+
+
+@app.post("/api/agent/query")
+def query_agent(request: AgentQuery) -> dict:
+    selected_sources = ([request.parking_type] if request.parking_type != "any"
+                        else ["roadside", "offstreet"])
+    refresh = None
+    if not request.replay_at_snapshot and request.refresh_if_stale:
+        refresh = REFRESH_COORDINATOR.ensure_fresh(selected_sources)
+    agent = TaichungInformationAgent(
+        _registry(), ROOT / "logs/phase4_agent_decisions.jsonl",
+        max_capture_age_minutes=HARD_STALE_MINUTES,
+    )
+    now = _snapshot_replay_time() if request.replay_at_snapshot else datetime.now(timezone.utc)
+    result = agent.run(request.model_dump(exclude={"replay_at_snapshot", "refresh_if_stale"}), now=now)
+    payload = asdict(result)
+    payload["mode"] = "OFFLINE_SNAPSHOT_REPLAY" if request.replay_at_snapshot else "CURRENT_DATA_CHECK"
+    payload["replay_disclaimer"] = (
+        "離線歷史快照重播，僅供介面與決策流程展示；不是目前或抵達時可用車位。"
+        if request.replay_at_snapshot else None
+    )
+    payload["rejected_reasons"] = _rejection_reasons(list(result.trace))
+    payload["response_generated_at"] = datetime.now(timezone.utc).isoformat()
+    payload["refresh"] = refresh
+    return payload
+
+
+@app.post("/api/data/refresh", dependencies=[Depends(require_local_admin)])
+def refresh_data(request: RefreshRequest) -> dict:
+    sources = [request.source] if request.source != "all" else ["roadside", "offstreet"]
+    return REFRESH_COORDINATOR.ensure_fresh(sources, force=True)
+
+
+@app.get("/api/geocode")
+def geocode(q: str = Query(min_length=2, max_length=120)) -> dict:
+    try:
+        response = httpx.get(
+            "https://nominatim.openstreetmap.org/search",
+            params={"q": q, "format": "jsonv2", "limit": 5, "countrycodes": "tw"},
+            headers={"User-Agent": "TaichungParkingPhase4/1.0 (educational local demo)"},
+            timeout=8.0,
+        )
+        response.raise_for_status()
+    except httpx.HTTPError as error:
+        raise HTTPException(status_code=502, detail="OpenStreetMap geocoding is temporarily unavailable") from error
+    return {
+        "provider": "OpenStreetMap Nominatim",
+        "results": [
+            {"label": row["display_name"], "lat": float(row["lat"]), "lng": float(row["lon"])}
+            for row in response.json()
+        ],
+    }
+
+
+if DIST.exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        target = DIST / path
+        return FileResponse(target if target.is_file() else DIST / "index.html")

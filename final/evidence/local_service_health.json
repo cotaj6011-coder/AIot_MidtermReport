@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-05T13:37:50.443131+08:00",
+  "url": "http://127.0.0.1:8000/api/health",
+  "http_status": 200,
+  "response": {
+    "status": "ok",
+    "database": "ok",
+    "bind_policy": "localhost-only",
+    "admin_token_configured": false,
+    "prediction": {
+      "status": "DISABLED",
+      "evidence_class": "Unknown",
+      "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+    }
+  }
+}

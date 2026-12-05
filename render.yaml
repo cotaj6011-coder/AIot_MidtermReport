@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: parklens-final-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: final/deployment/Dockerfile
+    dockerContext: .
+    dockerCommand: python final/deployment/start_render.py
+    healthCheckPath: /api/health

@@ -1,0 +1,34 @@
+{
+  "data_cutoff_taipei": "2026-12-05T13:21:00+08:00",
+  "mode": "fixed_snapshot_demo",
+  "database_observations": 2,
+  "database_payloads": 2,
+  "database_quick_check": "ok",
+  "database_sha256": "de78926c80269b010fc4130b53b7023960ed0635b17b767b47830fb2f9654cc7",
+  "snapshots": [
+    {
+      "source": "offstreet",
+      "bundle_file": "offstreet.json",
+      "runtime_raw_path": "data/taichung_capture/raw/demo/offstreet.json",
+      "original_raw_path": "data/taichung_capture/raw/offstreet/2026/11/26/20261126T191502.315887Z_d3d4aea3e068.json",
+      "sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+      "bytes": 376033,
+      "observed_at": "2026-12-04T19:15:01.292386+00:00",
+      "source_updated_at": null,
+      "records": 1436
+    },
+    {
+      "source": "roadside",
+      "bundle_file": "roadside.json",
+      "runtime_raw_path": "data/taichung_capture/raw/demo/roadside.json",
+      "original_raw_path": "data/taichung_capture/raw/roadside/2026/12/05/20261205T051621.813351Z_f7125bbfc1c8.json",
+      "sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+      "bytes": 1558428,
+      "observed_at": "2026-12-05T05:16:20.656591+00:00",
+      "source_updated_at": null,
+      "records": 10186
+    }
+  ],
+  "scope": "New small database containing only these two source observations; not the production capture database, full history, live data, or a training dataset. Synthetic event elapsed time is zero.",
+  "license_record": "final/evidence/provenance.json; retained prior official open-data license record"
+}

@@ -1,0 +1,71 @@
+{
+  "tested_at_utc": "2026-12-05T08:09:47.678428+00:00",
+  "successful": true,
+  "environment": "Fresh directory using the previously clean-installed Python 3.11 runtime venv; actual HTTP server, no Docker engine.",
+  "test_directory": "final\\deployment\\_smoke_render_15a53f1b",
+  "port": 8161,
+  "fake_render_hostname": "parklens-render-check.onrender.com",
+  "health_render_host_status": 200,
+  "health_localhost_status": 200,
+  "health_loopback_status": 200,
+  "unapproved_host_status": 400,
+  "frontend_status": 200,
+  "roadside_query": {
+    "http_status": 200,
+    "status": "ok",
+    "recommendations": 5,
+    "mode": "OFFLINE_SNAPSHOT_REPLAY"
+  },
+  "refresh": {
+    "requested_at": "2026-12-05T08:09:47.658410+00:00",
+    "force_requested": true,
+    "sources": {
+      "roadside": {
+        "source": "roadside",
+        "fresh": false,
+        "capture_age_minutes": 173.45,
+        "captured_at": "2026-12-05T05:16:20.656591+00:00",
+        "source_updated_at": null,
+        "source_freshness": "UNVERIFIED",
+        "content_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+        "action": "refresh_suppressed",
+        "reason": "hourly_rate_limit",
+        "network_request": false
+      },
+      "offstreet": {
+        "source": "offstreet",
+        "fresh": false,
+        "capture_age_minutes": 774.77,
+        "captured_at": "2026-12-04T19:15:01.292386+00:00",
+        "source_updated_at": null,
+        "source_freshness": "UNVERIFIED",
+        "content_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+        "action": "refresh_suppressed",
+        "reason": "hourly_rate_limit",
+        "network_request": false
+      }
+    }
+  },
+  "database_counts_before": {
+    "observations": 2,
+    "payloads": 2,
+    "capture_events": 2
+  },
+  "database_counts_after": {
+    "observations": 2,
+    "payloads": 2,
+    "capture_events": 2
+  },
+  "package_includes": [
+    ".dockerignore",
+    "final/deployment/demo_data/capture.sqlite3",
+    "final/deployment/start_render.py",
+    "render.yaml"
+  ],
+  "docker_engine_found": false,
+  "docker_build_tested": false,
+  "render_platform_deployment_tested": false,
+  "production_port_8000_modified": false,
+  "helper_stopped": true,
+  "render_hostname_required": true
+}

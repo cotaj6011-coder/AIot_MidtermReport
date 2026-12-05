@@ -38,7 +38,7 @@ ZIP 已附測試通過的 `web/frontend/dist`，本機展示不需要 Node。若
 
 已核對 33 個 runtime 檔案與實測包雜湊一致。證據見 [fresh_environment_validation.json](fresh_environment_validation.json) 與 [FRESH_ENVIRONMENT_VALIDATION.md](FRESH_ENVIRONMENT_VALIDATION.md)；測試 helper 已停止，測試目錄保留。先前沿用既有依賴的乾淨目錄 smoke 另保存在 `deployment_validation.json`。
 
-此結果驗證**展示 runtime** 的全新安裝與服務，不包含全量訓練依賴重新安裝、模型重訓或 Docker image build。
+此結果驗證**展示 runtime** 的全新安裝與服務，不包含全量訓練依賴重新安裝、模型重訓或本機 Docker engine 測試。
 
 ## Docker 設定
 
@@ -50,9 +50,11 @@ docker compose -f final/deployment/compose.yaml up --build
 
 開啟 <http://127.0.0.1:8000>；結束使用 `docker compose -f final/deployment/compose.yaml down`。
 
-Docker build 會下載官方 Node／Python image、npm 與 PyPI dependencies。現有環境沒有 Docker／Podman 引擎，**尚未驗證 container image build**。乾淨解壓與全新 venv 的成功項目都是 Windows Python 展示 runtime 與 HTTP 檢查，不是 Docker 測試。
+Docker build 會下載官方 Node／Python image、npm 與 PyPI dependencies。本機沒有 Docker／Podman 引擎，**本機 Docker engine 未測**。Render 平台已實際完成 Docker 建置與部署（首次建置 1 分 1 秒）；這與 Windows Python 展示 runtime／HTTP 驗證分開記錄。
 
-Compose 只發布至本機 `127.0.0.1:8000`。**Render 免費 Web Service 設定及隔離 host／port 測試已通過**，見 `render_validation.json`；Dashboard 目前停在登入頁，尚未建立／部署公開服務。後續需依實際服務網址驗證外部訪問，本機 smoke 不代替雲端部署證據。
+Compose 只發布至本機 `127.0.0.1:8000`。**[Render 免費 Web Service](https://parklens-final-demo.onrender.com/)** 已部署於新加坡，Dashboard 為 Live，部署 commit `5f92cd77370094119fb088374b9638c1c1d2b4c8`。外部 health／首頁／JS 為 HTTP 200，replay 5 個候選、prediction `DISABLED`、無刷新且觀測數未變；遠端刷新回應 403。證據：[render_public_validation.json](render_public_validation.json)／[文字摘要](render_public_validation.txt)。CUA 另確認 UI 查詢有 10 個候選及 11 步 Trace。
+
+UI／API 的 `bind_policy=localhost-only` 是既有硬編碼文字，不能據此宣稱公開查詢只限本機；此處只記錄限制，未更改產品。
 
 GitHub 的**首批期末成果已推送至現有公開 `main` 並驗證（`6cc065e`）**。公開內容採 Source manifest 白名單，不含模型權重、完整 raw、logs 或影片；後續狀態見 [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md)。
 

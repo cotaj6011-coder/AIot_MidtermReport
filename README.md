@@ -16,7 +16,7 @@
 | 簡報／資訊圖表／口試 | PPT 24 頁、A3 單頁 PDF／PNG、十題口試與三分鐘 Demo 流程已完成；見 [final/](final/README.md) |
 | 當次重驗／展示包 | 53 Python、2 前端 tests、build、8 個 replay 均符合預期；Source ZIP 乾淨解壓與全新 Windows Python 3.11 runtime 安裝／HTTP 驗證通過 |
 | 影片／紀錄 | [影片](final/video/ParkLens_Final_Presentation.mp4) **19:01.223**，24 頁＋4 段真實 Demo，全片解碼、字幕與抽幀驗證通過；[本次對話](final/logs/20261205_Codex對話匯出.md) 與 [紀錄彙整](final/logs/開發紀錄彙整.md) 已完成 |
-| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) 的 **首批期末成果已推送並驗證（`6cc065e`）**。Render 免費設定及隔離 host／port 測試通過，Dashboard 停在登入頁，尚未部署；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
+| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) 的 **首批期末成果已推送並驗證（`6cc065e`）**。[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並通過外部 HTTP／replay 驗證（部署版本 `5f92cd7`）；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
 
 [DESIGN.md](DESIGN.md) 說明目前實作；[PROGRESS.md](PROGRESS.md) 記錄交付狀態；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容，其中舊版 Planned／當時測試數不代表目前狀態。
 
@@ -32,7 +32,7 @@ GitHub 訪客可使用 **Code → Download ZIP** 取得新副本，解壓並進�
 
 本次除乾淨解壓驗證外，已在**全新、隔離的 Windows Python 3.11.9 venv** 從 PyPI 安裝展示 runtime，安裝與 `pip check` 通過；health、首頁、前端 JS 與路邊 replay 皆通過 HTTP 檢查。查詢前後 observation／payload／capture event 均維持兩筆，沒有新擷取；33 個 runtime 檔案與實測包雜湊一致。證據見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json) 與 [驗證說明](final/deployment/FRESH_ENVIRONMENT_VALIDATION.md)。
 
-這是**展示 runtime** 安裝驗證，不是全量訓練依賴重新安裝或重訓；Docker image build 仍未測。[口試與三分鐘 Demo](final/ORAL_DEFENSE.md) 已對齊固定截止資料 **2026-12-05 13:21（Asia/Taipei）**。
+這是**展示 runtime** 安裝驗證，不是全量訓練依賴重新安裝或重訓；本機 Docker engine 未測；Render 平台已完成 Docker 建置與部署，見 [公開驗證](final/deployment/render_public_validation.json)。[口試與三分鐘 Demo](final/ORAL_DEFENSE.md) 已對齊固定截止資料 **2026-12-05 13:21（Asia/Taipei）**。
 
 ## 安裝 Python 與 Node 依賴
 
@@ -57,7 +57,7 @@ Pop-Location
 $env:Path = "$PWD\.tools\node-v24.22.2-win-x64;$env:Path"
 ```
 
-Python 核對版本：FastAPI 0.121.3、httpx 0.28.1、Uvicorn 0.38.0、DuckDB 1.4.3、joblib 1.6.0、NumPy 2.4.6、pandas 3.0.6、PyArrow 23.0.1、scikit-learn 1.9.1。前端主要版本為 React 19.2.0、Leaflet 1.9.4、TypeScript 5.9.3、Vite 7.2.2、Vitest 4.0.10。本機完整依賴已核對符合設定；另外的全新 venv 已實測安裝 `requirements-runtime.txt` 並通過服務驗證。該安裝未涵蓋這裡列出的全量訓練依賴，也不是其他作業系統或 Docker 的測試。
+Python 核對版本：FastAPI 0.121.3、httpx 0.28.1、Uvicorn 0.38.0、DuckDB 1.4.3、joblib 1.6.0、NumPy 2.4.6、pandas 3.0.6、PyArrow 23.0.1、scikit-learn 1.9.1。前端主要版本為 React 19.2.0、Leaflet 1.9.4、TypeScript 5.9.3、Vite 7.2.2、Vitest 4.0.10。本機完整依賴已核對符合設定；另外的全新 venv 已實測安裝 `requirements-runtime.txt` 並通過服務驗證。該安裝未涵蓋這裡列出的全量訓練依賴，也不是其他作業系統或本機 Docker engine 的測試；Render 平台建置另有公開驗證證據。
 
 ## 首次資料初始化與既有資料恢復
 
@@ -126,7 +126,9 @@ Pop-Location
 
 2026-12-05 當次重驗：**53／53 Python tests、2／2 前端 tests、production build、8 個固定快照 replay 情境均符合預期**；本機 health 為 HTTP 200、database `ok`、prediction `DISABLED`。Python 命令使用原測試集，對正式 SQLite 採唯讀 guard，決策 log 寫入 `final/evidence/`。證據見 [VALIDATION.md](final/VALIDATION.md)。
 
-8 個情境包含拒絕與無候選，不代表 8 次成功推薦。乾淨 Source ZIP 的 HTTP 驗證見 [deployment_validation.json](final/deployment/deployment_validation.json)，全新 runtime 安裝見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json)。完整測試依賴的歷史資料與模型不全在小型展示包內；runtime 通過不代表全量重訓、Docker、公開 Demo 或課程提交已完成。
+8 個情境包含拒絕與無候選，不代表 8 次成功推薦。乾淨 Source ZIP 的 HTTP 驗證見 [deployment_validation.json](final/deployment/deployment_validation.json)，全新 runtime 安裝見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json)。完整測試依賴的歷史資料與模型不全在小型展示包內；runtime 通過不代表全量重訓或本機 Docker 已測；公開 Demo 已另行驗證，課程提交尚未完成。
+
+YouTube 的 19:01 影片已嘗試以不公開方式上傳，但因「影片過長」處理中斷，需完成電話驗證後重傳，尚未發布。iLearning 已能進入作業頁，目前繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
 
 排程為已實作的運維能力，非 Demo 啟動前提。只讀狀態命令如下；本次不安裝、不啟用排程：
 

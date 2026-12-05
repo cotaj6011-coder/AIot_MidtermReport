@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-05T08:15:15.733693+00:00",
+  "created_at_utc": "2026-12-05T08:36:59.441241+00:00",
   "data_cutoff_taipei": "2026-12-05T13:21:00+08:00",
   "files": [
     {
@@ -64,8 +64,8 @@
     },
     {
       "path": "DESIGN.md",
-      "bytes": 13141,
-      "sha256": "654e357b959fb23672170ed48550b3991eb7322437467b00452b42732059b74b"
+      "bytes": 13388,
+      "sha256": "a02407a6dcb13317bd27e923782494c2dfb3a429b8c67bb0f4aa0bc2d8cfa55c"
     },
     {
       "path": "docs/architecture.md",
@@ -149,8 +149,18 @@
     },
     {
       "path": "final/deployment/README.md",
-      "bytes": 5603,
-      "sha256": "e93e2dab4a6237e858b6c21da831582907fb40a0fead811b3da39bae9ae9ff1e"
+      "bytes": 6015,
+      "sha256": "316e853bc9f2a234b7836ac2b06f67c276ef25b6a70ee25be8a65f34d5c5d05d"
+    },
+    {
+      "path": "final/deployment/render_public_validation.json",
+      "bytes": 24509,
+      "sha256": "beb8c90ef25e864a5a931e3e014d567b2c3d4087d55a1dbbd6bc3c13cecd9dce"
+    },
+    {
+      "path": "final/deployment/render_public_validation.txt",
+      "bytes": 861,
+      "sha256": "5ac21e1a913fba7929e62200cec1895843813cbd09460ab6c4087a3930b953d0"
     },
     {
       "path": "final/deployment/render_validation.json",
@@ -259,8 +269,8 @@
     },
     {
       "path": "final/HANDOVER.md",
-      "bytes": 8568,
-      "sha256": "f24aaa159bc1fad6f42db0a4cd2d62617f0bd7854e4ac2bef05ee150e33bdfb2"
+      "bytes": 9002,
+      "sha256": "4d2e6bb9714d263ca9f6f036c037bfc6c3ebb5de77b913d2a37a534b6477ba4b"
     },
     {
       "path": "final/infographic/ParkLens_Infographic.pdf",
@@ -304,13 +314,13 @@
     },
     {
       "path": "final/PUBLICATION_STATUS.md",
-      "bytes": 1386,
-      "sha256": "2687898cc06b03948e249bd3b1fd8856c37f38cc5530ea075d02e777d5254044"
+      "bytes": 2629,
+      "sha256": "1706ca868631dd931352bf69ec94f5b2f4a2fb9772842d6c65650ab44cb6c7ab"
     },
     {
       "path": "final/README.md",
-      "bytes": 4360,
-      "sha256": "c66538676c1684965ebb3c0befa43bf8a41b52b3f8312d1726e8c4e6e89f217c"
+      "bytes": 4519,
+      "sha256": "56d1287c0024faeff16e2dec40c484f20f79739dee0343a32170f12b5bbc3ff0"
     },
     {
       "path": "final/report/ParkLens_DIC3_Report.docx",
@@ -324,8 +334,8 @@
     },
     {
       "path": "final/SUBMISSION_CHECKLIST.md",
-      "bytes": 5804,
-      "sha256": "7c605bab33715c9acdc8e5ec0b5ddf8bfdcdee5d68a5d1653f7764d986ed7fe1"
+      "bytes": 6006,
+      "sha256": "d193f00a24ba4f6874dd5214eae56f26d870b7ecba914bfdf619b85fca3da244"
     },
     {
       "path": "final/VALIDATION.md",
@@ -369,8 +379,8 @@
     },
     {
       "path": "PROGRESS.md",
-      "bytes": 5108,
-      "sha256": "ad57dd9e1a9e5df467c87b46f139f49dfa5eea9676e041a3e2a01e8fe65794ca"
+      "bytes": 5348,
+      "sha256": "4e404aa446e6777ebc4c4ccb41f6ab788f26c297b93d1d8c550e50292d752490"
     },
     {
       "path": "pyproject.toml",
@@ -379,8 +389,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14089,
-      "sha256": "d973ef95ba06399cf349a834b5f9141610bb1a1bc0d1bd93c8d627aef7dc9a85"
+      "bytes": 14600,
+      "sha256": "e18e629ee68e9017a150441b35e156e261104cab7df3af2573c8bc8e3951d746"
     },
     {
       "path": "render.yaml",

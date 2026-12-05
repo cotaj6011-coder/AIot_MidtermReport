@@ -17,7 +17,7 @@
 | 開發紀錄 | [本次對話匯出](logs/20261205_Codex對話匯出.md)／[來源範圍彙整](logs/開發紀錄彙整.md) | **完成：27 則真實 user／assistant 訊息**；不含工具推理或未取得聊天 |
 | 實驗權重交接 | [Experiment ZIP](deployment/release/ParkLens_Experiment_Artifacts_20261205.zip)／[交接說明](EXPERIMENT_HANDOVER.md) | **完成**；四權重 registry、全部 ZIP 成員、manifest 與 checksum 通過；不含全量重訓資料 |
 
-新成果集中 `final/`；程式與既有大型資料保留原位置。Source ZIP 是固定快照展示包，**不是全量訓練資料包**。全新隔離 venv 的展示 runtime 安裝、`pip check` 與 HTTP/replay 已通過；33 個 runtime 檔案與實測包雜湊一致，見 [驗證 JSON](deployment/fresh_environment_validation.json)／[說明](deployment/FRESH_ENVIRONMENT_VALIDATION.md)。此結果不包含全量訓練依賴重新安裝或重訓，Docker image build 未測。
+新成果集中 `final/`；程式與既有大型資料保留原位置。Source ZIP 是固定快照展示包，**不是全量訓練資料包**。全新隔離 venv 的展示 runtime 安裝、`pip check` 與 HTTP/replay 已通過；33 個 runtime 檔案與實測包雜湊一致，見 [驗證 JSON](deployment/fresh_environment_validation.json)／[說明](deployment/FRESH_ENVIRONMENT_VALIDATION.md)。此結果不包含全量訓練依賴重新安裝或重訓，本機 Docker engine 未測；Render 平台 Docker 建置與部署已另行通過。
 
 影片 Demo 自 16:35.300 起；字幕採逐句近似時間，非逐字對齊。Trace 只顯示標題與第一步頂端，完整步驟由網站查看；未全片人工聽審，不將技術與抽幀檢查擴稱為完整人工影音審查。
 
@@ -29,6 +29,6 @@
 
 GitHub 的**首批期末成果已推送並驗證（`6cc065e`）**；使用現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片。上述相關連結仍是本機交付入口，不代表公開 Repository 含有檔案。後續狀態見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md)。
 
-**Render 免費設定及隔離 host／port 測試通過**，Dashboard 目前停在登入頁，尚未建立／部署公開服務。YouTube 尚未上傳。iLearning 的作業／課程入口皆導回公開課程資訊頁，需恢復能進入作業的登入狀態，尚未上傳；未看到登入窗，不能據此斷言帳號已過期。各項依實際網址、權限與提交紀錄完成。
+**[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並驗證**，新加坡 Docker、部署版本 `5f92cd7`；[公開驗證](deployment/render_public_validation.json) 的 HTTP／replay 通過，prediction 保持 `DISABLED`。YouTube 已嘗試以不公開方式上傳，但因「影片過長」處理中斷，須完成電話驗證後重傳，尚未發布。iLearning 已能進入作業頁，目前繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
 
 目標 **12/16 前完成**，第 7 組 12/16 第三順位報告；課程最終期限 **12/26、不接受遲交、占 15%**。Final Handover 規格為 >20 頁 PPT、>10 分鐘影片；**24 頁 PPT 與 19:01.223 影片均已達數量門檻**。

@@ -130,7 +130,7 @@ Persistence 整體 MAE 最佳；RF 整體 RMSE 較低不代表所有條件更好
 
 Replay 包含明確拒絕：路外每日快照被共用 30 分鐘 stale 門檻排除，單獨查詢無候選；嚴格已知費率、極小範圍與過期快照也可無候選。這些是已確認行為與限制，不改寫成所有查詢成功推薦。
 
-Source ZIP 已通過乾淨解壓服務驗證，另於**全新、隔離的 Windows Python 3.11.9 venv** 從 PyPI 安裝固定展示 runtime；安裝與 `pip check` 通過，health／首頁／JS 為 HTTP 200，路邊 replay 有 5 個候選、prediction 保持 `DISABLED`。查詢前後 observation／payload／capture event 均為兩筆，刷新沒有網路請求；33 個 runtime 檔案雜湊與實測包一致。證據見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json) 與 [說明](final/deployment/FRESH_ENVIRONMENT_VALIDATION.md)。此結果只涵蓋展示 runtime，不代表全量訓練依賴重裝、重訓或 Docker image build 已通過。
+Source ZIP 已通過乾淨解壓服務驗證，另於**全新、隔離的 Windows Python 3.11.9 venv** 從 PyPI 安裝固定展示 runtime；安裝與 `pip check` 通過，health／首頁／JS 為 HTTP 200，路邊 replay 有 5 個候選、prediction 保持 `DISABLED`。查詢前後 observation／payload／capture event 均為兩筆，刷新沒有網路請求；33 個 runtime 檔案雜湊與實測包一致。證據見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json) 與 [說明](final/deployment/FRESH_ENVIRONMENT_VALIDATION.md)。此結果只涵蓋展示 runtime，不代表全量訓練依賴重裝、重訓或本機 Docker engine 已測；Render 平台的 Docker 建置與部署已另行驗證。
 
 ## 8. Limitations and Credibility
 
@@ -155,4 +155,4 @@ Source ZIP 已通過乾淨解壓服務驗證，另於**全新、隔離的 Window
 
 四個模型與實驗產物的獨立 ZIP 已通過 registry、全部成員與內外 manifest／checksum 核對；不含全量重訓資料，見 [實驗交接](final/EXPERIMENT_HANDOVER.md)。新增成果集中 `final/`，完整狀態見 [交付清單](final/SUBMISSION_CHECKLIST.md)。
 
-**首批期末成果已推送至公開 GitHub `main` 並驗證（`6cc065e`）**；公開內容採 Source manifest 白名單，不含模型、完整 raw、logs 或影片。**Render 免費 Web Service** 設定及隔離 host／port 測試已通過，Dashboard 目前停在登入頁，尚未建立／部署公開服務。後續狀態見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md)，不以本機測試代替公開部署證據。
+**首批期末成果已推送至公開 GitHub `main` 並驗證（`6cc065e`）**；公開內容採 Source manifest 白名單，不含模型、完整 raw、logs 或影片。**[Render 免費 Web Service](https://parklens-final-demo.onrender.com/)** 已以 Docker 部署於新加坡，版本 `5f92cd7`；[公開 HTTP／replay 驗證](final/deployment/render_public_validation.json) 通過，prediction 仍為 `DISABLED`，外部刷新回應 403。UI／API 的 `bind_policy=localhost-only` 是既有硬編碼文字，不代表公開查詢服務只限本機。後續狀態見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md)。

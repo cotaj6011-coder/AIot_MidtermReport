@@ -24,9 +24,9 @@
 |---|---|
 | 全量歷史交接 | 獨立權重包已完成；完整原始歷史／Parquet 的接收位置與取得權限仍未完成 |
 | GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
-| 對外 Demo | **Render 免費設定及隔離 host／port 測試通過**；Dashboard 停在登入頁，尚未部署，尚無可交付 Demo URL |
-| YouTube | 影片已完成且超過 10 分鐘，尚未上傳；依可用帳號操作並驗證觀看權限 |
-| iLearning | 尚未上傳；作業 `/course/homework/77283` 與課程 `/course/46977` 皆導回 `/course/info/46977`。需恢復能進入作業的登入狀態；未見登入窗，不斷言登入已過期 |
+| 對外 Demo | **[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並驗證**；新加坡 Docker、部署版本 `5f92cd7`，HTTP／replay 通過，prediction `DISABLED`；[證據](final/deployment/render_public_validation.json) |
+| YouTube | 已同意條款並嘗試以不公開方式上傳 19:01 影片，因「影片過長」處理中斷；電話驗證頁停在步驟 1/2，須完成驗證後重傳，**尚未發布** |
+| iLearning | 作業頁已可讀；目前「交作業」按鈕停用，頁面明示小組作業只能由組長繳交。須由第 7 組組長操作，**尚未提交** |
 
 各檔案路徑與狀態以 [交付清單](final/SUBMISSION_CHECKLIST.md) 為準。檔案完成、遠端發布與課程提交分別判定，不將 Proposal 直接算成期末完成。
 
@@ -37,8 +37,8 @@
 - Test 網格有效觀測率 54.26%，比較限於未來可配對；缺月不補造。
 - 臺中 prediction 保持 `DISABLED`；source freshness 未驗證；路外 RGB 不是精確空格。
 - 路外每日擷取與共同 30 分鐘 stale 門檻有既有限制；8 replay 符合預期包含拒絕，不代表 8 次成功推薦。
-- 八週門檻屬生產驗收；真正睡眠／重開機／missed-start recovery、公開服務與端到端 SLA 未宣稱通過。
-- 全新展示 runtime 安裝已通過；驗證不包含全量訓練依賴重裝／重訓，Docker image build 未測，全量歷史資料移交仍有缺口。
+- 八週門檻屬生產驗收；真正睡眠／重開機／missed-start recovery 與端到端 SLA 未宣稱通過；公開展示服務已另行部署及驗證。
+- 全新展示 runtime 安裝已通過；驗證不包含全量訓練依賴重裝／重訓，本機 Docker engine 未測；Render 平台 Docker 建置與部署已通過，全量歷史資料移交仍有缺口。
 
 ## 歷史證據
 

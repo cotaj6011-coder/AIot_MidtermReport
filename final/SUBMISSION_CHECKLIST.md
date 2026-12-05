@@ -29,18 +29,18 @@
 | 項目 | 位置／下一步 | 狀態與界線 |
 |---|---|---|
 | 完整歷史資料移交 | 新北月檔／Parquet、臺中累積 SQLite／raw | 本機已存在；接收者取得位置與權限尚待完成 |
-| Docker image build | `deployment/Dockerfile`、`compose.yaml` | **未測**；本機沒有 Docker／Podman 引擎 |
+| 本機 Docker engine | `deployment/Dockerfile`、`compose.yaml` | **本機未測**；沒有 Docker／Podman 引擎。Render 平台 Docker 建置已另行通過 |
 | Windows 完整恢復行為 | 真正睡眠、重開機、missed-start recovery | 尚無完整實證，不以設定值代替結果 |
-| 平台貼上草稿 | [SUBMISSION_TEXT.txt](SUBMISSION_TEXT.txt) | 草稿已備妥，實際 GitHub／Demo／YouTube 等交付連結仍待補齊；不是提交紀錄 |
+| 平台貼上草稿 | [SUBMISSION_TEXT.txt](SUBMISSION_TEXT.txt) | 草稿已備妥，GitHub／Demo 連結已填，YouTube 可交付連結仍待補齊；不是提交紀錄 |
 
 ## 發布／提交進度
 
 | 項目 | 實際缺口 | 完成條件 |
 |---|---|---|
 | GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main` | 已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) |
-| 對外 Demo site | **Render 免費設定及隔離 host／port 測試通過**；Dashboard 停在登入頁，尚未部署 | 登入後建立／部署服務，再以實際網址驗證外部訪問與主要流程 |
-| YouTube | 影片已完成且超過 10 分鐘，尚未上傳 | 以可用帳號上傳並核對觀看權限 |
-| iLearning | 作業 `/course/homework/77283` 與課程 `/course/46977` 皆導回 `/course/info/46977`，尚未上傳 | 恢復能進入作業的登入狀態，再填入連結與附件並保存提交紀錄；未見登入窗，不斷言登入已過期 |
+| 對外 Demo site | **[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署／驗證**；新加坡 Docker、版本 `5f92cd7` | [外部 HTTP／replay 證據](deployment/render_public_validation.json)，prediction `DISABLED`，遠端刷新 403 |
+| YouTube | 已同意條款並嘗試不公開上傳；因「影片過長」處理中斷，**尚未發布** | 使用者完成電話驗證後重傳 19:01 影片，再核對觀看權限；不填草稿網址 |
+| iLearning | 作業頁已可讀，但「交作業」按鈕停用；**尚未提交** | 頁面明示只有組長能繳交，須由第 7 組組長填入連結與附件並保存提交紀錄 |
 
 帳號操作不一律要求使用者親自完成；依明確授權、可用帳號與實際執行條件處理。未取得成功紀錄前不標為已發布／已繳交。
 
@@ -48,6 +48,6 @@
 
 臺中 prediction 保持 `DISABLED`。新北 Persistence MAE 最佳，validation 未參與 fit／調參，split label 邊界與 missingness 未因期末整理被修復。八週歷史、臺中生產預測、arrival Ground Truth、滿位校準、Top-k 改善與 SLA 不列為此次資訊型交付前提，也未宣稱完成。
 
-全新安裝驗證只涵蓋固定快照展示 runtime，沒有重新安裝全量訓練依賴或重訓，不外推為 Docker、其他作業系統或公開部署通過。
+全新安裝驗證只涵蓋固定快照展示 runtime，沒有重新安裝全量訓練依賴或重訓，不外推為本機 Docker 或其他作業系統通過；Render 平台 Docker 建置與公開部署已有獨立驗證。
 
 影片字幕採逐句近似時間，非逐字對齊；Trace 畫面僅標題與第一步頂端可視。音訊通過完整解碼與音量量測，未全片人工聽審；詳細驗證範圍不得省略為「所有影音內容均已人工審查」。

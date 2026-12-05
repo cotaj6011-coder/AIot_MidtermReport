@@ -1,0 +1,615 @@
+{
+  "service_url": "https://parklens-final-demo.onrender.com",
+  "service_id": "srv-dc9sn2gu01pc73b7q57g",
+  "deployment_commit": "5f92cd77370094119fb088374b9638c1c1d2b4c8",
+  "started_at_utc": "2026-12-05T08:31:28.692308+00:00",
+  "successful": true,
+  "checks": {
+    "health": {
+      "http_status": 200,
+      "content_type": "application/json",
+      "url": "https://parklens-final-demo.onrender.com/api/health",
+      "elapsed_seconds": 0.184,
+      "body": {
+        "status": "ok",
+        "database": "ok",
+        "bind_policy": "localhost-only",
+        "admin_token_configured": false,
+        "prediction": {
+          "status": "DISABLED",
+          "evidence_class": "Unknown",
+          "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+        }
+      },
+      "bytes": 266,
+      "sha256": "06247ecf974102667abec3f5109d015ebb34bc4af9576c9015f14a23ef17d38a"
+    },
+    "homepage": {
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "url": "https://parklens-final-demo.onrender.com/",
+      "elapsed_seconds": 0.13,
+      "bytes": 518,
+      "sha256": "8a2d8fb2e5510ba5b75e5f515a1a1f7adfc1f08c627337639613960cf56e5ac8",
+      "root_element": true
+    },
+    "frontend_javascript": {
+      "http_status": 200,
+      "content_type": "application/javascript",
+      "url": "https://parklens-final-demo.onrender.com/assets/index-BacO9vuM.js",
+      "elapsed_seconds": 0.153,
+      "bytes": 361903,
+      "sha256": "c8f0690e09b321dd06e1f9dbfd8542b20b567b051ae8961b21443c17ef968fb7"
+    },
+    "operations_before": {
+      "http_status": 200,
+      "content_type": "application/json",
+      "url": "https://parklens-final-demo.onrender.com/api/operations/status",
+      "elapsed_seconds": 0.11,
+      "body": {
+        "generated_at": "2026-12-05T08:31:30.808908+00:00",
+        "sources": {
+          "offstreet": {
+            "capture_events": 1,
+            "successful_events": 1,
+            "duplicate_events": 0,
+            "latest_observed_at": "2026-12-04T19:15:01.292386+00:00",
+            "distinct_payloads": 1,
+            "observations": 1,
+            "consecutive_failures": 0,
+            "last_error": null,
+            "capture_gap_minutes": 796.5,
+            "expected_interval_minutes": 1440,
+            "missing_capture_intervals": 0,
+            "gap_status": "ON_SCHEDULE",
+            "unchanged_observations": 0,
+            "latest_source_updated_at": null,
+            "latest_record_count": 1436,
+            "latest_key_fields": [
+              "ID"
+            ],
+            "all_payloads_quality_valid": true,
+            "raw_files_present": true,
+            "source_timestamp_available": false,
+            "empirical_distinct_payload_interval_minutes": null,
+            "cadence_status": "UNVERIFIED",
+            "content_change_interval_status": "INSUFFICIENT",
+            "capture_age_minutes": 796.5,
+            "capture_freshness": "STALE",
+            "source_freshness": "UNVERIFIED"
+          },
+          "roadside": {
+            "capture_events": 1,
+            "successful_events": 1,
+            "duplicate_events": 0,
+            "latest_observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "distinct_payloads": 1,
+            "observations": 1,
+            "consecutive_failures": 0,
+            "last_error": null,
+            "capture_gap_minutes": 195.2,
+            "expected_interval_minutes": 10,
+            "missing_capture_intervals": 18,
+            "gap_status": "GAP_DETECTED",
+            "unchanged_observations": 0,
+            "latest_source_updated_at": null,
+            "latest_record_count": 10186,
+            "latest_key_fields": [
+              "Section_ID",
+              "PS_ID"
+            ],
+            "all_payloads_quality_valid": true,
+            "raw_files_present": true,
+            "source_timestamp_available": false,
+            "empirical_distinct_payload_interval_minutes": null,
+            "cadence_status": "UNVERIFIED",
+            "content_change_interval_status": "INSUFFICIENT",
+            "capture_age_minutes": 195.2,
+            "capture_freshness": "STALE",
+            "source_freshness": "UNVERIFIED"
+          }
+        },
+        "capture_pipeline_readiness": "READY_FOR_SCHEDULED_PILOT",
+        "training_data_readiness": "NOT_READY",
+        "operations": {
+          "database_integrity": "ok",
+          "database_bytes": 32768,
+          "database_wal_bytes": 0,
+          "database_storage_bytes": 32768,
+          "sqlite_journal_mode": "WAL",
+          "latest_backup": null,
+          "disk_free_bytes": 69940146176,
+          "disk_total_bytes": 415381426176,
+          "disk_free_percent": 16.84,
+          "service_health": "HEALTHY",
+          "bind_policy": "localhost-only"
+        },
+        "failed_capture_events": 0,
+        "freshness_threshold_minutes": 30,
+        "limitations": [
+          "來源更新時間缺失，來源 freshness 未驗證。",
+          "頁面載入時間不是資料來源更新時間。",
+          "Observed 快照不代表抵達時仍有車位。"
+        ]
+      },
+      "bytes": 2238,
+      "sha256": "a0efe56f5841cfe9f378530205d50f3d6f2f7131f5d4b15c9ede3fa241602135"
+    },
+    "roadside_replay": {
+      "request": {
+        "destination": {
+          "label": "Taichung City Hall",
+          "lat": 24.1618,
+          "lng": 120.6466
+        },
+        "radius_km": 1.5,
+        "max_walk_km": 1.5,
+        "parking_type": "roadside",
+        "top_k": 5,
+        "replay_at_snapshot": true,
+        "refresh_if_stale": false
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "url": "https://parklens-final-demo.onrender.com/api/agent/query",
+      "elapsed_seconds": 0.53,
+      "body": {
+        "status": "ok",
+        "intent": {
+          "destination_label": "Taichung City Hall",
+          "latitude": 24.1618,
+          "longitude": 120.6466,
+          "radius_km": 1.5,
+          "parking_type": "roadside",
+          "max_budget": null,
+          "max_walk_km": 1.5,
+          "top_k": 5,
+          "require_known_fee": false
+        },
+        "recommendations": [
+          {
+            "entity_key": "roadside:6434302",
+            "display_name": "路段 6434302",
+            "source_type": "roadside",
+            "latitude": 24.15888839285714,
+            "longitude": 120.64268375000002,
+            "total_spaces": 28,
+            "observed_available_spaces": 14,
+            "observed_occupied_spaces": 14,
+            "observed_fault_spaces": 0,
+            "availability_evidence_class": "Observed",
+            "observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "service_status": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "source_updated_at": null,
+            "source_freshness": "UNVERIFIED",
+            "raw_path": "data/taichung_capture/raw/demo/roadside.json",
+            "payload_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+            "quality_flags": [
+              "source_timestamp_unavailable",
+              "service_status_unavailable"
+            ],
+            "distance_km": 0.512526,
+            "distance_evidence_class": "Estimated",
+            "fee": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "business_hours": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "budget_constraint": "NOT_REQUESTED",
+            "future_availability": {
+              "status": "DISABLED",
+              "evidence_class": "Unknown",
+              "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+            },
+            "rank_score": 0.410821,
+            "rank_explanation": {
+              "proximity_component": 0.460821,
+              "observed_availability_component": 0.15,
+              "quality_penalty": 0.2,
+              "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+            }
+          },
+          {
+            "entity_key": "roadside:6444133",
+            "display_name": "路段 6444133",
+            "source_type": "roadside",
+            "latitude": 24.155935,
+            "longitude": 120.64693733333333,
+            "total_spaces": 3,
+            "observed_available_spaces": 2,
+            "observed_occupied_spaces": 1,
+            "observed_fault_spaces": 0,
+            "availability_evidence_class": "Observed",
+            "observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "service_status": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "source_updated_at": null,
+            "source_freshness": "UNVERIFIED",
+            "raw_path": "data/taichung_capture/raw/demo/roadside.json",
+            "payload_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+            "quality_flags": [
+              "source_timestamp_unavailable",
+              "service_status_unavailable"
+            ],
+            "distance_km": 0.653057,
+            "distance_evidence_class": "Estimated",
+            "fee": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "business_hours": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "budget_constraint": "NOT_REQUESTED",
+            "future_availability": {
+              "status": "DISABLED",
+              "evidence_class": "Unknown",
+              "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+            },
+            "rank_score": 0.39524,
+            "rank_explanation": {
+              "proximity_component": 0.39524,
+              "observed_availability_component": 0.2,
+              "quality_penalty": 0.2,
+              "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+            }
+          },
+          {
+            "entity_key": "roadside:6457401",
+            "display_name": "路段 6457401",
+            "source_type": "roadside",
+            "latitude": 24.1591393,
+            "longitude": 120.64650200000001,
+            "total_spaces": 10,
+            "observed_available_spaces": 1,
+            "observed_occupied_spaces": 9,
+            "observed_fault_spaces": 0,
+            "availability_evidence_class": "Observed",
+            "observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "service_status": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "source_updated_at": null,
+            "source_freshness": "UNVERIFIED",
+            "raw_path": "data/taichung_capture/raw/demo/roadside.json",
+            "payload_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+            "quality_flags": [
+              "source_timestamp_unavailable",
+              "service_status_unavailable"
+            ],
+            "distance_km": 0.296024,
+            "distance_evidence_class": "Estimated",
+            "fee": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "business_hours": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "budget_constraint": "NOT_REQUESTED",
+            "future_availability": {
+              "status": "DISABLED",
+              "evidence_class": "Unknown",
+              "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+            },
+            "rank_score": 0.391855,
+            "rank_explanation": {
+              "proximity_component": 0.561855,
+              "observed_availability_component": 0.03,
+              "quality_penalty": 0.2,
+              "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+            }
+          },
+          {
+            "entity_key": "roadside:6457402",
+            "display_name": "路段 6457402",
+            "source_type": "roadside",
+            "latitude": 24.161467615384613,
+            "longitude": 120.64236302564102,
+            "total_spaces": 39,
+            "observed_available_spaces": 9,
+            "observed_occupied_spaces": 30,
+            "observed_fault_spaces": 0,
+            "availability_evidence_class": "Observed",
+            "observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "service_status": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "source_updated_at": null,
+            "source_freshness": "UNVERIFIED",
+            "raw_path": "data/taichung_capture/raw/demo/roadside.json",
+            "payload_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+            "quality_flags": [
+              "source_timestamp_unavailable",
+              "service_status_unavailable"
+            ],
+            "distance_km": 0.431443,
+            "distance_evidence_class": "Estimated",
+            "fee": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "business_hours": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "budget_constraint": "NOT_REQUESTED",
+            "future_availability": {
+              "status": "DISABLED",
+              "evidence_class": "Unknown",
+              "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+            },
+            "rank_score": 0.367891,
+            "rank_explanation": {
+              "proximity_component": 0.49866,
+              "observed_availability_component": 0.069231,
+              "quality_penalty": 0.2,
+              "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+            }
+          },
+          {
+            "entity_key": "roadside:6457101",
+            "display_name": "路段 6457101",
+            "source_type": "roadside",
+            "latitude": 24.15779923076923,
+            "longitude": 120.64467753846154,
+            "total_spaces": 26,
+            "observed_available_spaces": 7,
+            "observed_occupied_spaces": 19,
+            "observed_fault_spaces": 0,
+            "availability_evidence_class": "Observed",
+            "observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "service_status": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "source_updated_at": null,
+            "source_freshness": "UNVERIFIED",
+            "raw_path": "data/taichung_capture/raw/demo/roadside.json",
+            "payload_sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2",
+            "quality_flags": [
+              "source_timestamp_unavailable",
+              "service_status_unavailable"
+            ],
+            "distance_km": 0.485744,
+            "distance_evidence_class": "Estimated",
+            "fee": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "business_hours": {
+              "value": null,
+              "evidence_class": "Unknown"
+            },
+            "budget_constraint": "NOT_REQUESTED",
+            "future_availability": {
+              "status": "DISABLED",
+              "evidence_class": "Unknown",
+              "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+            },
+            "rank_score": 0.354089,
+            "rank_explanation": {
+              "proximity_component": 0.473319,
+              "observed_availability_component": 0.080769,
+              "quality_penalty": 0.2,
+              "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+            }
+          }
+        ],
+        "limitations": [
+          "Distances are straight-line estimates, not walking-route distances.",
+          "Future 30/60-minute Taichung availability and full probability are disabled.",
+          "Observed snapshot status is not arrival-time availability.",
+          "Source update time and source freshness are UNVERIFIED."
+        ],
+        "trace": [
+          {
+            "stage": "intent",
+            "action": "parse",
+            "query_id": "af28400f14ddbea9"
+          },
+          {
+            "stage": "intent",
+            "action": "validated",
+            "intent": {
+              "destination_label": "Taichung City Hall",
+              "latitude": 24.1618,
+              "longitude": 120.6466,
+              "radius_km": 1.5,
+              "parking_type": "roadside",
+              "max_budget": null,
+              "max_walk_km": 1.5,
+              "top_k": 5,
+              "require_known_fee": false
+            }
+          },
+          {
+            "stage": "planning",
+            "action": "select_tools",
+            "tools": [
+              "taichung_roadside_snapshot"
+            ],
+            "reason": "parking_type=roadside"
+          },
+          {
+            "stage": "tool_selection",
+            "tool": "taichung_roadside_snapshot",
+            "attempt": 1,
+            "capability": "verified persisted roadside snapshot"
+          },
+          {
+            "stage": "tool_result",
+            "tool": "taichung_roadside_snapshot",
+            "status": "ok",
+            "records": 10186,
+            "sha256": "f7125bbfc1c88030d6c9df059caa27e360ef5afae06141658b4692ed9f095ff2"
+          },
+          {
+            "stage": "quality_gate",
+            "source": "roadside",
+            "status": "pass_with_limitations",
+            "capture_age_minutes": 0.0,
+            "source_freshness": "UNVERIFIED",
+            "flags": [
+              "source_timestamp_unavailable"
+            ]
+          },
+          {
+            "stage": "domain_rules",
+            "action": "filter_and_rank",
+            "input_candidates": 367,
+            "within_constraints": 66,
+            "effective_radius_km": 1.5,
+            "unknown_fee_policy": "retain_with_warning"
+          },
+          {
+            "stage": "decision",
+            "action": "recommend_observed_resources",
+            "count": 5,
+            "prediction_used": false
+          }
+        ],
+        "replans": 0,
+        "query_id": "af28400f14ddbea9",
+        "mode": "OFFLINE_SNAPSHOT_REPLAY",
+        "replay_disclaimer": "離線歷史快照重播，僅供介面與決策流程展示；不是目前或抵達時可用車位。",
+        "rejected_reasons": [],
+        "response_generated_at": "2026-12-05T08:31:31.337316+00:00",
+        "refresh": null
+      },
+      "bytes": 8521,
+      "sha256": "0af115f945bf39e43d8040955bf6e93245cdf3fbc02df3dda46d4fd9cffcdedf"
+    },
+    "remote_refresh": {
+      "http_status": 403,
+      "content_type": "application/json",
+      "url": "https://parklens-final-demo.onrender.com/api/data/refresh",
+      "elapsed_seconds": 0.122,
+      "body": {
+        "detail": "management endpoint is localhost-only"
+      },
+      "bytes": 50,
+      "sha256": "8baf8ea488b926bcd47a617d56cb70ed105d40ce4e2050678bc6988c23251e2e"
+    },
+    "operations_after": {
+      "http_status": 200,
+      "content_type": "application/json",
+      "url": "https://parklens-final-demo.onrender.com/api/operations/status",
+      "elapsed_seconds": 0.123,
+      "body": {
+        "generated_at": "2026-12-05T08:31:31.581431+00:00",
+        "sources": {
+          "offstreet": {
+            "capture_events": 1,
+            "successful_events": 1,
+            "duplicate_events": 0,
+            "latest_observed_at": "2026-12-04T19:15:01.292386+00:00",
+            "distinct_payloads": 1,
+            "observations": 1,
+            "consecutive_failures": 0,
+            "last_error": null,
+            "capture_gap_minutes": 796.5,
+            "expected_interval_minutes": 1440,
+            "missing_capture_intervals": 0,
+            "gap_status": "ON_SCHEDULE",
+            "unchanged_observations": 0,
+            "latest_source_updated_at": null,
+            "latest_record_count": 1436,
+            "latest_key_fields": [
+              "ID"
+            ],
+            "all_payloads_quality_valid": true,
+            "raw_files_present": true,
+            "source_timestamp_available": false,
+            "empirical_distinct_payload_interval_minutes": null,
+            "cadence_status": "UNVERIFIED",
+            "content_change_interval_status": "INSUFFICIENT",
+            "capture_age_minutes": 796.5,
+            "capture_freshness": "STALE",
+            "source_freshness": "UNVERIFIED"
+          },
+          "roadside": {
+            "capture_events": 1,
+            "successful_events": 1,
+            "duplicate_events": 0,
+            "latest_observed_at": "2026-12-05T05:16:20.656591+00:00",
+            "distinct_payloads": 1,
+            "observations": 1,
+            "consecutive_failures": 0,
+            "last_error": null,
+            "capture_gap_minutes": 195.2,
+            "expected_interval_minutes": 10,
+            "missing_capture_intervals": 18,
+            "gap_status": "GAP_DETECTED",
+            "unchanged_observations": 0,
+            "latest_source_updated_at": null,
+            "latest_record_count": 10186,
+            "latest_key_fields": [
+              "Section_ID",
+              "PS_ID"
+            ],
+            "all_payloads_quality_valid": true,
+            "raw_files_present": true,
+            "source_timestamp_available": false,
+            "empirical_distinct_payload_interval_minutes": null,
+            "cadence_status": "UNVERIFIED",
+            "content_change_interval_status": "INSUFFICIENT",
+            "capture_age_minutes": 195.2,
+            "capture_freshness": "STALE",
+            "source_freshness": "UNVERIFIED"
+          }
+        },
+        "capture_pipeline_readiness": "READY_FOR_SCHEDULED_PILOT",
+        "training_data_readiness": "NOT_READY",
+        "operations": {
+          "database_integrity": "ok",
+          "database_bytes": 32768,
+          "database_wal_bytes": 0,
+          "database_storage_bytes": 32768,
+          "sqlite_journal_mode": "WAL",
+          "latest_backup": null,
+          "disk_free_bytes": 69940125696,
+          "disk_total_bytes": 415381426176,
+          "disk_free_percent": 16.84,
+          "service_health": "HEALTHY",
+          "bind_policy": "localhost-only"
+        },
+        "failed_capture_events": 0,
+        "freshness_threshold_minutes": 30,
+        "limitations": [
+          "來源更新時間缺失，來源 freshness 未驗證。",
+          "頁面載入時間不是資料來源更新時間。",
+          "Observed 快照不代表抵達時仍有車位。"
+        ]
+      },
+      "bytes": 2238,
+      "sha256": "a9e75f00cedd52cea1c131bfe7be7e2b9ca3da5b5fdb7a835b497533a7a5429a"
+    }
+  },
+  "health_attempts": [
+    {
+      "checked_at_utc": "2026-12-05T08:31:28.692308+00:00",
+      "http_status": 200,
+      "elapsed_seconds": 0.184,
+      "ready": true,
+      "body_preview": "{'status': 'ok', 'database': 'ok', 'bind_policy': 'localhost-only', 'admin_token_configured': False, 'prediction': {'status': 'DISABLED', 'evidence_class': 'Unknown', 'reason': 'Taichung history and G"
+    }
+  ],
+  "limitations": [
+    "health.bind_policy and operations.bind_policy are hard-coded localhost-only metadata; they do not prove network binding or access restrictions.",
+    "Fixed two-source historical snapshot demo; not live parking, future availability, or full training reproduction."
+  ],
+  "completed_at_utc": "2026-12-05T08:31:30.045822+00:00"
+}

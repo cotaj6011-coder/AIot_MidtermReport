@@ -1,0 +1,14 @@
+Render public deployment validation
+URL: https://parklens-final-demo.onrender.com
+Commit: 5f92cd77370094119fb088374b9638c1c1d2b4c8
+Service: srv-dc9sn2gu01pc73b7q57g
+Tested at UTC: 2026-12-05T08:31:30.045822+00:00
+Successful: True
+Health attempts: 1
+HTTPS health and frontend/JS: HTTP 200
+Replay: five roadside candidates; OFFLINE_SNAPSHOT_REPLAY; refresh=null
+Prediction: DISABLED in health and all five candidates
+Before/after: roadside and offstreet each one observation and capture event; unchanged timestamps
+Remote POST /api/data/refresh: HTTP 403; no capture admitted
+Limits: health.bind_policy and operations.bind_policy are hard-coded localhost-only metadata; they do not prove network binding or access restrictions.
+Limits: Fixed two-source historical snapshot demo; not live parking, future availability, or full training reproduction.

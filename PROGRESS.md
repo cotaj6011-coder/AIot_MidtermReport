@@ -25,7 +25,7 @@
 | 全量歷史交接 | 獨立權重包已完成；完整原始歷史／Parquet 的接收位置與取得權限仍未完成 |
 | GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
 | 對外 Demo | **[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並驗證**；新加坡 Docker、部署版本 `5f92cd7`，HTTP／replay 通過，prediction `DISABLED`；[證據](final/deployment/render_public_validation.json) |
-| YouTube | 已同意條款並嘗試以不公開方式上傳 19:01 影片，因「影片過長」處理中斷；電話驗證頁停在步驟 1/2，須完成驗證後重傳，**尚未發布** |
+| YouTube | [YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。 |
 | iLearning | 作業頁已可讀；目前「交作業」按鈕停用，頁面明示小組作業只能由組長繳交。須由第 7 組組長操作，**尚未提交** |
 
 各檔案路徑與狀態以 [交付清單](final/SUBMISSION_CHECKLIST.md) 為準。檔案完成、遠端發布與課程提交分別判定，不將 Proposal 直接算成期末完成。

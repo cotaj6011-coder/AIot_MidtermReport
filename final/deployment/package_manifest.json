@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-05T08:36:59.441241+00:00",
+  "created_at_utc": "2026-12-05T08:44:59.210107+00:00",
   "data_cutoff_taipei": "2026-12-05T13:21:00+08:00",
   "files": [
     {
@@ -263,14 +263,19 @@
       "sha256": "c69f4d3484e63a3ce3f3bfddd05de7cc135ebaa3734bbb248be463094fa0c246"
     },
     {
+      "path": "final/evidence/youtube_publication.json",
+      "bytes": 601,
+      "sha256": "1ebfa20443e97e5034919fda84b7829174bf7b0e6bcb58bbff46c374b8063cb8"
+    },
+    {
       "path": "final/EXPERIMENT_HANDOVER.md",
       "bytes": 6003,
       "sha256": "6f32d12a94c4916a7b0a20329d1d5149fe49b26d0c021122d374bdbd68ffd7e2"
     },
     {
       "path": "final/HANDOVER.md",
-      "bytes": 9002,
-      "sha256": "4d2e6bb9714d263ca9f6f036c037bfc6c3ebb5de77b913d2a37a534b6477ba4b"
+      "bytes": 9176,
+      "sha256": "aa53c4ec8a61bd1f1997c77e2446daa4a3cc511ab48012ad5a112018e648a094"
     },
     {
       "path": "final/infographic/ParkLens_Infographic.pdf",
@@ -314,13 +319,13 @@
     },
     {
       "path": "final/PUBLICATION_STATUS.md",
-      "bytes": 2629,
-      "sha256": "1706ca868631dd931352bf69ec94f5b2f4a2fb9772842d6c65650ab44cb6c7ab"
+      "bytes": 2493,
+      "sha256": "a86a95e9f1fb4ba561d7e8097ba3cb16f51cb0251f934ee6fe24fda3d02ae74d"
     },
     {
       "path": "final/README.md",
-      "bytes": 4519,
-      "sha256": "56d1287c0024faeff16e2dec40c484f20f79739dee0343a32170f12b5bbc3ff0"
+      "bytes": 4581,
+      "sha256": "34cfc7833c14997cf912b0cb3127a9eece261f19a2491fdcd4bf17596123faa9"
     },
     {
       "path": "final/report/ParkLens_DIC3_Report.docx",
@@ -334,8 +339,8 @@
     },
     {
       "path": "final/SUBMISSION_CHECKLIST.md",
-      "bytes": 6006,
-      "sha256": "d193f00a24ba4f6874dd5214eae56f26d870b7ecba914bfdf619b85fca3da244"
+      "bytes": 6062,
+      "sha256": "693d204c4c5790cb32dd0b739cb182c14979ff5edec4a71f569421fb9f7e27e3"
     },
     {
       "path": "final/VALIDATION.md",
@@ -379,8 +384,8 @@
     },
     {
       "path": "PROGRESS.md",
-      "bytes": 5348,
-      "sha256": "4e404aa446e6777ebc4c4ccb41f6ab788f26c297b93d1d8c550e50292d752490"
+      "bytes": 5375,
+      "sha256": "171408602e390edd95fffd09cec44506508afe7a603cb314ca23d33e81a1ecf5"
     },
     {
       "path": "pyproject.toml",
@@ -389,8 +394,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14600,
-      "sha256": "e18e629ee68e9017a150441b35e156e261104cab7df3af2573c8bc8e3951d746"
+      "bytes": 14582,
+      "sha256": "dd5bb862010a6817b8450eb1dcd0c79e9c89209e47e24ed0e9e09dc3600cb222"
     },
     {
       "path": "render.yaml",

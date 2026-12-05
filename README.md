@@ -128,7 +128,7 @@ Pop-Location
 
 8 個情境包含拒絕與無候選，不代表 8 次成功推薦。乾淨 Source ZIP 的 HTTP 驗證見 [deployment_validation.json](final/deployment/deployment_validation.json)，全新 runtime 安裝見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json)。完整測試依賴的歷史資料與模型不全在小型展示包內；runtime 通過不代表全量重訓或本機 Docker 已測；公開 Demo 已另行驗證，課程提交尚未完成。
 
-YouTube 的 19:01 影片已嘗試以不公開方式上傳，但因「影片過長」處理中斷，需完成電話驗證後重傳，尚未發布。iLearning 已能進入作業頁，目前繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
+[YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。iLearning 繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
 
 排程為已實作的運維能力，非 Demo 啟動前提。只讀狀態命令如下；本次不安裝、不啟用排程：
 

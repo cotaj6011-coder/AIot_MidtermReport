@@ -63,7 +63,7 @@ Git 不含大型資料、權重、SQLite、raw 與 JSONL，不能單靠 Reposito
 | 全新展示 runtime 安裝 | **通過**；Windows Python 3.11.9 隔離 venv、PyPI 安裝、`pip check` 與 HTTP/replay | [fresh_environment_validation.json](deployment/fresh_environment_validation.json)／[說明](deployment/FRESH_ENVIRONMENT_VALIDATION.md) |
 | 全量訓練依賴重裝／本機 Docker | **本次未測** | 展示 runtime 與 Render 平台成功不能外推為完整訓練或本機 Docker 測試 |
 | Render 公開 Demo | **已部署／驗證通過**；免費 Docker、新加坡、版本 `5f92cd7` | [Demo](https://parklens-final-demo.onrender.com/)／[公開驗證](deployment/render_public_validation.json) |
-| YouTube／iLearning | **尚未發布／提交** | YouTube 因影片過長中斷，待電話驗證後重傳；iLearning 須第 7 組組長繳交 |
+| YouTube／iLearning | 影片已發布；作業尚未提交 | [YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。iLearning 須第 7 組組長繳交 |
 
 完整 workspace 可執行 `python tools/final_evidence.py python-tests` 重驗原測試集；前端在 `web/frontend/` 執行 `npm.cmd test`、`npm.cmd run build`。小型展示包未含完整資料與模型，不能要求其中所有資料／模型測試獨立通過。
 
@@ -73,7 +73,7 @@ Git 不含大型資料、權重、SQLite、raw 與 JSONL，不能單靠 Reposito
 
 - GitHub：首批期末成果已推送並驗證（`6cc065e`），後續記錄以 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) 為準。
 - 公開 Demo：[Render 免費服務](https://parklens-final-demo.onrender.com/) 已部署並通過外部驗證；health／首頁／JS 為 HTTP 200，replay 5 個候選且無刷新、觀測數未變，遠端刷新為 403，prediction `DISABLED`。
-- YouTube：已同意條款並嘗試以不公開方式上傳，因「影片過長」處理中斷；需使用者完成電話驗證後重傳，尚未發布，草稿網址不可當成交付連結。
+- YouTube：[YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。
 - iLearning：作業 `/course/homework/77283` 已可進入，目前「交作業」按鈕停用；小組作業須由第 7 組組長繳交，尚未提交。
 - 全量歷史資料：須確認實際交付位置與接收權限，展示 ZIP 不取代全量資料移交。
 

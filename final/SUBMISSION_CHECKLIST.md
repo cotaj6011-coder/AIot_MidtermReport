@@ -31,7 +31,7 @@
 | 完整歷史資料移交 | 新北月檔／Parquet、臺中累積 SQLite／raw | 本機已存在；接收者取得位置與權限尚待完成 |
 | 本機 Docker engine | `deployment/Dockerfile`、`compose.yaml` | **本機未測**；沒有 Docker／Podman 引擎。Render 平台 Docker 建置已另行通過 |
 | Windows 完整恢復行為 | 真正睡眠、重開機、missed-start recovery | 尚無完整實證，不以設定值代替結果 |
-| 平台貼上草稿 | [SUBMISSION_TEXT.txt](SUBMISSION_TEXT.txt) | 草稿已備妥，GitHub／Demo 連結已填，YouTube 可交付連結仍待補齊；不是提交紀錄 |
+| 平台貼上草稿 | [SUBMISSION_TEXT.txt](SUBMISSION_TEXT.txt) | GitHub／Demo／YouTube 連結已填；須由第 7 組組長提交，不是提交紀錄 |
 
 ## 發布／提交進度
 
@@ -39,7 +39,7 @@
 |---|---|---|
 | GitHub | **首批期末成果已推送並驗證（`6cc065e`）**；現有公開 `main` | 已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片；後續見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) |
 | 對外 Demo site | **[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署／驗證**；新加坡 Docker、版本 `5f92cd7` | [外部 HTTP／replay 證據](deployment/render_public_validation.json)，prediction `DISABLED`，遠端刷新 403 |
-| YouTube | 已同意條款並嘗試不公開上傳；因「影片過長」處理中斷，**尚未發布** | 使用者完成電話驗證後重傳 19:01 影片，再核對觀看權限；不填草稿網址 |
+| YouTube | [YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。 | 已完成；將正式連結提供給組長繳交 |
 | iLearning | 作業頁已可讀，但「交作業」按鈕停用；**尚未提交** | 頁面明示只有組長能繳交，須由第 7 組組長填入連結與附件並保存提交紀錄 |
 
 帳號操作不一律要求使用者親自完成；依明確授權、可用帳號與實際執行條件處理。未取得成功紀錄前不標為已發布／已繳交。

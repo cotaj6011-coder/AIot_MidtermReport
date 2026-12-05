@@ -29,6 +29,6 @@
 
 GitHub 的**首批期末成果已推送並驗證（`6cc065e`）**；使用現有公開 `main`，已依 Source manifest 白名單推送，未公開模型、完整 raw、logs 或影片。上述相關連結仍是本機交付入口，不代表公開 Repository 含有檔案。後續狀態見 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md)。
 
-**[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並驗證**，新加坡 Docker、部署版本 `5f92cd7`；[公開驗證](deployment/render_public_validation.json) 的 HTTP／replay 通過，prediction 保持 `DISABLED`。YouTube 已嘗試以不公開方式上傳，但因「影片過長」處理中斷，須完成電話驗證後重傳，尚未發布。iLearning 已能進入作業頁，目前繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
+**[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並驗證**，新加坡 Docker、部署版本 `5f92cd7`；[公開驗證](deployment/render_public_validation.json) 的 HTTP／replay 通過，prediction 保持 `DISABLED`。[YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。iLearning 已能進入作業頁，目前繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
 
 目標 **12/16 前完成**，第 7 組 12/16 第三順位報告；課程最終期限 **12/26、不接受遲交、占 15%**。Final Handover 規格為 >20 頁 PPT、>10 分鐘影片；**24 頁 PPT 與 19:01.223 影片均已達數量門檻**。

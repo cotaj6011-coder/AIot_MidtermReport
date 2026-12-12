@@ -98,3 +98,71 @@ export type QualityResponse = {
     service_health: 'HEALTHY' | 'NOT_EVALUATED_BY_OFFLINE_MONITOR'
   }
 }
+
+export type ParsedNLQuery = {
+  destination: Destination
+  radius_km: number
+  max_walk_km: number
+  parking_type: 'any' | 'roadside' | 'offstreet'
+  max_budget: number | null
+  require_known_fee: boolean
+  arrival_minutes: number
+  vehicle_type: 'car' | 'motorcycle'
+  space_type: 'general' | 'accessible' | 'family' | 'electric'
+  walking_mode: 'straight_line' | 'pedestrian_route'
+  top_k: number
+}
+
+export type UIBlock =
+  | {
+      type: 'executive_summary'
+      title: string
+      summary: string
+      chips: string[]
+      status: string
+      mode: string
+    }
+  | {
+      type: 'execution_timeline'
+      title: string
+      steps: { label: string; detail: string; status: 'pass' | 'warn' | 'reject' }[]
+    }
+  | {
+      type: 'risk_comparison_chart'
+      title: string
+      metric: 'full_probability' | 'observed_available_spaces'
+      items: {
+        entity_key: string
+        display_name: string
+        value: number
+        label: string
+        high_risk: boolean
+        distance_km: number
+      }[]
+    }
+  | {
+      type: 'fee_walk_matrix'
+      title: string
+      items: {
+        entity_key: string
+        display_name: string
+        source_type: 'roadside' | 'offstreet'
+        fee_text: string
+        fee_evidence: string
+        distance_text: string
+        rank_score: number
+        risk_text: string
+      }[]
+    }
+  | {
+      type: 'hitl_recovery'
+      title: string
+      instruction: string
+      reasons: { scope: string; reason: string }[]
+    }
+
+export type NLAgentResponse = AgentResponse & {
+  parsed_query?: ParsedNLQuery
+  matched_signals?: string[]
+  ui_blocks?: UIBlock[]
+}

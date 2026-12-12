@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { Circle, CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet'
-import type { AgentResponse, Candidate, Destination, QualityResponse } from './types'
+import GenerativeAgentPanel from './components/GenerativeAgentPanel'
+import WalkMeThrough from './components/WalkMeThrough'
+import type { AgentResponse, Candidate, Destination, NLAgentResponse, QualityResponse, UIBlock } from './types'
 
 const initialDestination: Destination = { label: '臺中市政府', lat: 24.1618, lng: 120.6466 }
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
@@ -20,22 +22,49 @@ function MapFocus({ destination, candidate }: { destination: Destination; candid
   return null
 }
 
-function EvidenceBadge({ value }: { value: string }) {
-  return <span className={`badge badge-${value.toLowerCase()}`}>{value}</span>
+function EvidenceBadge({ value, label }: { value: string; label?: string }) {
+  return <span className={`badge badge-${value.toLowerCase()}`}>{label ?? value}</span>
+}
+
+function formatOffstreetSignal(code?: string | null): { text: string; dotClass: string; tooltip: string } {
+  const normalized = (code ?? '').trim().toUpperCase()
+  if (normalized === 'G') return { text: '綠燈（車位充裕）', dotClass: 'sig-g', tooltip: '官方原始色碼 G，非精確剩餘車位數' }
+  if (normalized === 'Y') return { text: '黃燈（車位有限）', dotClass: 'sig-y', tooltip: '官方原始色碼 Y，非精確剩餘車位數' }
+  if (normalized === 'R') return { text: '紅燈（接近滿位）', dotClass: 'sig-r', tooltip: '官方原始色碼 R，非精確剩餘車位數' }
+  if (normalized === 'B') return { text: '代碼 B', dotClass: 'sig-b', tooltip: '臺中官方原始 RGB 代碼 B（官方未公告確切語意，非精確剩餘車位數）' }
+  return { text: normalized ? `燈號 ${normalized}` : '無即時燈號', dotClass: 'sig-b', tooltip: '官方原始色碼，非精確剩餘車位數' }
 }
 
 function CandidateCard({ candidate, active, onSelect }: { candidate: Candidate; active: boolean; onSelect: () => void }) {
-  const observed = candidate.source_type === 'roadside'
-    ? `${candidate.observed_available_spaces ?? '未知'} 格可用（觀測）`
-    : `燈號 ${candidate.observed_status_signal?.value ?? '未知'}（原始狀態）`
+  const signal = candidate.source_type === 'roadside'
+    ? {
+        text: candidate.observed_available_spaces != null ? `剩 ${candidate.observed_available_spaces} 格` : '車位未知',
+        dotClass: (candidate.observed_available_spaces ?? 0) > 0 ? 'sig-g' : 'sig-r',
+        tooltip: '路邊感測觀測可用格數',
+      }
+    : formatOffstreetSignal(candidate.observed_status_signal?.value)
+  const feeBadge = candidate.fee.value != null
+    ? { value: candidate.fee.evidence_class, label: `${Math.round(candidate.fee.value)}元/時` }
+    : { value: 'Unknown', label: '費率未知' }
+  const futureProb = candidate.future_availability.full_probability
+
   return (
     <button className={`candidate-card ${active ? 'active' : ''}`} onClick={onSelect} id={`card-${candidate.entity_key.replace(':', '-')}`}>
       <span className="candidate-index">{candidate.source_type === 'roadside' ? '路' : '場'}</span>
       <span className="candidate-copy">
         <strong>{candidate.display_name}</strong>
         <span className="candidate-meta">{candidate.walking_route ? `${candidate.walking_route.distance_km.toFixed(2)} km 步行路線` : `${candidate.distance_km.toFixed(2)} km 直線估算`} · 分數 {candidate.rank_score.toFixed(2)}</span>
-        <span className="candidate-status">{observed}</span>
-        <span className="candidate-tags"><EvidenceBadge value={candidate.availability_evidence_class} /><EvidenceBadge value="Estimated" /><EvidenceBadge value="Unknown" /></span>
+        <span className="candidate-status" title={signal.tooltip}><i className={`signal-dot ${signal.dotClass}`} />{signal.text}</span>
+        <span className="candidate-tags">
+          <EvidenceBadge value={feeBadge.value} label={feeBadge.label} />
+          {candidate.walking_route && <EvidenceBadge value="Observed" label="步行路線" />}
+          {typeof futureProb === 'number' && (
+            <EvidenceBadge
+              value={candidate.future_availability.high_risk ? 'HighRisk' : 'Estimated'}
+              label={`滿位 ${(futureProb * 100).toFixed(0)}%`}
+            />
+          )}
+        </span>
       </span>
     </button>
   )
@@ -62,6 +91,9 @@ export default function App() {
   const [refreshing, setRefreshing] = useState(false)
   const [message, setMessage] = useState('')
   const [mobileView, setMobileView] = useState<'map' | 'list'>('map')
+  const [nlPrompt, setNlPrompt] = useState('')
+  const [uiBlocks, setUiBlocks] = useState<UIBlock[] | null>(null)
+  const [tourOpen, setTourOpen] = useState(false)
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
   const selectedCandidate = useMemo(() => result?.recommendations.find(c => c.entity_key === selected), [result, selected])
@@ -111,7 +143,7 @@ export default function App() {
 
   async function runAgent() {
     const previousQueryId = result?.status !== 'ok' ? result?.query_id : null
-    setLoading(true); setMessage(''); setResult(null); setSelected(null)
+    setLoading(true); setMessage(''); setResult(null); setSelected(null); setUiBlocks(null)
     try {
       const response = await fetch(api('/api/agent/query'), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -133,6 +165,65 @@ export default function App() {
     finally { setLoading(false) }
   }
 
+  async function runNLAgent(promptText: string) {
+    const previousQueryId = result?.status !== 'ok' ? result?.query_id ?? null : null
+    setLoading(true); setMessage(''); setResult(null); setSelected(null)
+    try {
+      const response = await fetch(api('/api/agent/nl-query'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: promptText,
+          fallback_destination: destination,
+          replay_at_snapshot: replay,
+          refresh_if_stale: !replay,
+          previous_query_id: previousQueryId,
+        }),
+      })
+      if (!response.ok) throw new Error()
+      const data: NLAgentResponse = await response.json()
+      if (data.parsed_query) {
+        const q = data.parsed_query
+        setDestination(q.destination)
+        setSearchText(q.destination.label)
+        setSearchResults([])
+        setRadius(q.radius_km)
+        setWalk(q.max_walk_km)
+        setParkingType(q.parking_type)
+        setBudget(q.max_budget == null ? '' : String(q.max_budget))
+        setKnownFee(q.require_known_fee)
+        setArrivalMinutes(q.arrival_minutes)
+        setVehicleType(q.vehicle_type)
+        setSpaceType(q.space_type)
+        setRouteWalking(q.walking_mode === 'pedestrian_route')
+      }
+      setResult(data)
+      setUiBlocks(data.ui_blocks ?? null)
+      if (!replay && data.refresh && Object.values(data.refresh.sources).some(source => source.action === 'refresh_failed' || source.action === 'refresh_suppressed')) {
+        setMessage('即時更新未完成或受頻率保護；結果仍受 stale 品質閘門約束。')
+      }
+      await loadQuality().catch(() => undefined)
+      if (data.recommendations[0]) setSelected(data.recommendations[0].entity_key)
+    } catch {
+      setMessage('自然語言 Agent 查詢失敗，請確認後端服務')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  function relaxFormConstraints() {
+    setBudget('')
+    setRadius(2)
+    setWalk(2)
+    setSpaceType('general')
+    setMessage('已放寬條件，請確認後按「尋找停車資源」。')
+  }
+
+  function selectCandidateByKey(entityKey: string) {
+    const found = result?.recommendations.find(c => c.entity_key === entityKey)
+    if (found) selectCandidate(found)
+  }
+
   function selectCandidate(candidate: Candidate) {
     setSelected(candidate.entity_key)
     setMobileView('map')
@@ -143,11 +234,14 @@ export default function App() {
     <div className="app-shell">
       <header>
         <div className="brand"><span className="brand-mark">P</span><span><strong>ParkLens 臺中</strong><small>資訊型 Domain AI Agent</small></span></div>
-        <div className="header-status"><span className="pulse" />{quality?.operations.prediction?.status === 'EXPERIMENTAL' ? '臺中抵達預測 · 研究驗證版' : '觀測資訊 · 預測模型未載入'}</div>
+        <div className="header-actions">
+          <button type="button" className="tour-launch-btn" onClick={() => setTourOpen(true)}>🎯 報告導覽模式</button>
+          <div className="header-status"><span className="pulse" />{quality?.operations.prediction?.status === 'EXPERIMENTAL' ? '臺中抵達預測 · 研究驗證版' : '觀測資訊 · 預測模型未載入'}</div>
+        </div>
       </header>
 
       <main>
-        <aside className="control-panel">
+        <aside className="control-panel" data-tour="control-panel">
           <section className="intro"><p className="eyebrow">DECISION CONSOLE</p><h1>把停車資訊<br />說清楚再推薦。</h1><p>以資料品質閘門與可追溯決策，探索目的地周邊停車資源。</p></section>
           <form className="query-form" onSubmit={searchDestination}>
             <label>目的地</label>
@@ -173,23 +267,35 @@ export default function App() {
         </aside>
 
         <section className="workspace">
-          <div className="quality-strip">
-            <div><span>資料品質</span><strong>{refreshing ? '更新中…' : quality ? Object.values(quality.sources).some(s => s.capture_freshness === 'STALE') ? '快照已過期' : '品質閘門通過' : '載入中'}</strong><button className="refresh-button" onClick={refreshData} disabled={refreshing}>{refreshing ? '請稍候' : '手動更新'}</button></div>
-            {quality && Object.entries(quality.sources).map(([name, source]) => <div key={name}><span>{name === 'roadside' ? '路邊' : '路外'} · {source.observations} 次觀測</span><strong>{source.latest_record_count.toLocaleString()} 筆</strong><small>{source.capture_age_minutes.toFixed(0)} 分鐘前擷取 · 來源更新 {source.latest_source_updated_at ? new Date(source.latest_source_updated_at).toLocaleString('zh-TW') : 'UNVERIFIED'}</small></div>)}
-            <div><span>來源狀態</span><strong>{quality && Object.values(quality.sources).every(source => source.source_freshness === 'UNVERIFIED') ? 'UNVERIFIED' : '部分已驗證'}</strong><small>頁面載入時間不等於來源更新</small></div>
+          <GenerativeAgentPanel
+            prompt={nlPrompt}
+            onPromptChange={setNlPrompt}
+            onSubmitPrompt={runNLAgent}
+            loading={loading}
+            uiBlocks={uiBlocks}
+            selectedEntityKey={selected}
+            onSelectCandidate={selectCandidateByKey}
+            onRelaxConstraints={relaxFormConstraints}
+          />
+          <div data-tour="quality-ops">
+            <div className="quality-strip">
+              <div><span>資料品質</span><strong>{refreshing ? '更新中…' : quality ? Object.values(quality.sources).some(s => s.capture_freshness === 'STALE') ? '快照已過期' : '品質閘門通過' : '載入中'}</strong><button className="refresh-button" onClick={refreshData} disabled={refreshing}>{refreshing ? '請稍候' : '手動更新'}</button></div>
+              {quality && Object.entries(quality.sources).map(([name, source]) => <div key={name}><span>{name === 'roadside' ? '路邊' : '路外'} · {source.observations} 次觀測</span><strong>{source.latest_record_count.toLocaleString()} 筆</strong><small>{source.capture_age_minutes.toFixed(0)} 分鐘前擷取 · 來源更新 {source.latest_source_updated_at ? new Date(source.latest_source_updated_at).toLocaleString('zh-TW') : 'UNVERIFIED'}</small></div>)}
+              <div><span>來源狀態</span><strong>{quality && Object.values(quality.sources).every(source => source.source_freshness === 'UNVERIFIED') ? 'UNVERIFIED' : '部分已驗證'}</strong><small>頁面載入時間不等於來源更新</small></div>
+            </div>
+            {quality && <div className="operations-panel" aria-label="排程與服務監控">
+              <div><span>服務狀態</span><strong>{quality.operations.service_health === 'HEALTHY' ? '運作正常' : '狀態未知'}</strong><small>{quality.operations.bind_policy === 'public' ? '公開服務' : '本機服務'} · {quality.operations.data_mode === 'fixed_snapshot' ? '固定快照' : '查詢時檢查更新'}</small></div>
+              <div><span>擷取排程</span><strong>{Object.values(quality.sources).some(source => source.gap_status === 'GAP_DETECTED') ? '偵測到缺口' : '觀測間隔正常'}</strong><small>連續失敗 {Math.max(...Object.values(quality.sources).map(source => source.consecutive_failures))} 次</small></div>
+              <div><span>SQLite</span><strong>{quality.operations.database_integrity === 'ok' ? '完整性正常' : '需要檢查'}</strong><small>WAL · {(quality.operations.database_storage_bytes / 1024 / 1024).toFixed(1)} MB</small></div>
+              <div><span>磁碟可用</span><strong>{quality.operations.disk_free_percent.toFixed(1)}%</strong><small>{(quality.operations.disk_free_bytes / 1024 / 1024 / 1024).toFixed(1)} GB</small></div>
+              <div><span>備份</span><strong>{quality.operations.latest_backup ? '可用' : '尚未建立'}</strong><small>{quality.operations.latest_backup ?? '啟用排程後每日 03:45'}</small></div>
+            </div>}
           </div>
-          {quality && <div className="operations-panel" aria-label="排程與服務監控">
-            <div><span>服務狀態</span><strong>{quality.operations.service_health === 'HEALTHY' ? '運作正常' : '狀態未知'}</strong><small>{quality.operations.bind_policy === 'public' ? '公開服務' : '本機服務'} · {quality.operations.data_mode === 'fixed_snapshot' ? '固定快照' : '查詢時檢查更新'}</small></div>
-            <div><span>擷取排程</span><strong>{Object.values(quality.sources).some(source => source.gap_status === 'GAP_DETECTED') ? '偵測到缺口' : '觀測間隔正常'}</strong><small>連續失敗 {Math.max(...Object.values(quality.sources).map(source => source.consecutive_failures))} 次</small></div>
-            <div><span>SQLite</span><strong>{quality.operations.database_integrity === 'ok' ? '完整性正常' : '需要檢查'}</strong><small>WAL · {(quality.operations.database_storage_bytes / 1024 / 1024).toFixed(1)} MB</small></div>
-            <div><span>磁碟可用</span><strong>{quality.operations.disk_free_percent.toFixed(1)}%</strong><small>{(quality.operations.disk_free_bytes / 1024 / 1024 / 1024).toFixed(1)} GB</small></div>
-            <div><span>備份</span><strong>{quality.operations.latest_backup ? '可用' : '尚未建立'}</strong><small>{quality.operations.latest_backup ?? '啟用排程後每日 03:45'}</small></div>
-          </div>}
 
           {result?.replay_disclaimer && <div className="replay-banner">歷史重播模式｜{result.replay_disclaimer}</div>}
           <div className="mobile-tabs"><button className={mobileView === 'map' ? 'active' : ''} onClick={() => setMobileView('map')}>地圖</button><button className={mobileView === 'list' ? 'active' : ''} onClick={() => setMobileView('list')}>清單</button></div>
           <div className="map-list-layout">
-            <div className={`map-wrap ${mobileView === 'map' ? 'mobile-active' : ''}`}>
+            <div className={`map-wrap ${mobileView === 'map' ? 'mobile-active' : ''}`} data-tour="map-wrap">
               <MapContainer center={[destination.lat, destination.lng]} zoom={15} scrollWheelZoom className="map">
                 <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
                 <MapFocus destination={destination} candidate={selectedCandidate} />
@@ -200,26 +306,35 @@ export default function App() {
               <div className="legend"><span><i className="roadside" />路邊</span><span><i className="offstreet" />路外</span><span><i className="destination" />目的地</span></div>
             </div>
 
-            <div className={`results-panel ${mobileView === 'list' ? 'mobile-active' : ''}`}>
+            <div className={`results-panel ${mobileView === 'list' ? 'mobile-active' : ''}`} data-tour="results-panel">
               <div className="results-title"><div><p className="eyebrow">AGENT RESULT</p><h2>{result ? `${result.recommendations.length} 個候選資源` : '等待查詢'}</h2></div>{result && <span className={`status-pill ${result.status}`}>{result.status}</span>}</div>
               {!result && <div className="empty-state"><span>⌁</span><p>設定條件後，由 Agent 動態選擇路邊、路外工具並通過品質閘門。</p></div>}
               {result?.recommendations.map(candidate => <div key={candidate.entity_key} ref={node => { cardRefs.current[candidate.entity_key] = node }}><CandidateCard candidate={candidate} active={selected === candidate.entity_key} onSelect={() => selectCandidate(candidate)} /></div>)}
               {result && !result.recommendations.length && <div className="empty-state"><span>×</span><p>沒有通過條件與品質閘門的候選。Agent 沒有自行填造結果。</p></div>}
-              {result?.review_action && <div className="message"><p>{result.review_action.instruction}</p><button onClick={() => { setBudget(''); setRadius(2); setWalk(2); setSpaceType('general'); setMessage('已放寬條件，請確認後按「尋找停車資源」。') }}>放寬條件，等待確認</button></div>}
+              {result?.review_action && <div className="message"><p>{result.review_action.instruction}</p><button onClick={relaxFormConstraints}>放寬條件，等待確認</button></div>}
               {selectedCandidate && <section className="detail-card">
                 <h3>推薦依據</h3>{Object.entries(selectedCandidate.rank_explanation).map(([name, value]) => <p key={name}>— {name}: {value}</p>)}
                 <dl><div><dt>擷取時間</dt><dd>{new Date(selectedCandidate.observed_at).toLocaleString('zh-TW')}</dd></div>
-                  <div><dt>費率</dt><dd><EvidenceBadge value={selectedCandidate.fee.evidence_class} /> {selectedCandidate.fee.value == null ? '未提供' : `${selectedCandidate.fee.value} 元／時`}<small>{selectedCandidate.fee.raw_text}</small></dd></div>
+                  <div><dt>費率</dt><dd><EvidenceBadge value={selectedCandidate.fee.evidence_class} /> {selectedCandidate.fee.value == null ? '未提供' : `${Math.round(selectedCandidate.fee.value)} 元／時`}<small>{selectedCandidate.fee.raw_text}</small></dd></div>
                   <div><dt>營業資訊</dt><dd><EvidenceBadge value="Unknown" /> 未提供</dd></div>
                   <div><dt>抵達預測</dt><dd><EvidenceBadge value={selectedCandidate.future_availability.evidence_class} />{selectedCandidate.future_availability.predicted_available_spaces == null ? selectedCandidate.future_availability.reason : <><span>{selectedCandidate.future_availability.predicted_available_spaces} 格 · 滿位機率 {((selectedCandidate.future_availability.full_probability ?? 0)*100).toFixed(1)}%{selectedCandidate.future_availability.high_risk ? '（高風險）' : ''}</span><small>目標時間 {new Date(selectedCandidate.future_availability.target_time!).toLocaleString('zh-TW')} · 研究模型，非保證有位</small></>}</dd></div>
                   {selectedCandidate.walking_route && <div><dt>步行路線</dt><dd>{selectedCandidate.walking_route.duration_minutes} 分鐘 · {selectedCandidate.walking_route.provider}</dd></div>}
                 </dl>
               </section>}
-              {result && <details className="trace"><summary>查看 Agent 決策 Trace（{result.trace.length} 步）</summary><ol>{result.trace.map((step, index) => <li key={index}><code>{String(step.stage)}</code> {String(step.action ?? step.status ?? '')}<pre>{JSON.stringify(step, null, 2)}</pre></li>)}</ol>{result.rejected_reasons.length > 0 && <><h3>拒絕／異常原因</h3>{result.rejected_reasons.map((item, index) => <p key={index}>{item.scope}: {item.reason}</p>)}</>}</details>}
+              {result && <details className="trace" data-tour="trace-section"><summary>查看 Agent 決策 Trace（{result.trace.length} 步）</summary><ol>{result.trace.map((step, index) => <li key={index}><code>{String(step.stage)}</code> {String(step.action ?? step.status ?? '')}<pre>{JSON.stringify(step, null, 2)}</pre></li>)}</ol>{result.rejected_reasons.length > 0 && <><h3>拒絕／異常原因</h3>{result.rejected_reasons.map((item, index) => <p key={index}>{item.scope}: {item.reason}</p>)}</>}</details>}
             </div>
           </div>
         </section>
       </main>
+      <WalkMeThrough
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+        onRunDemoPrompt={() => {
+          const demo = '30 分鐘後到台中市政府，找路邊低滿位風險車位'
+          setNlPrompt(demo)
+          runNLAgent(demo)
+        }}
+      />
       <footer>資料：臺中市政府開放資料 · 地圖：OpenStreetMap · 僅供課程研究，不代表抵達時可用車位。</footer>
     </div>
   )

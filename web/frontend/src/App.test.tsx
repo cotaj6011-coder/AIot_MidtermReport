@@ -42,3 +42,179 @@ test('describes refresh failure and rate suppression without claiming freshness'
   expect(describeRefresh(['refresh_failed'])).toContain('不會把舊資料宣稱為即時')
   expect(describeRefresh(['refresh_suppressed'])).toContain('未送出額外來源請求')
 })
+
+test('opens Walk Me Through presenter tour and navigates steps', () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '🎯 報告導覽模式' }))
+  expect(screen.getByRole('dialog', { name: '報告導覽模式' })).toBeInTheDocument()
+  expect(screen.getByText('1. 自然語言指令與 Generative UI')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '下一步 →' }))
+  expect(screen.getByText('2. 領域條件控制與研究開關')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '← 上一步' }))
+  expect(screen.getByText('1. 自然語言指令與 Generative UI')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: '結束導覽' }))
+  expect(screen.queryByRole('dialog', { name: '報告導覽模式' })).not.toBeInTheDocument()
+})
+
+test('submits natural language command, syncs form fields, and renders Generative UI blocks', async () => {
+  const nlResponse = {
+    status: 'ok',
+    mode: 'OFFLINE_SNAPSHOT_REPLAY',
+    replay_disclaimer: null,
+    recommendations: [
+      {
+        entity_key: 'roadside:S1',
+        display_name: '市政路段 A',
+        source_type: 'roadside',
+        latitude: 24.162,
+        longitude: 120.647,
+        distance_km: 0.25,
+        rank_score: 0.91,
+        rank_explanation: { distance: '0.25 km' },
+        observed_at: '2026-12-05T05:00:00+00:00',
+        source_freshness: 'UNVERIFIED',
+        availability_evidence_class: 'Observed',
+        observed_available_spaces: 6,
+        total_spaces: 10,
+        fee: { value: 30, evidence_class: 'Observed', raw_text: '30元/時' },
+        business_hours: { value: null, evidence_class: 'Unknown' },
+        budget_constraint: 'WITHIN_BUDGET',
+        quality_flags: [],
+        future_availability: {
+          status: 'EXPERIMENTAL',
+          evidence_class: 'Estimated',
+          reason: 'ok',
+          predicted_available_spaces: 5,
+          full_probability: 0.12,
+          high_risk: false,
+          target_time: '2026-12-05T05:30:00+00:00',
+        },
+        walking_route: null,
+      },
+    ],
+    limitations: [],
+    trace: [{ stage: 'nl_intent_parse', action: 'ok' }],
+    replans: 0,
+    query_id: 'abcdef0123456789',
+    rejected_reasons: [],
+    response_generated_at: '2026-12-05T05:00:00+00:00',
+    refresh: null,
+    parsed_query: {
+      destination: { label: '逢甲夜市', lat: 24.179, lng: 120.6466 },
+      radius_km: 1,
+      max_walk_km: 0.5,
+      parking_type: 'any',
+      max_budget: 30,
+      require_known_fee: true,
+      arrival_minutes: 30,
+      vehicle_type: 'motorcycle',
+      space_type: 'general',
+      walking_mode: 'straight_line',
+      top_k: 10,
+    },
+    matched_signals: ['目的地：逢甲夜市', '抵達：30 分鐘後（研究預測）', '車種：機車'],
+    ui_blocks: [
+      {
+        type: 'executive_summary',
+        title: 'Agent 任務解析與結論摘要',
+        summary: '篩選出 1 個候選，首選為「市政路段 A」。',
+        chips: ['目的地：逢甲夜市', '車種：機車'],
+        status: 'ok',
+        mode: 'OFFLINE_SNAPSHOT_REPLAY',
+      },
+      {
+        type: 'risk_comparison_chart',
+        title: 'Top 候選滿位風險比較（動態視覺化）',
+        metric: 'full_probability',
+        items: [{ entity_key: 'roadside:S1', display_name: '市政路段 A', value: 12, label: '12.0%', high_risk: false, distance_km: 0.25 }],
+      },
+    ],
+  }
+  const fetch = vi.fn().mockImplementation((url: string) =>
+    url.includes('/api/agent/nl-query')
+      ? Promise.resolve({ ok: true, json: async () => nlResponse })
+      : Promise.reject(new Error('offline')),
+  )
+  vi.stubGlobal('fetch', fetch)
+  render(<App />)
+  fireEvent.change(screen.getByLabelText('自然語言停車指令'), { target: { value: '30 分鐘後騎機車去逢甲夜市，預算 30 元' } })
+  fireEvent.click(screen.getByRole('button', { name: '執行 Agent 指令' }))
+  await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.includes('/api/agent/nl-query'))).toBe(true))
+  await screen.findByText('篩選出 1 個候選，首選為「市政路段 A」。')
+  expect(screen.getByText('Top 候選滿位風險比較（動態視覺化）')).toBeInTheDocument()
+  expect(screen.getByText('12.0%')).toBeInTheDocument()
+  expect(screen.getByText('剩 6 格')).toBeInTheDocument()
+  expect(screen.getAllByText('30元/時').length).toBeGreaterThanOrEqual(1)
+  expect(screen.getByText('滿位 12%')).toBeInTheDocument()
+  expect(screen.getByLabelText('車種')).toHaveValue('motorcycle')
+  expect(screen.getByLabelText('預計抵達')).toHaveValue('30')
+  expect(screen.getByLabelText('預算上限（元／時）')).toHaveValue(30)
+})
+
+test('captures Chinese voice input via Web Speech API and auto-submits NL query', async () => {
+  const instances: MockSpeechRecognition[] = []
+  const startMock = vi.fn()
+  const stopMock = vi.fn()
+
+  class MockSpeechRecognition {
+    lang = ''
+    interimResults = false
+    continuous = false
+    onresult: ((event: unknown) => void) | null = null
+    onerror: ((event: unknown) => void) | null = null
+    onend: (() => void) | null = null
+    constructor() {
+      instances.push(this)
+    }
+    start = startMock
+    stop = stopMock
+    abort = vi.fn()
+  }
+
+  Object.defineProperty(window, 'webkitSpeechRecognition', {
+    configurable: true,
+    writable: true,
+    value: MockSpeechRecognition,
+  })
+
+  const fetch = vi.fn().mockImplementation((url: string) =>
+    url.includes('/api/agent/nl-query')
+      ? Promise.resolve({
+          ok: true,
+          json: async () => ({
+            status: 'ok',
+            mode: 'OFFLINE_SNAPSHOT_REPLAY',
+            replay_disclaimer: null,
+            recommendations: [],
+            limitations: [],
+            trace: [{ stage: 'nl_intent_parse' }],
+            replans: 0,
+            query_id: '1122334455667788',
+            rejected_reasons: [],
+            response_generated_at: '2026-12-05T05:00:00+00:00',
+            refresh: null,
+            ui_blocks: [],
+          }),
+        })
+      : Promise.reject(new Error('offline')),
+  )
+  vi.stubGlobal('fetch', fetch)
+
+  try {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: '語音輸入' }))
+    expect(startMock).toHaveBeenCalledTimes(1)
+    expect(instances[0]?.lang).toBe('zh-TW')
+
+    instances[0]?.onresult?.({
+      results: [{ isFinal: true, length: 1, 0: { transcript: '30 分鐘後到台中市政府停車' } }],
+    })
+
+    await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.includes('/api/agent/nl-query'))).toBe(true))
+    expect(screen.getByLabelText('自然語言停車指令')).toHaveValue('30 分鐘後到台中市政府停車')
+    expect(stopMock).toHaveBeenCalled()
+  } finally {
+    delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition
+  }
+})

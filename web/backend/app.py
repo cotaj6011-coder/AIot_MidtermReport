@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src.agent.nl_parser import build_generative_ui_blocks, parse_nl_query
 from src.agent.taichung_mvp import TaichungInformationAgent, ToolSpec
 from src.connectors.taichung_snapshot import TaichungSnapshotConnector
 from tools.monitor_taichung import build_status
@@ -62,6 +63,14 @@ class AgentQuery(BaseModel):
     vehicle_type: str = Field(default="car", pattern="^(car|motorcycle)$")
     space_type: str = Field(default="general", pattern="^(general|accessible|family|electric)$")
     walking_mode: str = Field(default="straight_line", pattern="^(straight_line|pedestrian_route)$")
+    previous_query_id: str | None = Field(default=None, pattern="^[a-f0-9]{16}$")
+
+
+class NaturalLanguageQuery(BaseModel):
+    prompt: str = Field(min_length=2, max_length=300)
+    fallback_destination: Destination | None = None
+    replay_at_snapshot: bool = False
+    refresh_if_stale: bool = True
     previous_query_id: str | None = Field(default=None, pattern="^[a-f0-9]{16}$")
 
 
@@ -209,6 +218,32 @@ def query_agent(request: AgentQuery) -> dict:
     payload["review_action"] = ({"action": "revise_and_resubmit", "editable_fields": ["destination", "radius_km", "max_budget", "vehicle_type", "space_type"],
                                 "instruction": "調整條件後重新查詢；不會略過品質門檻。"}
                                if result.status != "ok" else None)
+    return payload
+
+
+@app.post("/api/agent/nl-query")
+def query_agent_nl(request: NaturalLanguageQuery) -> dict:
+    fallback = request.fallback_destination.model_dump() if request.fallback_destination else None
+    parsed = parse_nl_query(request.prompt, fallback_destination=fallback)
+    agent_query = AgentQuery(
+        **parsed["query"],
+        replay_at_snapshot=request.replay_at_snapshot,
+        refresh_if_stale=request.refresh_if_stale,
+        previous_query_id=request.previous_query_id,
+    )
+    payload = query_agent(agent_query)
+    payload["trace"] = [
+        {
+            "stage": "nl_intent_parse",
+            "prompt": request.prompt,
+            "matched_signals": parsed["matched_signals"],
+            "parsed_query": parsed["query"],
+        },
+        *payload["trace"],
+    ]
+    payload["parsed_query"] = parsed["query"]
+    payload["matched_signals"] = parsed["matched_signals"]
+    payload["ui_blocks"] = build_generative_ui_blocks(request.prompt, parsed, payload)
     return payload
 
 

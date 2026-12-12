@@ -73,6 +73,25 @@ class NLGenerativeUITests(unittest.TestCase):
         block_types = [block["type"] for block in payload["ui_blocks"]]
         self.assertIn("hitl_recovery", block_types)
 
+    def test_nl_query_roadside_with_budget_40_uses_roadside_baseline_and_hours(self):
+        response = self.client.post(
+            "/api/agent/nl-query",
+            json={
+                "prompt": "30 分鐘後到台中市政府找路邊車位，預算 40 元內",
+                "replay_at_snapshot": True,
+                "refresh_if_stale": False,
+            },
+        )
+        self.assertEqual(200, response.status_code)
+        payload = response.json()
+        self.assertEqual("ok", payload["status"])
+        self.assertGreater(len(payload["recommendations"]), 0)
+        top = payload["recommendations"][0]
+        self.assertEqual("roadside", top["source_type"])
+        self.assertEqual(20, top["fee"]["value"])
+        self.assertEqual("Estimated", top["fee"]["evidence_class"])
+        self.assertIn("08:00–20:00", top["business_hours"]["value"])
+
 
 if __name__ == "__main__":
     unittest.main()

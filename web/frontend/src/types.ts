@@ -18,7 +18,7 @@ export type Candidate = {
   observed_status_signal?: { value: string | null; evidence_class: 'Observed'; meaning: string }
   total_spaces: number | null
   fee: { value: number | null; evidence_class: string; raw_text?: string; source?: string }
-  business_hours: { value: string | null; evidence_class: 'Unknown' }
+  business_hours: { value: string | null; evidence_class: string }
   budget_constraint: string
   quality_flags: string[]
   future_availability: { status: string; evidence_class: string; reason: string; predicted_available_spaces?: number; full_probability?: number; high_risk?: boolean; target_time?: string }

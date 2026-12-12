@@ -182,6 +182,18 @@ class TaichungInformationAgent:
             fee = catalog.get("fees", {}).get(intent.vehicle_type, {"value": None, "evidence_class": "Unknown"})
             # Metadata joins must still identify the same official facility.
             if catalog and catalog.get("name") != candidate["display_name"]: fee = {"value": None, "evidence_class": "Unknown"}
+            roadside_policy = self.fee_catalog.get("roadside_policy", {}) if candidate["source_type"] == "roadside" else {}
+            fee_source = self.fee_catalog.get("source")
+            if not catalog and roadside_policy:
+                policy_fee = roadside_policy.get("fees", {}).get(intent.vehicle_type)
+                if policy_fee:
+                    fee = dict(policy_fee)
+                    fee_source = roadside_policy.get("source", fee_source)
+            business_hours = (
+                dict(roadside_policy["business_hours"])
+                if candidate["source_type"] == "roadside" and roadside_policy.get("business_hours")
+                else {"value": None, "evidence_class": "Unknown"}
+            )
             constraint = budget_status(fee, intent.max_budget)
             if constraint == "OVER_BUDGET" or (constraint == "UNKNOWN_NOT_VERIFIED" and intent.require_known_fee): continue
             route = None
@@ -193,8 +205,8 @@ class TaichungInformationAgent:
                 if route is None or (intent.max_walk_km is not None and route["distance_km"] > intent.max_walk_km): continue
             candidate = {**candidate, "distance_km": round(distance, 6), "distance_evidence_class": "Estimated",
                          "walking_route": route, "vehicle_type": intent.vehicle_type, "space_type": intent.space_type,
-                         "fee": {**fee, "source": self.fee_catalog.get("source"), "retrieved_at": self.fee_catalog.get("retrieved_at")},
-                         "business_hours": {"value": None, "evidence_class": "Unknown"}, "budget_constraint": constraint,
+                         "fee": {**fee, "source": fee_source, "retrieved_at": self.fee_catalog.get("retrieved_at")},
+                         "business_hours": business_hours, "budget_constraint": constraint,
                          "future_availability": self.predictor.predict(candidate, intent.arrival_minutes, now)
                             if self.predictor and intent.arrival_minutes else self.prediction_interface()}
             if self.predictor and not intent.arrival_minutes:

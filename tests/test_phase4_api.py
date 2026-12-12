@@ -62,6 +62,10 @@ class Phase4ApiTests(unittest.TestCase):
         payload = self.query(max_budget=40).json()
         self.assertIsNone(payload["recommendations"][0]["fee"]["value"])
         self.assertEqual("Unknown", payload["recommendations"][0]["fee"]["evidence_class"])
+        roadside = self.query(parking_type="roadside", max_budget=40).json()
+        self.assertEqual(20, roadside["recommendations"][0]["fee"]["value"])
+        self.assertEqual("Estimated", roadside["recommendations"][0]["fee"]["evidence_class"])
+        self.assertIn("08:00–20:00", roadside["recommendations"][0]["business_hours"]["value"])
 
     def test_no_candidate_and_invalid_input(self):
         self.assertEqual("no_candidates", self.query(radius_km=0.01, max_walk_km=0.01).json()["status"])

@@ -316,7 +316,7 @@ export default function App() {
                 <h3>推薦依據</h3>{Object.entries(selectedCandidate.rank_explanation).map(([name, value]) => <p key={name}>— {name}: {value}</p>)}
                 <dl><div><dt>擷取時間</dt><dd>{new Date(selectedCandidate.observed_at).toLocaleString('zh-TW')}</dd></div>
                   <div><dt>費率</dt><dd><EvidenceBadge value={selectedCandidate.fee.evidence_class} /> {selectedCandidate.fee.value == null ? '未提供' : `${Math.round(selectedCandidate.fee.value)} 元／時`}<small>{selectedCandidate.fee.raw_text}</small></dd></div>
-                  <div><dt>營業資訊</dt><dd><EvidenceBadge value="Unknown" /> 未提供</dd></div>
+                  <div><dt>收費／營業時段</dt><dd><EvidenceBadge value={selectedCandidate.business_hours.evidence_class} /> {selectedCandidate.business_hours.value ?? '未提供'}</dd></div>
                   <div><dt>抵達預測</dt><dd><EvidenceBadge value={selectedCandidate.future_availability.evidence_class} />{selectedCandidate.future_availability.predicted_available_spaces == null ? selectedCandidate.future_availability.reason : <><span>{selectedCandidate.future_availability.predicted_available_spaces} 格 · 滿位機率 {((selectedCandidate.future_availability.full_probability ?? 0)*100).toFixed(1)}%{selectedCandidate.future_availability.high_risk ? '（高風險）' : ''}</span><small>目標時間 {new Date(selectedCandidate.future_availability.target_time!).toLocaleString('zh-TW')} · 研究模型，非保證有位</small></>}</dd></div>
                   {selectedCandidate.walking_route && <div><dt>步行路線</dt><dd>{selectedCandidate.walking_route.duration_minutes} 分鐘 · {selectedCandidate.walking_route.provider}</dd></div>}
                 </dl>

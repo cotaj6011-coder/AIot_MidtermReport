@@ -27,10 +27,12 @@ class Phase4ApiTests(unittest.TestCase):
         payload.update(overrides)
         return self.client.post("/api/agent/query", json=payload)
 
-    def test_health_keeps_prediction_disabled(self):
+    def test_health_reports_loaded_model_status(self):
         response = self.client.get("/api/health")
         self.assertEqual(200, response.status_code)
-        self.assertEqual("DISABLED", response.json()["prediction"]["status"])
+        self.assertIn(response.json()["prediction"]["status"], {"DISABLED", "EXPERIMENTAL"})
+        if response.json()["prediction"]["status"] == "EXPERIMENTAL":
+            self.assertFalse(response.json()["prediction"]["production_go"])
 
     def test_quality_reports_capture_and_source_freshness_separately(self):
         response = self.client.get("/api/quality")

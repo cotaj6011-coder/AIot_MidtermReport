@@ -1,0 +1,42 @@
+{
+  "environment": "clean extracted local package; Render launcher on Windows Python 3.11; Docker not installed",
+  "directory": "C:\\Users\\Justin\\Documents\\物聯網應用與資料分析\\期中報告\\final\\deployment\\_smoke_completion_o069mveq\\ParkLens_Function_Update",
+  "health": {
+    "status": "ok",
+    "database": "ok",
+    "bind_policy": "public",
+    "management_policy": "localhost-only",
+    "admin_token_configured": false,
+    "prediction": {
+      "status": "EXPERIMENTAL",
+      "evidence_class": "Predicted",
+      "model_version": "2026-12-05T09:10:34.850552+00:00",
+      "production_go": false,
+      "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。"
+    }
+  },
+  "first_live_query_seconds": 3.671004899777472,
+  "refresh": {
+    "requested_at": "2026-12-05T09:26:04.389442+00:00",
+    "force_requested": false,
+    "sources": {
+      "roadside": {
+        "source": "roadside",
+        "fresh": true,
+        "capture_age_minutes": 0.06,
+        "captured_at": "2026-12-05T09:26:04.411461+00:00",
+        "source_updated_at": null,
+        "source_freshness": "UNVERIFIED",
+        "content_sha256": "d40b59b53b65a2df2fd77079d27c56c7c64c0baab50fd02ad34de680bc5904bb",
+        "action": "refreshed",
+        "network_request": true,
+        "content_changed": true,
+        "single_flight": "OWNER"
+      }
+    }
+  },
+  "predictions": 8,
+  "observations_before": 1,
+  "observations_after": 2,
+  "passed": true
+}

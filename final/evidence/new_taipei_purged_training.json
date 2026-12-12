@@ -1,0 +1,95 @@
+{
+  "split": "global chronological 60/20/20 with target-time purging",
+  "train_end": "2026-06-01 01:30:00",
+  "validation_end": "2026-07-31 06:30:00",
+  "eligible_train_rows": 25067905,
+  "purged_train_labels": 4966,
+  "eligible_validation_rows": 9127756,
+  "purged_validation_labels": 5047,
+  "full_test_rows": 9178935,
+  "fit_sampling": "seeded reservoir, at most 500000 train and 100000 validation rows per horizon; full test evaluation",
+  "horizons": {
+    "30": {
+      "fit_train_rows": 500000,
+      "fit_validation_rows": 100000,
+      "fit_seconds": {
+        "random_forest": 9.84152719983831,
+        "hist_gradient_boosting": 2.0975255998782814
+      },
+      "validation_mae": {
+        "persistence": 0.31146,
+        "random_forest": 0.4100860656708265,
+        "hist_gradient_boosting": 0.5170754771152619
+      },
+      "selected_by_validation": "persistence",
+      "test_metrics": {
+        "persistence": {
+          "n": 4682225,
+          "mae": 0.26430746066239874,
+          "rmse": 1.1111778378291908
+        },
+        "historical_mean": {
+          "n": 4682225,
+          "mae": 2.5621458312684844,
+          "rmse": 6.833238840093118
+        },
+        "historical_median": {
+          "n": 4682225,
+          "mae": 2.595714537426117,
+          "rmse": 8.580865374812346
+        },
+        "random_forest": {
+          "n": 4682225,
+          "mae": 0.3700730238192042,
+          "rmse": 1.2196363684232672
+        },
+        "hist_gradient_boosting": {
+          "n": 4682225,
+          "mae": 0.4737115584949182,
+          "rmse": 2.0624407740543633
+        }
+      }
+    },
+    "60": {
+      "fit_train_rows": 500000,
+      "fit_validation_rows": 100000,
+      "fit_seconds": {
+        "random_forest": 9.955714800395072,
+        "hist_gradient_boosting": 2.505117299966514
+      },
+      "validation_mae": {
+        "persistence": 0.46101,
+        "random_forest": 0.5738879078956907,
+        "hist_gradient_boosting": 0.6745594868673254
+      },
+      "selected_by_validation": "persistence",
+      "test_metrics": {
+        "persistence": {
+          "n": 4496710,
+          "mae": 0.3917831036468885,
+          "rmse": 1.462294089601431
+        },
+        "historical_mean": {
+          "n": 4496710,
+          "mae": 2.5867878231085375,
+          "rmse": 6.895461233789996
+        },
+        "historical_median": {
+          "n": 4496710,
+          "mae": 2.6229967020332645,
+          "rmse": 8.648718335773118
+        },
+        "random_forest": {
+          "n": 4496710,
+          "mae": 0.5064859430539153,
+          "rmse": 1.4679444767613385
+        },
+        "hist_gradient_boosting": {
+          "n": 4496710,
+          "mae": 0.6208958521411393,
+          "rmse": 2.254633707197259
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+【期末繳交文字：外部連結已補齊，請由第 7 組組長提交】
+
+第 7 組｜ParkLens 智慧停車資訊 Agent 與歷史預測分析
+
+本專題完成臺中停車資訊型 Agent／GIS，以及新北歷史資料的離線分桶預測比較。臺中網站保留來源、擷取時間、品質閘門、候選排序及決策 Trace；prediction 保持 DISABLED。新北實驗比較五種方法，Persistence 整體 MAE 最低，Random Forest 整體 RMSE 較低；相關資料缺失與時間切分限制均已揭露。
+
+資料統計截止：2026-12-05 13:21（Asia/Taipei）。
+驗證：53 項 Python 測試、2 項前端測試、正式建置通過；8 個固定快照情境符合記錄行為。展示套件可在獨立解壓目錄啟動；不包含全量原始歷史或即時擷取功能。
+
+GitHub：https://github.com/cotaj6011-coder/AIot_MidtermReport
+【Render 部署版本：5f92cd7；GitHub、Demo 與 YouTube 連結均已補齊】
+Demo 網址：https://parklens-final-demo.onrender.com/
+【Render 免費 Docker／新加坡已部署，外部 HTTP 與固定快照 replay 驗證通過；prediction 保持 DISABLED】
+YouTube：https://youtu.be/J015CCX04pM（不公開；19:01；繁體中文字幕；已實測播放）
+
+附件：會議格式論文 PDF、DIC3 專案解析 PDF、24 頁期末 PPTX、資訊圖表 PDF／PNG、開發對話紀錄。另提供程式碼與固定快照展示包、四個可信權重與離線實驗交接包、逐頁講稿及字幕。
+
+AI 使用：AI 協助程式、資料核對、報告、簡報及合成旁白；組員須能解釋架構、方法、結果與限制。開發紀錄註明可取得的來源範圍。
+
+iLearning 作業頁已可進入，目前「交作業」按鈕停用；小組作業須由第 7 組組長繳交，尚未提交。提交後須再次開啟作業頁確認附件、影片觀看權限與外部網址，保存實際成功提交紀錄。本草稿不是已提交證明。

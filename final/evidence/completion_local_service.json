@@ -1,0 +1,21 @@
+{
+  "health": {
+    "status": "ok",
+    "database": "ok",
+    "bind_policy": "localhost-only",
+    "management_policy": "localhost-only",
+    "admin_token_configured": false,
+    "prediction": {
+      "status": "EXPERIMENTAL",
+      "evidence_class": "Predicted",
+      "model_version": "2026-12-05T09:10:34.850552+00:00",
+      "production_go": false,
+      "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。"
+    }
+  },
+  "http_status": 200,
+  "status": "ok",
+  "predictions": 8,
+  "resume_trace_verified": true,
+  "model_sha256": "2d16bccb4af6a04009adef4ad67a1d18da8506988eff0f1bcf59d1b58ebbeade"
+}

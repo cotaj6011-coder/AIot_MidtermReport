@@ -16,6 +16,7 @@ from tools.capture_taichung import capture_source
 @dataclass(frozen=True)
 class RefreshPolicy:
     freshness_minutes: int = 30
+    source_freshness_minutes: dict[str, int] = field(default_factory=dict)
     status_cache_ttl_seconds: int = 10
     minimum_refresh_interval_seconds: int = 300
     source_minimum_refresh_interval_seconds: dict[str, int] = field(default_factory=dict)
@@ -124,7 +125,7 @@ class TaichungRefreshCoordinator:
                     "captured_at": None, "source_updated_at": None,
                     "source_freshness": "UNVERIFIED", "reason": type(error).__name__}
         age = max(0.0, (now - snapshot.observed_at.astimezone(timezone.utc)).total_seconds() / 60)
-        return {"source": source, "fresh": age <= self.policy.freshness_minutes,
+        return {"source": source, "fresh": bool(snapshot.quality.get("valid")) and age <= self.policy.source_freshness_minutes.get(source, self.policy.freshness_minutes),
                 "capture_age_minutes": round(age, 2), "captured_at": snapshot.observed_at.isoformat(),
                 "source_updated_at": snapshot.source_updated_at,
                 "source_freshness": "VERIFIED" if snapshot.source_updated_at else "UNVERIFIED",

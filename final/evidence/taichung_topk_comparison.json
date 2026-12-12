@@ -1,0 +1,230 @@
+{
+  "queries": 1140,
+  "destinations": {
+    "city_hall": [
+      24.1618,
+      120.6466
+    ],
+    "station": [
+      24.137,
+      120.686
+    ],
+    "nchu": [
+      24.121,
+      120.675
+    ],
+    "fengchia": [
+      24.179,
+      120.645
+    ],
+    "park": [
+      24.145,
+      120.684
+    ]
+  },
+  "time_sampling": "every sixth held-out capture",
+  "radius_km": 1,
+  "definition": "Top-k has at least one section with observed available>0 at arrival; not actual driver success",
+  "missing_policy": "success if one known positive; failure only if all selected are matched zero; otherwise unknown",
+  "model_selection": "train/calibration/validation before all evaluated captures",
+  "metrics": {
+    "30/fixed_nearest/top1": {
+      "queries": 570,
+      "resolved": 511,
+      "success": 431,
+      "unknown": 59,
+      "selected": 570,
+      "matched": 511,
+      "success_rate_resolved": 0.8434442270058709,
+      "success_rate_lower_bound": 0.756140350877193,
+      "label_coverage": 0.8964912280701754
+    },
+    "30/fixed_nearest/top3": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 511,
+      "unknown": 55,
+      "selected": 1710,
+      "matched": 1535,
+      "success_rate_resolved": 0.9922330097087378,
+      "success_rate_lower_bound": 0.8964912280701754,
+      "label_coverage": 0.8976608187134503
+    },
+    "30/fixed_nearest/top5": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 514,
+      "unknown": 55,
+      "selected": 2850,
+      "matched": 2563,
+      "success_rate_resolved": 0.9980582524271845,
+      "success_rate_lower_bound": 0.9017543859649123,
+      "label_coverage": 0.899298245614035
+    },
+    "30/agent_without_prediction/top1": {
+      "queries": 570,
+      "resolved": 511,
+      "success": 478,
+      "unknown": 59,
+      "selected": 570,
+      "matched": 511,
+      "success_rate_resolved": 0.9354207436399217,
+      "success_rate_lower_bound": 0.8385964912280702,
+      "label_coverage": 0.8964912280701754
+    },
+    "30/agent_without_prediction/top3": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 511,
+      "unknown": 55,
+      "selected": 1710,
+      "matched": 1534,
+      "success_rate_resolved": 0.9922330097087378,
+      "success_rate_lower_bound": 0.8964912280701754,
+      "label_coverage": 0.8970760233918129
+    },
+    "30/agent_without_prediction/top5": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 514,
+      "unknown": 55,
+      "selected": 2850,
+      "matched": 2563,
+      "success_rate_resolved": 0.9980582524271845,
+      "success_rate_lower_bound": 0.9017543859649123,
+      "label_coverage": 0.899298245614035
+    },
+    "30/agent_with_risk/top1": {
+      "queries": 570,
+      "resolved": 511,
+      "success": 492,
+      "unknown": 59,
+      "selected": 570,
+      "matched": 511,
+      "success_rate_resolved": 0.9628180039138943,
+      "success_rate_lower_bound": 0.8631578947368421,
+      "label_coverage": 0.8964912280701754
+    },
+    "30/agent_with_risk/top3": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 515,
+      "unknown": 55,
+      "selected": 1710,
+      "matched": 1535,
+      "success_rate_resolved": 1.0,
+      "success_rate_lower_bound": 0.9035087719298246,
+      "label_coverage": 0.8976608187134503
+    },
+    "30/agent_with_risk/top5": {
+      "queries": 570,
+      "resolved": 515,
+      "success": 515,
+      "unknown": 55,
+      "selected": 2850,
+      "matched": 2562,
+      "success_rate_resolved": 1.0,
+      "success_rate_lower_bound": 0.9035087719298246,
+      "label_coverage": 0.8989473684210526
+    },
+    "60/fixed_nearest/top1": {
+      "queries": 570,
+      "resolved": 492,
+      "success": 422,
+      "unknown": 78,
+      "selected": 570,
+      "matched": 492,
+      "success_rate_resolved": 0.8577235772357723,
+      "success_rate_lower_bound": 0.7403508771929824,
+      "label_coverage": 0.8631578947368421
+    },
+    "60/fixed_nearest/top3": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 492,
+      "unknown": 75,
+      "selected": 1710,
+      "matched": 1474,
+      "success_rate_resolved": 0.9939393939393939,
+      "success_rate_lower_bound": 0.8631578947368421,
+      "label_coverage": 0.8619883040935673
+    },
+    "60/fixed_nearest/top5": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 494,
+      "unknown": 75,
+      "selected": 2850,
+      "matched": 2462,
+      "success_rate_resolved": 0.997979797979798,
+      "success_rate_lower_bound": 0.8666666666666667,
+      "label_coverage": 0.863859649122807
+    },
+    "60/agent_without_prediction/top1": {
+      "queries": 570,
+      "resolved": 492,
+      "success": 452,
+      "unknown": 78,
+      "selected": 570,
+      "matched": 492,
+      "success_rate_resolved": 0.9186991869918699,
+      "success_rate_lower_bound": 0.7929824561403509,
+      "label_coverage": 0.8631578947368421
+    },
+    "60/agent_without_prediction/top3": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 493,
+      "unknown": 75,
+      "selected": 1710,
+      "matched": 1476,
+      "success_rate_resolved": 0.9959595959595959,
+      "success_rate_lower_bound": 0.8649122807017544,
+      "label_coverage": 0.8631578947368421
+    },
+    "60/agent_without_prediction/top5": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 494,
+      "unknown": 75,
+      "selected": 2850,
+      "matched": 2462,
+      "success_rate_resolved": 0.997979797979798,
+      "success_rate_lower_bound": 0.8666666666666667,
+      "label_coverage": 0.863859649122807
+    },
+    "60/agent_with_risk/top1": {
+      "queries": 570,
+      "resolved": 492,
+      "success": 471,
+      "unknown": 78,
+      "selected": 570,
+      "matched": 492,
+      "success_rate_resolved": 0.9573170731707317,
+      "success_rate_lower_bound": 0.8263157894736842,
+      "label_coverage": 0.8631578947368421
+    },
+    "60/agent_with_risk/top3": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 494,
+      "unknown": 75,
+      "selected": 1710,
+      "matched": 1476,
+      "success_rate_resolved": 0.997979797979798,
+      "success_rate_lower_bound": 0.8666666666666667,
+      "label_coverage": 0.8631578947368421
+    },
+    "60/agent_with_risk/top5": {
+      "queries": 570,
+      "resolved": 495,
+      "success": 495,
+      "unknown": 75,
+      "selected": 2850,
+      "matched": 2463,
+      "success_rate_resolved": 1.0,
+      "success_rate_lower_bound": 0.868421052631579,
+      "label_coverage": 0.8642105263157894
+    }
+  }
+}

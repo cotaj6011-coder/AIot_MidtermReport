@@ -1,0 +1,171 @@
+{
+  "observations": 1227836,
+  "entities": 361,
+  "first_observed_at": "2026-11-09T16:34:05.059927+00:00",
+  "last_observed_at": "2026-12-05T09:06:20.750867+00:00",
+  "split": "60% train / 10% calibrate / 10% select threshold and model / 20% test; purge labels crossing boundaries",
+  "train_end": "2026-11-25T20:26:21.103774+00:00",
+  "calibration_end": "2026-11-28T05:46:20.804526+00:00",
+  "validation_end": "2026-11-30T14:36:20.483878+00:00",
+  "label_policy": "first valid observation in [arrival, arrival+10min]; exclude faulty sensors and changed capacity",
+  "production_go": false,
+  "limitations": [
+    "Less than eight continuous weeks",
+    "Source update time unavailable",
+    "Observed availability is not actual driver parking success"
+  ],
+  "horizons": {
+    "30": {
+      "train_rows": 655856,
+      "calibration_rows": 111284,
+      "validation_rows": 106756,
+      "test_rows": 207473,
+      "purged_rows": 2866,
+      "selected_regression": "persistence",
+      "validation_mae": {
+        "tree": 1.1955253325004622,
+        "persistence": 1.1484132039416988
+      },
+      "threshold": 0.36597938144329895,
+      "threshold_validation_recall": 0.8027237203543932,
+      "test_metrics": {
+        "mae": 1.16863399092894,
+        "rmse": 2.252513448128041,
+        "persistence_mae": 1.16863399092894,
+        "pr_auc": 0.7989813958848213,
+        "brier_score": 0.0822393302370374,
+        "full_prevalence": 0.22380743518433724,
+        "full_recall": 0.7904983417323513,
+        "ece": 0.004524006937421809,
+        "reliability_bins": [
+          {
+            "n": 119354,
+            "predicted": 0.018338589247808436,
+            "observed": 0.017452284799839134
+          },
+          {
+            "n": 20776,
+            "predicted": 0.1609537888822694,
+            "observed": 0.1580670003850597
+          },
+          {
+            "n": 5596,
+            "predicted": 0.2502435267683023,
+            "observed": 0.2550035739814153
+          },
+          {
+            "n": 10759,
+            "predicted": 0.31468520878619394,
+            "observed": 0.33153638814016173
+          },
+          {
+            "n": 8478,
+            "predicted": 0.4274612046747676,
+            "observed": 0.4167256428402925
+          },
+          {
+            "n": 8821,
+            "predicted": 0.549981846740692,
+            "observed": 0.5553792087064958
+          },
+          {
+            "n": 4714,
+            "predicted": 0.645932144626745,
+            "observed": 0.6654645736105218
+          },
+          {
+            "n": 9463,
+            "predicted": 0.7740474325123604,
+            "observed": 0.7520870759801331
+          },
+          {
+            "n": 9336,
+            "predicted": 0.8351232561509213,
+            "observed": 0.8441516709511568
+          },
+          {
+            "n": 10176,
+            "predicted": 0.9382967867286569,
+            "observed": 0.9341588050314465
+          }
+        ]
+      }
+    },
+    "60": {
+      "train_rows": 679959,
+      "calibration_rows": 113200,
+      "validation_rows": 110981,
+      "test_rows": 213556,
+      "purged_rows": 5721,
+      "selected_regression": "persistence",
+      "validation_mae": {
+        "tree": 1.5639126122734501,
+        "persistence": 1.5412728304844974
+      },
+      "threshold": 0.34985543163981825,
+      "threshold_validation_recall": 0.8012005518064204,
+      "test_metrics": {
+        "mae": 1.5858744310625785,
+        "rmse": 3.1329579413349706,
+        "persistence_mae": 1.5858744310625785,
+        "pr_auc": 0.7497514462775716,
+        "brier_score": 0.09322582683842078,
+        "full_prevalence": 0.22249901665137015,
+        "full_recall": 0.795205825406179,
+        "ece": 0.005612432097348328,
+        "reliability_bins": [
+          {
+            "n": 107665,
+            "predicted": 0.015175226835327165,
+            "observed": 0.015613244787071007
+          },
+          {
+            "n": 24334,
+            "predicted": 0.13153423318808807,
+            "observed": 0.12431166269417276
+          },
+          {
+            "n": 18958,
+            "predicted": 0.22742773824651544,
+            "observed": 0.23087878468192846
+          },
+          {
+            "n": 12473,
+            "predicted": 0.35266425732354045,
+            "observed": 0.3385713140383228
+          },
+          {
+            "n": 8749,
+            "predicted": 0.4430805298034715,
+            "observed": 0.44702251685906963
+          },
+          {
+            "n": 10611,
+            "predicted": 0.5363444092980835,
+            "observed": 0.5471680331731222
+          },
+          {
+            "n": 6671,
+            "predicted": 0.6862365532013207,
+            "observed": 0.6604706940488683
+          },
+          {
+            "n": 9575,
+            "predicted": 0.7600463451317676,
+            "observed": 0.7747258485639686
+          },
+          {
+            "n": 8336,
+            "predicted": 0.8598625854108696,
+            "observed": 0.8320537428023033
+          },
+          {
+            "n": 6184,
+            "predicted": 0.9336766452857367,
+            "observed": 0.9270698576972833
+          }
+        ]
+      }
+    }
+  }
+}

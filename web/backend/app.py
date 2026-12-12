@@ -20,6 +20,8 @@ from src.agent.taichung_mvp import TaichungInformationAgent, ToolSpec
 from src.connectors.taichung_snapshot import TaichungSnapshotConnector
 from tools.monitor_taichung import build_status
 from src.services.taichung_refresh import TaichungRefreshCoordinator
+from src.services.taichung_prediction import TaichungPredictor
+from src.services.pedestrian_routes import PedestrianRouter
 
 ROOT = Path(__file__).resolve().parents[2]
 DATABASE = ROOT / "data/taichung_capture/capture.sqlite3"
@@ -27,6 +29,11 @@ DIST = ROOT / "web/frontend/dist"
 POLICY = json.loads((ROOT / "config/taichung_quality_policy.json").read_text(encoding="utf-8"))
 HARD_STALE_MINUTES = int(POLICY["freshness"]["hard_stale_minutes"])
 REFRESH_COORDINATOR = TaichungRefreshCoordinator.from_project(ROOT)
+PREDICTOR = TaichungPredictor(ROOT / "models/taichung/portable_model.json")
+WALKING_ROUTER = PedestrianRouter()
+FEE_PATH = ROOT / "config/taichung_fee_catalog.json"
+FEE_CATALOG = json.loads(FEE_PATH.read_text(encoding="utf-8")) if FEE_PATH.exists() else {}
+DEPLOYMENT_MODE = os.getenv("TAICHUNG_DEPLOYMENT_MODE", "local")
 ALLOWED_ORIGINS = [value.strip() for value in os.getenv(
     "TAICHUNG_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 ).split(",") if value.strip()]
@@ -51,6 +58,11 @@ class AgentQuery(BaseModel):
     require_known_fee: bool = False
     replay_at_snapshot: bool = False
     refresh_if_stale: bool = True
+    arrival_minutes: int = Field(default=0, ge=0, le=60)
+    vehicle_type: str = Field(default="car", pattern="^(car|motorcycle)$")
+    space_type: str = Field(default="general", pattern="^(general|accessible|family|electric)$")
+    walking_mode: str = Field(default="straight_line", pattern="^(straight_line|pedestrian_route)$")
+    previous_query_id: str | None = Field(default=None, pattern="^[a-f0-9]{16}$")
 
 
 class RefreshRequest(BaseModel):
@@ -84,7 +96,7 @@ def _rejection_reasons(trace: list[dict]) -> list[dict]:
             reasons.append({"scope": entry.get("source"), "reason": entry.get("reason")})
         elif entry.get("stage") == "tool_result" and entry.get("status") == "error":
             reasons.append({"scope": entry.get("tool"), "reason": entry.get("error")})
-        elif entry.get("stage") == "human_in_the_loop":
+        elif entry.get("stage") == "human_in_the_loop" and entry.get("reason"):
             reasons.append({"scope": "query", "reason": entry.get("reason")})
     return reasons
 
@@ -97,11 +109,13 @@ def _quality_payload(now: datetime | None = None) -> dict:
         failed = con.execute("SELECT count(*) FROM capture_events WHERE success=0").fetchone()[0]
     finally:
         con.close()
-    for source in status["sources"].values():
+    for name, source in status["sources"].items():
         observed = datetime.fromisoformat(source["latest_observed_at"]).astimezone(timezone.utc)
         age = max(0.0, (now - observed).total_seconds() / 60)
         source["capture_age_minutes"] = round(age, 1)
-        source["capture_freshness"] = "STALE" if age > HARD_STALE_MINUTES else "CURRENT_CAPTURE"
+        threshold = REFRESH_COORDINATOR.policy.source_freshness_minutes.get(name, HARD_STALE_MINUTES)
+        source["freshness_threshold_minutes"] = threshold
+        source["capture_freshness"] = "STALE" if age > threshold else "CURRENT_CAPTURE"
         source["source_freshness"] = "UNVERIFIED"
     status["failed_capture_events"] = failed
     status["freshness_threshold_minutes"] = HARD_STALE_MINUTES
@@ -141,8 +155,9 @@ def health() -> dict:
     except sqlite3.Error:
         database = "unavailable"
     return {"status": "ok" if database == "ok" else "degraded", "database": database,
-            "bind_policy": "localhost-only", "admin_token_configured": bool(os.getenv("TAICHUNG_ADMIN_TOKEN")),
-            "prediction": TaichungInformationAgent.prediction_interface()}
+            "bind_policy": "public" if DEPLOYMENT_MODE == "public" else "localhost-only",
+            "management_policy": "localhost-only", "admin_token_configured": bool(os.getenv("TAICHUNG_ADMIN_TOKEN")),
+            "prediction": PREDICTOR.status()}
 
 
 @app.get("/api/quality")
@@ -158,7 +173,9 @@ def operations_status() -> dict:
     try:
         status = _quality_payload()
         status["operations"]["service_health"] = "HEALTHY"
-        status["operations"]["bind_policy"] = "localhost-only"
+        status["operations"]["bind_policy"] = "public" if DEPLOYMENT_MODE == "public" else "localhost-only"
+        status["operations"]["prediction"] = PREDICTOR.status()
+        status["operations"]["data_mode"] = "fixed_snapshot" if REFRESH_COORDINATOR.policy.maximum_requests_per_source_per_hour == 0 else "refresh_on_query"
         return status
     except (OSError, sqlite3.Error) as error:
         raise HTTPException(status_code=503, detail=f"operations status unavailable: {type(error).__name__}") from error
@@ -174,6 +191,8 @@ def query_agent(request: AgentQuery) -> dict:
     agent = TaichungInformationAgent(
         _registry(), ROOT / "logs/phase4_agent_decisions.jsonl",
         max_capture_age_minutes=HARD_STALE_MINUTES,
+        source_max_age_minutes=REFRESH_COORDINATOR.policy.source_freshness_minutes,
+        fee_catalog=FEE_CATALOG, predictor=PREDICTOR, walking_router=WALKING_ROUTER,
     )
     now = _snapshot_replay_time() if request.replay_at_snapshot else datetime.now(timezone.utc)
     result = agent.run(request.model_dump(exclude={"replay_at_snapshot", "refresh_if_stale"}), now=now)
@@ -186,6 +205,10 @@ def query_agent(request: AgentQuery) -> dict:
     payload["rejected_reasons"] = _rejection_reasons(list(result.trace))
     payload["response_generated_at"] = datetime.now(timezone.utc).isoformat()
     payload["refresh"] = refresh
+    payload["previous_query_id"] = request.previous_query_id
+    payload["review_action"] = ({"action": "revise_and_resubmit", "editable_fields": ["destination", "radius_km", "max_budget", "vehicle_type", "space_type"],
+                                "instruction": "調整條件後重新查詢；不會略過品質門檻。"}
+                               if result.status != "ok" else None)
     return payload
 
 

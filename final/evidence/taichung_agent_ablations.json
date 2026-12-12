@@ -1,0 +1,222 @@
+{
+  "design": "same deterministic injected source conditions; behavior comparison, not real-world uptime",
+  "outcomes": [
+    {
+      "case": "healthy",
+      "variant": "agent",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "healthy",
+      "variant": "without_retry",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "healthy",
+      "variant": "fixed_fail_fast",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "healthy",
+      "variant": "without_quality_gate",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "transient_roadside",
+      "variant": "agent",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 2,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "transient_roadside",
+      "variant": "without_retry",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "transient_roadside",
+      "variant": "fixed_fail_fast",
+      "status": "failed",
+      "candidates": 0,
+      "calls": {
+        "road": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "transient_roadside",
+      "variant": "without_quality_gate",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 2,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "permanent_roadside",
+      "variant": "agent",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 2,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "permanent_roadside",
+      "variant": "without_retry",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "permanent_roadside",
+      "variant": "fixed_fail_fast",
+      "status": "failed",
+      "candidates": 0,
+      "calls": {
+        "road": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "permanent_roadside",
+      "variant": "without_quality_gate",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 2,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "stale_roadside",
+      "variant": "agent",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "stale_roadside",
+      "variant": "without_retry",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "stale_roadside",
+      "variant": "fixed_fail_fast",
+      "status": "ok",
+      "candidates": 1,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "stale_roadside",
+      "variant": "without_quality_gate",
+      "status": "ok",
+      "candidates": 2,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": true
+    },
+    {
+      "case": "all_failed",
+      "variant": "agent",
+      "status": "human_review_required",
+      "candidates": 0,
+      "calls": {
+        "road": 2,
+        "off": 2
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "all_failed",
+      "variant": "without_retry",
+      "status": "human_review_required",
+      "candidates": 0,
+      "calls": {
+        "road": 1,
+        "off": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "all_failed",
+      "variant": "fixed_fail_fast",
+      "status": "failed",
+      "candidates": 0,
+      "calls": {
+        "road": 1
+      },
+      "stale_recommended": false
+    },
+    {
+      "case": "all_failed",
+      "variant": "without_quality_gate",
+      "status": "human_review_required",
+      "candidates": 0,
+      "calls": {
+        "road": 2,
+        "off": 2
+      },
+      "stale_recommended": false
+    }
+  ]
+}

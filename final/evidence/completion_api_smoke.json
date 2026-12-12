@@ -1,0 +1,3161 @@
+{
+  "arrival30": {
+    "http_status": 200,
+    "elapsed_seconds": 0.06200909987092018,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 1.5,
+        "parking_type": "roadside",
+        "max_budget": null,
+        "max_walk_km": 1.5,
+        "top_k": 5,
+        "require_known_fee": false,
+        "arrival_minutes": 30,
+        "vehicle_type": "car",
+        "space_type": "general",
+        "walking_mode": "straight_line"
+      },
+      "recommendations": [
+        {
+          "entity_key": "roadside:6434302",
+          "display_name": "路段 6434302",
+          "source_type": "roadside",
+          "latitude": 24.158768749999997,
+          "longitude": 120.64259600000003,
+          "total_spaces": 24,
+          "observed_available_spaces": 15,
+          "observed_occupied_spaces": 9,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.527853,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 30,
+            "target_time": "2026-12-05T09:50:37.348776+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 15,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.000349,
+            "risk_threshold": 0.36597938144329895,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.16863399092894,
+              "rmse": 2.252513448128041,
+              "persistence_mae": 1.16863399092894,
+              "pr_auc": 0.7989813958848213,
+              "brier_score": 0.0822393302370374,
+              "full_prevalence": 0.22380743518433724,
+              "full_recall": 0.7904983417323513,
+              "ece": 0.004524006937421809,
+              "reliability_bins": [
+                {
+                  "n": 119354,
+                  "predicted": 0.018338589247808436,
+                  "observed": 0.017452284799839134
+                },
+                {
+                  "n": 20776,
+                  "predicted": 0.1609537888822694,
+                  "observed": 0.1580670003850597
+                },
+                {
+                  "n": 5596,
+                  "predicted": 0.2502435267683023,
+                  "observed": 0.2550035739814153
+                },
+                {
+                  "n": 10759,
+                  "predicted": 0.31468520878619394,
+                  "observed": 0.33153638814016173
+                },
+                {
+                  "n": 8478,
+                  "predicted": 0.4274612046747676,
+                  "observed": 0.4167256428402925
+                },
+                {
+                  "n": 8821,
+                  "predicted": 0.549981846740692,
+                  "observed": 0.5553792087064958
+                },
+                {
+                  "n": 4714,
+                  "predicted": 0.645932144626745,
+                  "observed": 0.6654645736105218
+                },
+                {
+                  "n": 9463,
+                  "predicted": 0.7740474325123604,
+                  "observed": 0.7520870759801331
+                },
+                {
+                  "n": 9336,
+                  "predicted": 0.8351232561509213,
+                  "observed": 0.8441516709511568
+                },
+                {
+                  "n": 10176,
+                  "predicted": 0.9382967867286569,
+                  "observed": 0.9341588050314465
+                }
+              ]
+            }
+          },
+          "rank_score": 0.44106429999999996,
+          "rank_explanation": {
+            "proximity_component": 0.453669,
+            "observed_availability_component": 0.1875,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0001
+          }
+        },
+        {
+          "entity_key": "roadside:6457101",
+          "display_name": "路段 6457101",
+          "source_type": "roadside",
+          "latitude": 24.15779170833333,
+          "longitude": 120.64466083333333,
+          "total_spaces": 24,
+          "observed_available_spaces": 7,
+          "observed_occupied_spaces": 17,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.487193,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 30,
+            "target_time": "2026-12-05T09:50:37.348776+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 7,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.011531,
+            "risk_threshold": 0.36597938144329895,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.16863399092894,
+              "rmse": 2.252513448128041,
+              "persistence_mae": 1.16863399092894,
+              "pr_auc": 0.7989813958848213,
+              "brier_score": 0.0822393302370374,
+              "full_prevalence": 0.22380743518433724,
+              "full_recall": 0.7904983417323513,
+              "ece": 0.004524006937421809,
+              "reliability_bins": [
+                {
+                  "n": 119354,
+                  "predicted": 0.018338589247808436,
+                  "observed": 0.017452284799839134
+                },
+                {
+                  "n": 20776,
+                  "predicted": 0.1609537888822694,
+                  "observed": 0.1580670003850597
+                },
+                {
+                  "n": 5596,
+                  "predicted": 0.2502435267683023,
+                  "observed": 0.2550035739814153
+                },
+                {
+                  "n": 10759,
+                  "predicted": 0.31468520878619394,
+                  "observed": 0.33153638814016173
+                },
+                {
+                  "n": 8478,
+                  "predicted": 0.4274612046747676,
+                  "observed": 0.4167256428402925
+                },
+                {
+                  "n": 8821,
+                  "predicted": 0.549981846740692,
+                  "observed": 0.5553792087064958
+                },
+                {
+                  "n": 4714,
+                  "predicted": 0.645932144626745,
+                  "observed": 0.6654645736105218
+                },
+                {
+                  "n": 9463,
+                  "predicted": 0.7740474325123604,
+                  "observed": 0.7520870759801331
+                },
+                {
+                  "n": 9336,
+                  "predicted": 0.8351232561509213,
+                  "observed": 0.8441516709511568
+                },
+                {
+                  "n": 10176,
+                  "predicted": 0.9382967867286569,
+                  "observed": 0.9341588050314465
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3566837,
+          "rank_explanation": {
+            "proximity_component": 0.472643,
+            "observed_availability_component": 0.0875,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0035
+          }
+        },
+        {
+          "entity_key": "roadside:6457402",
+          "display_name": "路段 6457402",
+          "source_type": "roadside",
+          "latitude": 24.16144023529412,
+          "longitude": 120.64241688235292,
+          "total_spaces": 34,
+          "observed_available_spaces": 6,
+          "observed_occupied_spaces": 28,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.426274,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 30,
+            "target_time": "2026-12-05T09:50:37.348776+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 6,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.011531,
+            "risk_threshold": 0.36597938144329895,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.16863399092894,
+              "rmse": 2.252513448128041,
+              "persistence_mae": 1.16863399092894,
+              "pr_auc": 0.7989813958848213,
+              "brier_score": 0.0822393302370374,
+              "full_prevalence": 0.22380743518433724,
+              "full_recall": 0.7904983417323513,
+              "ece": 0.004524006937421809,
+              "reliability_bins": [
+                {
+                  "n": 119354,
+                  "predicted": 0.018338589247808436,
+                  "observed": 0.017452284799839134
+                },
+                {
+                  "n": 20776,
+                  "predicted": 0.1609537888822694,
+                  "observed": 0.1580670003850597
+                },
+                {
+                  "n": 5596,
+                  "predicted": 0.2502435267683023,
+                  "observed": 0.2550035739814153
+                },
+                {
+                  "n": 10759,
+                  "predicted": 0.31468520878619394,
+                  "observed": 0.33153638814016173
+                },
+                {
+                  "n": 8478,
+                  "predicted": 0.4274612046747676,
+                  "observed": 0.4167256428402925
+                },
+                {
+                  "n": 8821,
+                  "predicted": 0.549981846740692,
+                  "observed": 0.5553792087064958
+                },
+                {
+                  "n": 4714,
+                  "predicted": 0.645932144626745,
+                  "observed": 0.6654645736105218
+                },
+                {
+                  "n": 9463,
+                  "predicted": 0.7740474325123604,
+                  "observed": 0.7520870759801331
+                },
+                {
+                  "n": 9336,
+                  "predicted": 0.8351232561509213,
+                  "observed": 0.8441516709511568
+                },
+                {
+                  "n": 10176,
+                  "predicted": 0.9382967867286569,
+                  "observed": 0.9341588050314465
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3505537,
+          "rank_explanation": {
+            "proximity_component": 0.501072,
+            "observed_availability_component": 0.052941,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0035
+          }
+        },
+        {
+          "entity_key": "roadside:6457301",
+          "display_name": "路段 6457301",
+          "source_type": "roadside",
+          "latitude": 24.161213666666665,
+          "longitude": 120.64111385185186,
+          "total_spaces": 27,
+          "observed_available_spaces": 9,
+          "observed_occupied_spaces": 18,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.560396,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 30,
+            "target_time": "2026-12-05T09:50:37.348776+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 9,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.008326,
+            "risk_threshold": 0.36597938144329895,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.16863399092894,
+              "rmse": 2.252513448128041,
+              "persistence_mae": 1.16863399092894,
+              "pr_auc": 0.7989813958848213,
+              "brier_score": 0.0822393302370374,
+              "full_prevalence": 0.22380743518433724,
+              "full_recall": 0.7904983417323513,
+              "ece": 0.004524006937421809,
+              "reliability_bins": [
+                {
+                  "n": 119354,
+                  "predicted": 0.018338589247808436,
+                  "observed": 0.017452284799839134
+                },
+                {
+                  "n": 20776,
+                  "predicted": 0.1609537888822694,
+                  "observed": 0.1580670003850597
+                },
+                {
+                  "n": 5596,
+                  "predicted": 0.2502435267683023,
+                  "observed": 0.2550035739814153
+                },
+                {
+                  "n": 10759,
+                  "predicted": 0.31468520878619394,
+                  "observed": 0.33153638814016173
+                },
+                {
+                  "n": 8478,
+                  "predicted": 0.4274612046747676,
+                  "observed": 0.4167256428402925
+                },
+                {
+                  "n": 8821,
+                  "predicted": 0.549981846740692,
+                  "observed": 0.5553792087064958
+                },
+                {
+                  "n": 4714,
+                  "predicted": 0.645932144626745,
+                  "observed": 0.6654645736105218
+                },
+                {
+                  "n": 9463,
+                  "predicted": 0.7740474325123604,
+                  "observed": 0.7520870759801331
+                },
+                {
+                  "n": 9336,
+                  "predicted": 0.8351232561509213,
+                  "observed": 0.8441516709511568
+                },
+                {
+                  "n": 10176,
+                  "predicted": 0.9382967867286569,
+                  "observed": 0.9341588050314465
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3359842,
+          "rank_explanation": {
+            "proximity_component": 0.438482,
+            "observed_availability_component": 0.1,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0025
+          }
+        },
+        {
+          "entity_key": "roadside:6457701",
+          "display_name": "路段 6457701",
+          "source_type": "roadside",
+          "latitude": 24.156516956521738,
+          "longitude": 120.64389782608696,
+          "total_spaces": 23,
+          "observed_available_spaces": 10,
+          "observed_occupied_spaces": 13,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.64827,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 30,
+            "target_time": "2026-12-05T09:50:37.348776+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 10,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.000349,
+            "risk_threshold": 0.36597938144329895,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.16863399092894,
+              "rmse": 2.252513448128041,
+              "persistence_mae": 1.16863399092894,
+              "pr_auc": 0.7989813958848213,
+              "brier_score": 0.0822393302370374,
+              "full_prevalence": 0.22380743518433724,
+              "full_recall": 0.7904983417323513,
+              "ece": 0.004524006937421809,
+              "reliability_bins": [
+                {
+                  "n": 119354,
+                  "predicted": 0.018338589247808436,
+                  "observed": 0.017452284799839134
+                },
+                {
+                  "n": 20776,
+                  "predicted": 0.1609537888822694,
+                  "observed": 0.1580670003850597
+                },
+                {
+                  "n": 5596,
+                  "predicted": 0.2502435267683023,
+                  "observed": 0.2550035739814153
+                },
+                {
+                  "n": 10759,
+                  "predicted": 0.31468520878619394,
+                  "observed": 0.33153638814016173
+                },
+                {
+                  "n": 8478,
+                  "predicted": 0.4274612046747676,
+                  "observed": 0.4167256428402925
+                },
+                {
+                  "n": 8821,
+                  "predicted": 0.549981846740692,
+                  "observed": 0.5553792087064958
+                },
+                {
+                  "n": 4714,
+                  "predicted": 0.645932144626745,
+                  "observed": 0.6654645736105218
+                },
+                {
+                  "n": 9463,
+                  "predicted": 0.7740474325123604,
+                  "observed": 0.7520870759801331
+                },
+                {
+                  "n": 9336,
+                  "predicted": 0.8351232561509213,
+                  "observed": 0.8441516709511568
+                },
+                {
+                  "n": 10176,
+                  "predicted": 0.9382967867286569,
+                  "observed": 0.9341588050314465
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3278043,
+          "rank_explanation": {
+            "proximity_component": 0.397474,
+            "observed_availability_component": 0.130435,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0001
+          }
+        }
+      ],
+      "limitations": [
+        "Arrival forecasts are experimental; availability does not guarantee parking success.",
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "42a9a854c7e6e4c2"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 1.5,
+            "parking_type": "roadside",
+            "max_budget": null,
+            "max_walk_km": 1.5,
+            "top_k": 5,
+            "require_known_fee": false,
+            "arrival_minutes": 30,
+            "vehicle_type": "car",
+            "space_type": "general",
+            "walking_mode": "straight_line"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_roadside_snapshot"
+          ],
+          "reason": "parking_type=roadside"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_roadside_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted roadside snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_roadside_snapshot",
+          "status": "ok",
+          "records": 10189,
+          "sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "roadside",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 4.28,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 30
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 360,
+          "within_constraints": 67,
+          "effective_radius_km": 1.5,
+          "unknown_fee_policy": "retain_with_warning"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": true
+        }
+      ],
+      "replans": 0,
+      "query_id": "42a9a854c7e6e4c2",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:37.385811+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  },
+  "arrival60": {
+    "http_status": 200,
+    "elapsed_seconds": 0.03711340017616749,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 1.5,
+        "parking_type": "roadside",
+        "max_budget": null,
+        "max_walk_km": 1.5,
+        "top_k": 5,
+        "require_known_fee": false,
+        "arrival_minutes": 60,
+        "vehicle_type": "car",
+        "space_type": "general",
+        "walking_mode": "straight_line"
+      },
+      "recommendations": [
+        {
+          "entity_key": "roadside:6434302",
+          "display_name": "路段 6434302",
+          "source_type": "roadside",
+          "latitude": 24.158768749999997,
+          "longitude": 120.64259600000003,
+          "total_spaces": 24,
+          "observed_available_spaces": 15,
+          "observed_occupied_spaces": 9,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.527853,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 60,
+            "target_time": "2026-12-05T10:20:37.389813+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 15,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.00026,
+            "risk_threshold": 0.34985543163981825,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.5858744310625785,
+              "rmse": 3.1329579413349706,
+              "persistence_mae": 1.5858744310625785,
+              "pr_auc": 0.7497514462775716,
+              "brier_score": 0.09322582683842078,
+              "full_prevalence": 0.22249901665137015,
+              "full_recall": 0.795205825406179,
+              "ece": 0.005612432097348328,
+              "reliability_bins": [
+                {
+                  "n": 107665,
+                  "predicted": 0.015175226835327165,
+                  "observed": 0.015613244787071007
+                },
+                {
+                  "n": 24334,
+                  "predicted": 0.13153423318808807,
+                  "observed": 0.12431166269417276
+                },
+                {
+                  "n": 18958,
+                  "predicted": 0.22742773824651544,
+                  "observed": 0.23087878468192846
+                },
+                {
+                  "n": 12473,
+                  "predicted": 0.35266425732354045,
+                  "observed": 0.3385713140383228
+                },
+                {
+                  "n": 8749,
+                  "predicted": 0.4430805298034715,
+                  "observed": 0.44702251685906963
+                },
+                {
+                  "n": 10611,
+                  "predicted": 0.5363444092980835,
+                  "observed": 0.5471680331731222
+                },
+                {
+                  "n": 6671,
+                  "predicted": 0.6862365532013207,
+                  "observed": 0.6604706940488683
+                },
+                {
+                  "n": 9575,
+                  "predicted": 0.7600463451317676,
+                  "observed": 0.7747258485639686
+                },
+                {
+                  "n": 8336,
+                  "predicted": 0.8598625854108696,
+                  "observed": 0.8320537428023033
+                },
+                {
+                  "n": 6184,
+                  "predicted": 0.9336766452857367,
+                  "observed": 0.9270698576972833
+                }
+              ]
+            }
+          },
+          "rank_score": 0.44109099999999996,
+          "rank_explanation": {
+            "proximity_component": 0.453669,
+            "observed_availability_component": 0.1875,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0001
+          }
+        },
+        {
+          "entity_key": "roadside:6457101",
+          "display_name": "路段 6457101",
+          "source_type": "roadside",
+          "latitude": 24.15779170833333,
+          "longitude": 120.64466083333333,
+          "total_spaces": 24,
+          "observed_available_spaces": 7,
+          "observed_occupied_spaces": 17,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.487193,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 60,
+            "target_time": "2026-12-05T10:20:37.389813+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 7,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.024361,
+            "risk_threshold": 0.34985543163981825,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.5858744310625785,
+              "rmse": 3.1329579413349706,
+              "persistence_mae": 1.5858744310625785,
+              "pr_auc": 0.7497514462775716,
+              "brier_score": 0.09322582683842078,
+              "full_prevalence": 0.22249901665137015,
+              "full_recall": 0.795205825406179,
+              "ece": 0.005612432097348328,
+              "reliability_bins": [
+                {
+                  "n": 107665,
+                  "predicted": 0.015175226835327165,
+                  "observed": 0.015613244787071007
+                },
+                {
+                  "n": 24334,
+                  "predicted": 0.13153423318808807,
+                  "observed": 0.12431166269417276
+                },
+                {
+                  "n": 18958,
+                  "predicted": 0.22742773824651544,
+                  "observed": 0.23087878468192846
+                },
+                {
+                  "n": 12473,
+                  "predicted": 0.35266425732354045,
+                  "observed": 0.3385713140383228
+                },
+                {
+                  "n": 8749,
+                  "predicted": 0.4430805298034715,
+                  "observed": 0.44702251685906963
+                },
+                {
+                  "n": 10611,
+                  "predicted": 0.5363444092980835,
+                  "observed": 0.5471680331731222
+                },
+                {
+                  "n": 6671,
+                  "predicted": 0.6862365532013207,
+                  "observed": 0.6604706940488683
+                },
+                {
+                  "n": 9575,
+                  "predicted": 0.7600463451317676,
+                  "observed": 0.7747258485639686
+                },
+                {
+                  "n": 8336,
+                  "predicted": 0.8598625854108696,
+                  "observed": 0.8320537428023033
+                },
+                {
+                  "n": 6184,
+                  "predicted": 0.9336766452857367,
+                  "observed": 0.9270698576972833
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3528347,
+          "rank_explanation": {
+            "proximity_component": 0.472643,
+            "observed_availability_component": 0.0875,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0073
+          }
+        },
+        {
+          "entity_key": "roadside:6457402",
+          "display_name": "路段 6457402",
+          "source_type": "roadside",
+          "latitude": 24.16144023529412,
+          "longitude": 120.64241688235292,
+          "total_spaces": 34,
+          "observed_available_spaces": 6,
+          "observed_occupied_spaces": 28,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.426274,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 60,
+            "target_time": "2026-12-05T10:20:37.389813+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 6,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.024361,
+            "risk_threshold": 0.34985543163981825,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.5858744310625785,
+              "rmse": 3.1329579413349706,
+              "persistence_mae": 1.5858744310625785,
+              "pr_auc": 0.7497514462775716,
+              "brier_score": 0.09322582683842078,
+              "full_prevalence": 0.22249901665137015,
+              "full_recall": 0.795205825406179,
+              "ece": 0.005612432097348328,
+              "reliability_bins": [
+                {
+                  "n": 107665,
+                  "predicted": 0.015175226835327165,
+                  "observed": 0.015613244787071007
+                },
+                {
+                  "n": 24334,
+                  "predicted": 0.13153423318808807,
+                  "observed": 0.12431166269417276
+                },
+                {
+                  "n": 18958,
+                  "predicted": 0.22742773824651544,
+                  "observed": 0.23087878468192846
+                },
+                {
+                  "n": 12473,
+                  "predicted": 0.35266425732354045,
+                  "observed": 0.3385713140383228
+                },
+                {
+                  "n": 8749,
+                  "predicted": 0.4430805298034715,
+                  "observed": 0.44702251685906963
+                },
+                {
+                  "n": 10611,
+                  "predicted": 0.5363444092980835,
+                  "observed": 0.5471680331731222
+                },
+                {
+                  "n": 6671,
+                  "predicted": 0.6862365532013207,
+                  "observed": 0.6604706940488683
+                },
+                {
+                  "n": 9575,
+                  "predicted": 0.7600463451317676,
+                  "observed": 0.7747258485639686
+                },
+                {
+                  "n": 8336,
+                  "predicted": 0.8598625854108696,
+                  "observed": 0.8320537428023033
+                },
+                {
+                  "n": 6184,
+                  "predicted": 0.9336766452857367,
+                  "observed": 0.9270698576972833
+                }
+              ]
+            }
+          },
+          "rank_score": 0.34670470000000003,
+          "rank_explanation": {
+            "proximity_component": 0.501072,
+            "observed_availability_component": 0.052941,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0073
+          }
+        },
+        {
+          "entity_key": "roadside:6457301",
+          "display_name": "路段 6457301",
+          "source_type": "roadside",
+          "latitude": 24.161213666666665,
+          "longitude": 120.64111385185186,
+          "total_spaces": 27,
+          "observed_available_spaces": 9,
+          "observed_occupied_spaces": 18,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.560396,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 60,
+            "target_time": "2026-12-05T10:20:37.389813+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 9,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.008328,
+            "risk_threshold": 0.34985543163981825,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.5858744310625785,
+              "rmse": 3.1329579413349706,
+              "persistence_mae": 1.5858744310625785,
+              "pr_auc": 0.7497514462775716,
+              "brier_score": 0.09322582683842078,
+              "full_prevalence": 0.22249901665137015,
+              "full_recall": 0.795205825406179,
+              "ece": 0.005612432097348328,
+              "reliability_bins": [
+                {
+                  "n": 107665,
+                  "predicted": 0.015175226835327165,
+                  "observed": 0.015613244787071007
+                },
+                {
+                  "n": 24334,
+                  "predicted": 0.13153423318808807,
+                  "observed": 0.12431166269417276
+                },
+                {
+                  "n": 18958,
+                  "predicted": 0.22742773824651544,
+                  "observed": 0.23087878468192846
+                },
+                {
+                  "n": 12473,
+                  "predicted": 0.35266425732354045,
+                  "observed": 0.3385713140383228
+                },
+                {
+                  "n": 8749,
+                  "predicted": 0.4430805298034715,
+                  "observed": 0.44702251685906963
+                },
+                {
+                  "n": 10611,
+                  "predicted": 0.5363444092980835,
+                  "observed": 0.5471680331731222
+                },
+                {
+                  "n": 6671,
+                  "predicted": 0.6862365532013207,
+                  "observed": 0.6604706940488683
+                },
+                {
+                  "n": 9575,
+                  "predicted": 0.7600463451317676,
+                  "observed": 0.7747258485639686
+                },
+                {
+                  "n": 8336,
+                  "predicted": 0.8598625854108696,
+                  "observed": 0.8320537428023033
+                },
+                {
+                  "n": 6184,
+                  "predicted": 0.9336766452857367,
+                  "observed": 0.9270698576972833
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3359836,
+          "rank_explanation": {
+            "proximity_component": 0.438482,
+            "observed_availability_component": 0.1,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0025
+          }
+        },
+        {
+          "entity_key": "roadside:6430101",
+          "display_name": "路段 6430101",
+          "source_type": "roadside",
+          "latitude": 24.159226333333336,
+          "longitude": 120.64907000000001,
+          "total_spaces": 18,
+          "observed_available_spaces": 3,
+          "observed_occupied_spaces": 15,
+          "space_type": "general",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.380388,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "EXPERIMENTAL",
+            "evidence_class": "Predicted",
+            "model_version": "2026-12-05T09:10:34.850552+00:00",
+            "production_go": false,
+            "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。",
+            "horizon_minutes": 60,
+            "target_time": "2026-12-05T10:20:37.389813+00:00",
+            "feature_observed_at": "2026-12-05T09:16:20.776918+00:00",
+            "predicted_available_spaces": 3,
+            "feature_age_minutes": 4.28,
+            "freshness_assumption": "Latest observation is a proxy for current occupancy (at most ten minutes old).",
+            "full_probability": 0.129263,
+            "risk_threshold": 0.34985543163981825,
+            "high_risk": false,
+            "full_definition": "available_spaces == 0",
+            "test_metrics": {
+              "mae": 1.5858744310625785,
+              "rmse": 3.1329579413349706,
+              "persistence_mae": 1.5858744310625785,
+              "pr_auc": 0.7497514462775716,
+              "brier_score": 0.09322582683842078,
+              "full_prevalence": 0.22249901665137015,
+              "full_recall": 0.795205825406179,
+              "ece": 0.005612432097348328,
+              "reliability_bins": [
+                {
+                  "n": 107665,
+                  "predicted": 0.015175226835327165,
+                  "observed": 0.015613244787071007
+                },
+                {
+                  "n": 24334,
+                  "predicted": 0.13153423318808807,
+                  "observed": 0.12431166269417276
+                },
+                {
+                  "n": 18958,
+                  "predicted": 0.22742773824651544,
+                  "observed": 0.23087878468192846
+                },
+                {
+                  "n": 12473,
+                  "predicted": 0.35266425732354045,
+                  "observed": 0.3385713140383228
+                },
+                {
+                  "n": 8749,
+                  "predicted": 0.4430805298034715,
+                  "observed": 0.44702251685906963
+                },
+                {
+                  "n": 10611,
+                  "predicted": 0.5363444092980835,
+                  "observed": 0.5471680331731222
+                },
+                {
+                  "n": 6671,
+                  "predicted": 0.6862365532013207,
+                  "observed": 0.6604706940488683
+                },
+                {
+                  "n": 9575,
+                  "predicted": 0.7600463451317676,
+                  "observed": 0.7747258485639686
+                },
+                {
+                  "n": 8336,
+                  "predicted": 0.8598625854108696,
+                  "observed": 0.8320537428023033
+                },
+                {
+                  "n": 6184,
+                  "predicted": 0.9336766452857367,
+                  "observed": 0.9270698576972833
+                }
+              ]
+            }
+          },
+          "rank_score": 0.3337071,
+          "rank_explanation": {
+            "proximity_component": 0.522486,
+            "observed_availability_component": 0.05,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability.",
+            "arrival_risk_penalty": 0.0388
+          }
+        }
+      ],
+      "limitations": [
+        "Arrival forecasts are experimental; availability does not guarantee parking success.",
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "56f79be601f5cb55"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 1.5,
+            "parking_type": "roadside",
+            "max_budget": null,
+            "max_walk_km": 1.5,
+            "top_k": 5,
+            "require_known_fee": false,
+            "arrival_minutes": 60,
+            "vehicle_type": "car",
+            "space_type": "general",
+            "walking_mode": "straight_line"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_roadside_snapshot"
+          ],
+          "reason": "parking_type=roadside"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_roadside_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted roadside snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_roadside_snapshot",
+          "status": "ok",
+          "records": 10189,
+          "sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "roadside",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 4.28,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 30
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 360,
+          "within_constraints": 67,
+          "effective_radius_km": 1.5,
+          "unknown_fee_policy": "retain_with_warning"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": true
+        }
+      ],
+      "replans": 0,
+      "query_id": "56f79be601f5cb55",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:37.422843+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  },
+  "budget": {
+    "http_status": 200,
+    "elapsed_seconds": 0.015270099975168705,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 1.5,
+        "parking_type": "offstreet",
+        "max_budget": 40.0,
+        "max_walk_km": 1.5,
+        "top_k": 5,
+        "require_known_fee": true,
+        "arrival_minutes": 0,
+        "vehicle_type": "car",
+        "space_type": "general",
+        "walking_mode": "straight_line"
+      },
+      "recommendations": [
+        {
+          "entity_key": "offstreet:944",
+          "display_name": "西屯區-民營-順天經貿廣場P",
+          "source_type": "offstreet",
+          "latitude": 24.15983,
+          "longitude": 120.647377,
+          "total_spaces": 294,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.232807,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 40.0,
+            "evidence_class": "Estimated",
+            "raw_text": "40元/時，半小時計費(月租3000元)",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "WITHIN_BUDGET",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.391357,
+          "rank_explanation": {
+            "proximity_component": 0.591357,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:1642",
+          "display_name": "西屯區-交通局-惠中P(B區)",
+          "source_type": "offstreet",
+          "latitude": 24.1655,
+          "longitude": 120.646828,
+          "total_spaces": 109,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.412072,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 20.0,
+            "evidence_class": "Estimated",
+            "raw_text": "汽車：10元/半小時，月票：2,400元/月。",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "WITHIN_BUDGET",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.3077,
+          "rank_explanation": {
+            "proximity_component": 0.5077,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:1641",
+          "display_name": "西屯區-交通局-惠中P(A區)",
+          "source_type": "offstreet",
+          "latitude": 24.1655483,
+          "longitude": 120.64711,
+          "total_spaces": 217,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.419992,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 20.0,
+            "evidence_class": "Estimated",
+            "raw_text": "汽車：10元/半小時，月票：2,400元/月。",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "WITHIN_BUDGET",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.304004,
+          "rank_explanation": {
+            "proximity_component": 0.504004,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:574",
+          "display_name": "西屯區-交通局-大墩P",
+          "source_type": "offstreet",
+          "latitude": 24.1562271,
+          "longitude": 120.647804,
+          "total_spaces": 50,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.631604,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 20.0,
+            "evidence_class": "Estimated",
+            "raw_text": "汽車：10元/半小時，月票：1200元/月。",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "WITHIN_BUDGET",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.205251,
+          "rank_explanation": {
+            "proximity_component": 0.405251,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:1633",
+          "display_name": "西屯區-民營-Times台中四川一街P",
+          "source_type": "offstreet",
+          "latitude": 24.16479,
+          "longitude": 120.651978,
+          "total_spaces": 17,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.638929,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 40.0,
+            "evidence_class": "Estimated",
+            "raw_text": "汽車：平日每半小時新臺幣30元，假日每小時新臺幣40元",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "WITHIN_BUDGET",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.201833,
+          "rank_explanation": {
+            "proximity_component": 0.401833,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        }
+      ],
+      "limitations": [
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "25cc57b8240bf4bb"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 1.5,
+            "parking_type": "offstreet",
+            "max_budget": 40.0,
+            "max_walk_km": 1.5,
+            "top_k": 5,
+            "require_known_fee": true,
+            "arrival_minutes": 0,
+            "vehicle_type": "car",
+            "space_type": "general",
+            "walking_mode": "straight_line"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_offstreet_snapshot"
+          ],
+          "reason": "parking_type=offstreet"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_offstreet_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted offstreet snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_offstreet_snapshot",
+          "status": "ok",
+          "records": 1436,
+          "sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "offstreet",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 845.6,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 1500
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 1376,
+          "within_constraints": 23,
+          "effective_radius_km": 1.5,
+          "unknown_fee_policy": "exclude"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": false
+        }
+      ],
+      "replans": 0,
+      "query_id": "25cc57b8240bf4bb",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:37.438858+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  },
+  "motorcycle": {
+    "http_status": 200,
+    "elapsed_seconds": 0.010900000110268593,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 1.5,
+        "parking_type": "offstreet",
+        "max_budget": null,
+        "max_walk_km": 1.5,
+        "top_k": 5,
+        "require_known_fee": false,
+        "arrival_minutes": 0,
+        "vehicle_type": "motorcycle",
+        "space_type": "general",
+        "walking_mode": "straight_line"
+      },
+      "recommendations": [
+        {
+          "entity_key": "offstreet:1519",
+          "display_name": "西屯區-交通局(捷運市政府站)-臺灣大道市政大樓附屬平面P",
+          "source_type": "offstreet",
+          "latitude": 24.16295,
+          "longitude": 120.645561,
+          "total_spaces": 133,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "G",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.16572,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "motorcycle",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "raw_text": "依現場開單費率為主。機車每日每次20元，停車30分鐘內離場不收費（於機關上班日08:00~18:00期間，每日限一次）",
+            "unit": "TWD/hour",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.422664,
+          "rank_explanation": {
+            "proximity_component": 0.622664,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:578",
+          "display_name": "西屯區-交通局(捷運市政府站)-臺灣大道市政大樓附屬地下P",
+          "source_type": "offstreet",
+          "latitude": 24.16155,
+          "longitude": 120.648491,
+          "total_spaces": 722,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "G",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.193853,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "motorcycle",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.409535,
+          "rank_explanation": {
+            "proximity_component": 0.609535,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:3171",
+          "display_name": "西屯區-民營-嘟嘟房中信市政P",
+          "source_type": "offstreet",
+          "latitude": 24.16263,
+          "longitude": 120.64473,
+          "total_spaces": 208,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "G",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.210975,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "motorcycle",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.401545,
+          "rank_explanation": {
+            "proximity_component": 0.601545,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:1565",
+          "display_name": "西屯區-中捷-捷運市政府站轉乘機車P",
+          "source_type": "offstreet",
+          "latitude": 24.1617489,
+          "longitude": 120.648926,
+          "total_spaces": 5,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "G",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.23605,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "motorcycle",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "raw_text": "免費，皆為身障格位。",
+            "unit": "TWD/hour",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.389843,
+          "rank_explanation": {
+            "proximity_component": 0.589843,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:691",
+          "display_name": "西屯區-OT(捷運市政府站)-市政公園地下P",
+          "source_type": "offstreet",
+          "latitude": 24.15938,
+          "longitude": 120.647163,
+          "total_spaces": 800,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.275087,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "motorcycle",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.371626,
+          "rank_explanation": {
+            "proximity_component": 0.571626,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        }
+      ],
+      "limitations": [
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "961b39bd861a9aa8"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 1.5,
+            "parking_type": "offstreet",
+            "max_budget": null,
+            "max_walk_km": 1.5,
+            "top_k": 5,
+            "require_known_fee": false,
+            "arrival_minutes": 0,
+            "vehicle_type": "motorcycle",
+            "space_type": "general",
+            "walking_mode": "straight_line"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_offstreet_snapshot"
+          ],
+          "reason": "parking_type=offstreet"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_offstreet_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted offstreet snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_offstreet_snapshot",
+          "status": "ok",
+          "records": 1436,
+          "sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "offstreet",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 845.6,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 1500
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 241,
+          "within_constraints": 22,
+          "effective_radius_km": 1.5,
+          "unknown_fee_policy": "retain_with_warning"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": false
+        }
+      ],
+      "replans": 0,
+      "query_id": "961b39bd861a9aa8",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:37.449868+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  },
+  "family": {
+    "http_status": 200,
+    "elapsed_seconds": 0.016074199695140123,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 1.5,
+        "parking_type": "roadside",
+        "max_budget": null,
+        "max_walk_km": 1.5,
+        "top_k": 5,
+        "require_known_fee": false,
+        "arrival_minutes": 0,
+        "vehicle_type": "car",
+        "space_type": "family",
+        "walking_mode": "straight_line"
+      },
+      "recommendations": [
+        {
+          "entity_key": "roadside:6434302",
+          "display_name": "路段 6434302",
+          "source_type": "roadside",
+          "latitude": 24.160897,
+          "longitude": 120.64391,
+          "total_spaces": 1,
+          "observed_available_spaces": 1,
+          "observed_occupied_spaces": 0,
+          "space_type": "family",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.290796,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.664295,
+          "rank_explanation": {
+            "proximity_component": 0.564295,
+            "observed_availability_component": 0.3,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "roadside:6430403",
+          "display_name": "路段 6430403",
+          "source_type": "roadside",
+          "latitude": 24.158894,
+          "longitude": 120.648321,
+          "total_spaces": 1,
+          "observed_available_spaces": 1,
+          "observed_occupied_spaces": 0,
+          "space_type": "family",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.367289,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.628598,
+          "rank_explanation": {
+            "proximity_component": 0.528598,
+            "observed_availability_component": 0.3,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "roadside:6480001",
+          "display_name": "路段 6480001",
+          "source_type": "roadside",
+          "latitude": 24.164441,
+          "longitude": 120.65488,
+          "total_spaces": 1,
+          "observed_available_spaces": 1,
+          "observed_occupied_spaces": 0,
+          "space_type": "family",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.88988,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.384723,
+          "rank_explanation": {
+            "proximity_component": 0.284723,
+            "observed_availability_component": 0.3,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "roadside:6487205",
+          "display_name": "路段 6487205",
+          "source_type": "roadside",
+          "latitude": 24.170499,
+          "longitude": 120.643493,
+          "total_spaces": 1,
+          "observed_available_spaces": 1,
+          "observed_occupied_spaces": 0,
+          "space_type": "family",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 1.017348,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.325238,
+          "rank_explanation": {
+            "proximity_component": 0.225238,
+            "observed_availability_component": 0.3,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "roadside:6457201",
+          "display_name": "路段 6457201",
+          "source_type": "roadside",
+          "latitude": 24.166777,
+          "longitude": 120.638126,
+          "total_spaces": 1,
+          "observed_available_spaces": 1,
+          "observed_occupied_spaces": 0,
+          "space_type": "family",
+          "observed_fault_spaces": 0,
+          "availability_evidence_class": "Observed",
+          "observed_at": "2026-12-05T09:16:20.776918+00:00",
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\roadside\\2026\\12\\05\\20261205T091622.197556Z_6e24882df426.json",
+          "payload_sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f",
+          "quality_flags": [
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 1.022427,
+          "distance_evidence_class": "Estimated",
+          "walking_route": null,
+          "vehicle_type": "car",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.322867,
+          "rank_explanation": {
+            "proximity_component": 0.222867,
+            "observed_availability_component": 0.3,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        }
+      ],
+      "limitations": [
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "cea7b3ff2b2e2c0e"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 1.5,
+            "parking_type": "roadside",
+            "max_budget": null,
+            "max_walk_km": 1.5,
+            "top_k": 5,
+            "require_known_fee": false,
+            "arrival_minutes": 0,
+            "vehicle_type": "car",
+            "space_type": "family",
+            "walking_mode": "straight_line"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_roadside_snapshot"
+          ],
+          "reason": "parking_type=roadside"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_roadside_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted roadside snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_roadside_snapshot",
+          "status": "ok",
+          "records": 10189,
+          "sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "roadside",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 4.28,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 30
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 67,
+          "within_constraints": 14,
+          "effective_radius_km": 1.5,
+          "unknown_fee_policy": "retain_with_warning"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": false
+        }
+      ],
+      "replans": 0,
+      "query_id": "cea7b3ff2b2e2c0e",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:37.465883+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  },
+  "pedestrian": {
+    "http_status": 200,
+    "elapsed_seconds": 9.16647530021146,
+    "status": "ok",
+    "candidates": 5,
+    "response": {
+      "status": "ok",
+      "intent": {
+        "destination_label": "city hall",
+        "latitude": 24.1618,
+        "longitude": 120.6466,
+        "radius_km": 0.3,
+        "parking_type": "any",
+        "max_budget": null,
+        "max_walk_km": 0.8,
+        "top_k": 5,
+        "require_known_fee": false,
+        "arrival_minutes": 0,
+        "vehicle_type": "car",
+        "space_type": "general",
+        "walking_mode": "pedestrian_route"
+      },
+      "recommendations": [
+        {
+          "entity_key": "offstreet:1519",
+          "display_name": "西屯區-交通局(捷運市政府站)-臺灣大道市政大樓附屬平面P",
+          "source_type": "offstreet",
+          "latitude": 24.16295,
+          "longitude": 120.645561,
+          "total_spaces": 240,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "G",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.16572,
+          "distance_evidence_class": "Estimated",
+          "walking_route": {
+            "distance_km": 0.28,
+            "duration_minutes": 3.5,
+            "provider": "Valhalla / OpenStreetMap",
+            "evidence_class": "Estimated",
+            "mode": "pedestrian"
+          },
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "raw_text": "依現場開單費率為主。機車每日每次20元，停車30分鐘內離場不收費（於機關上班日08:00~18:00期間，每日限一次）",
+            "unit": "TWD/hour",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.11332,
+          "rank_explanation": {
+            "proximity_component": 0.31332,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:578",
+          "display_name": "西屯區-交通局(捷運市政府站)-臺灣大道市政大樓附屬地下P",
+          "source_type": "offstreet",
+          "latitude": 24.16155,
+          "longitude": 120.648491,
+          "total_spaces": 144,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.193853,
+          "distance_evidence_class": "Estimated",
+          "walking_route": {
+            "distance_km": 0.325,
+            "duration_minutes": 4.3,
+            "provider": "Valhalla / OpenStreetMap",
+            "evidence_class": "Estimated",
+            "mode": "pedestrian"
+          },
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.047676,
+          "rank_explanation": {
+            "proximity_component": 0.247676,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:3171",
+          "display_name": "西屯區-民營-嘟嘟房中信市政P",
+          "source_type": "offstreet",
+          "latitude": 24.16263,
+          "longitude": 120.64473,
+          "total_spaces": 180,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.210975,
+          "distance_evidence_class": "Estimated",
+          "walking_route": {
+            "distance_km": 0.282,
+            "duration_minutes": 3.5,
+            "provider": "Valhalla / OpenStreetMap",
+            "evidence_class": "Estimated",
+            "mode": "pedestrian"
+          },
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": 0.007725,
+          "rank_explanation": {
+            "proximity_component": 0.207725,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:944",
+          "display_name": "西屯區-民營-順天經貿廣場P",
+          "source_type": "offstreet",
+          "latitude": 24.15983,
+          "longitude": 120.647377,
+          "total_spaces": 294,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.232807,
+          "distance_evidence_class": "Estimated",
+          "walking_route": {
+            "distance_km": 0.283,
+            "duration_minutes": 3.7,
+            "provider": "Valhalla / OpenStreetMap",
+            "evidence_class": "Estimated",
+            "mode": "pedestrian"
+          },
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": 40.0,
+            "evidence_class": "Estimated",
+            "raw_text": "40元/時，半小時計費(月租3000元)",
+            "unit": "TWD/hour",
+            "basis": "maximum_stated_hourly_rate",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": -0.043216,
+          "rank_explanation": {
+            "proximity_component": 0.156784,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        },
+        {
+          "entity_key": "offstreet:1255",
+          "display_name": "西屯區-民營-大遠百地下P",
+          "source_type": "offstreet",
+          "latitude": 24.1632519,
+          "longitude": 120.644775,
+          "total_spaces": 1250,
+          "observed_available_spaces": null,
+          "availability_evidence_class": "Unknown",
+          "observed_status_signal": {
+            "value": "B",
+            "evidence_class": "Observed",
+            "meaning": "raw color code; not numeric count"
+          },
+          "service_status": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "observed_at": "2026-12-04T19:15:01.292386+00:00",
+          "source_updated_at": null,
+          "source_freshness": "UNVERIFIED",
+          "raw_path": "data\\taichung_capture\\raw\\offstreet\\2026\\11\\26\\20261126T191502.315887Z_d3d4aea3e068.json",
+          "payload_sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e",
+          "quality_flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable",
+            "service_status_unavailable"
+          ],
+          "distance_km": 0.245653,
+          "distance_evidence_class": "Estimated",
+          "walking_route": {
+            "distance_km": 0.374,
+            "duration_minutes": 4.7,
+            "provider": "Valhalla / OpenStreetMap",
+            "evidence_class": "Estimated",
+            "mode": "pedestrian"
+          },
+          "vehicle_type": "car",
+          "space_type": "general",
+          "fee": {
+            "value": null,
+            "evidence_class": "Unknown",
+            "raw_text": "50元/HR",
+            "unit": "TWD/hour",
+            "source": "https://data.gov.tw/dataset/116052",
+            "retrieved_at": "2026-12-05T09:10:16.672828+00:00"
+          },
+          "business_hours": {
+            "value": null,
+            "evidence_class": "Unknown"
+          },
+          "budget_constraint": "NOT_REQUESTED",
+          "future_availability": {
+            "status": "DISABLED",
+            "evidence_class": "Unknown",
+            "reason": "Taichung history and Ground Truth have not passed Go/No-Go; New Taipei models are not transferable."
+          },
+          "rank_score": -0.07319,
+          "rank_explanation": {
+            "proximity_component": 0.12681,
+            "observed_availability_component": 0.0,
+            "quality_penalty": 0.2,
+            "note": "Roadside availability is observed at capture time; off-street color is not numeric availability."
+          }
+        }
+      ],
+      "limitations": [
+        "Distances are straight-line estimates, not walking-route distances.",
+        "Observed snapshot status is not arrival-time availability.",
+        "Pedestrian routes are checked for the nearest 20 resources; provider failures are excluded.",
+        "Source update time and source freshness are UNVERIFIED."
+      ],
+      "trace": [
+        {
+          "stage": "intent",
+          "action": "parse",
+          "query_id": "a5f9ee9310943c9e"
+        },
+        {
+          "stage": "intent",
+          "action": "validated",
+          "intent": {
+            "destination_label": "city hall",
+            "latitude": 24.1618,
+            "longitude": 120.6466,
+            "radius_km": 0.3,
+            "parking_type": "any",
+            "max_budget": null,
+            "max_walk_km": 0.8,
+            "top_k": 5,
+            "require_known_fee": false,
+            "arrival_minutes": 0,
+            "vehicle_type": "car",
+            "space_type": "general",
+            "walking_mode": "pedestrian_route"
+          }
+        },
+        {
+          "stage": "planning",
+          "action": "select_tools",
+          "tools": [
+            "taichung_roadside_snapshot",
+            "taichung_offstreet_snapshot"
+          ],
+          "reason": "parking_type=any"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_roadside_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted roadside snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_roadside_snapshot",
+          "status": "ok",
+          "records": 10189,
+          "sha256": "6e24882df426d8772b465c1da882b617b337d4ae41e5d4d53dbc569ac728e61f"
+        },
+        {
+          "stage": "tool_selection",
+          "tool": "taichung_offstreet_snapshot",
+          "attempt": 1,
+          "capability": "verified persisted offstreet snapshot"
+        },
+        {
+          "stage": "tool_result",
+          "tool": "taichung_offstreet_snapshot",
+          "status": "ok",
+          "records": 1436,
+          "sha256": "d3d4aea3e068c595f1557b3d3c1455c342df9ec2c1e82cf56813fdb96719db0e"
+        },
+        {
+          "stage": "quality_gate",
+          "source": "roadside",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 4.28,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 30
+        },
+        {
+          "stage": "quality_gate",
+          "source": "offstreet",
+          "status": "pass_with_limitations",
+          "capture_age_minutes": 845.6,
+          "source_freshness": "UNVERIFIED",
+          "flags": [
+            "numeric_availability_unverified",
+            "source_timestamp_unavailable"
+          ],
+          "capture_threshold_minutes": 1500
+        },
+        {
+          "stage": "domain_rules",
+          "action": "filter_and_rank",
+          "input_candidates": 20,
+          "within_constraints": 9,
+          "effective_radius_km": 0.3,
+          "unknown_fee_policy": "retain_with_warning"
+        },
+        {
+          "stage": "decision",
+          "action": "recommend_resources",
+          "count": 5,
+          "prediction_used": false
+        }
+      ],
+      "replans": 0,
+      "query_id": "a5f9ee9310943c9e",
+      "mode": "CURRENT_DATA_CHECK",
+      "replay_disclaimer": null,
+      "rejected_reasons": [],
+      "response_generated_at": "2026-12-05T09:20:46.632500+00:00",
+      "refresh": null,
+      "previous_query_id": null,
+      "review_action": null
+    }
+  }
+}

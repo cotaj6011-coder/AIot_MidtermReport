@@ -1,0 +1,62 @@
+{
+  "GeneratedAt": "2026-12-05T17:23:29.0512982+08:00",
+  "Tasks": [
+    {
+      "Name": "SmartParking-Phase4-LocalService",
+      "State": "Running",
+      "StartWhenAvailable": true,
+      "WakeToRun": false,
+      "RestartCount": 3,
+      "LogonType": "Interactive",
+      "LastRunTime": "2026-12-05T17:22:22+08:00",
+      "LastTaskResult": 267009,
+      "Triggers": [
+        "MSFT_TaskBootTrigger",
+        "MSFT_TaskLogonTrigger"
+      ]
+    },
+    {
+      "Name": "SmartParking-TaichungBackup",
+      "State": "Ready",
+      "StartWhenAvailable": true,
+      "WakeToRun": true,
+      "RestartCount": 1,
+      "LogonType": "Interactive",
+      "LastRunTime": "2026-12-05T03:45:45+08:00",
+      "LastTaskResult": 0,
+      "Triggers": [
+        "MSFT_TaskDailyTrigger"
+      ]
+    },
+    {
+      "Name": "SmartParking-TaichungOffstreet-Pilot",
+      "State": "Ready",
+      "StartWhenAvailable": true,
+      "WakeToRun": true,
+      "RestartCount": 1,
+      "LogonType": "Interactive",
+      "LastRunTime": "2026-12-05T03:15:15+08:00",
+      "LastTaskResult": 0,
+      "Triggers": [
+        "MSFT_TaskDailyTrigger"
+      ]
+    },
+    {
+      "Name": "SmartParking-TaichungRoadside-Pilot",
+      "State": "Ready",
+      "StartWhenAvailable": true,
+      "WakeToRun": true,
+      "RestartCount": 1,
+      "LogonType": "Interactive",
+      "LastRunTime": "2026-12-05T17:16:16+08:00",
+      "LastTaskResult": 0,
+      "Triggers": [
+        "MSFT_TaskTimeTrigger"
+      ]
+    }
+  ],
+  "ServiceRestartVerified": true,
+  "SleepResume": "NOT_RUN",
+  "OSReboot": "NOT_RUN",
+  "Limitation": "Interactive principal requires user sign-in; boot trigger does not establish unattended pre-login service."
+}

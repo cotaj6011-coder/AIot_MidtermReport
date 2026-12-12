@@ -14,6 +14,7 @@ COPY src/ ./src/
 COPY web/backend/ ./web/backend/
 COPY tools/capture_taichung.py tools/monitor_taichung.py ./tools/
 COPY config/ ./config/
+COPY final/deployment/model/ ./models/taichung/
 COPY final/deployment/demo_data/ ./final/deployment/demo_data/
 COPY final/deployment/initialize_demo.py final/deployment/start_demo.py final/deployment/start_render.py ./final/deployment/
 COPY --from=frontend /build/web/frontend/dist/ ./web/frontend/dist/

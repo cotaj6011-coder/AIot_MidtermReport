@@ -17,11 +17,12 @@ export type Candidate = {
   observed_fault_spaces?: number
   observed_status_signal?: { value: string | null; evidence_class: 'Observed'; meaning: string }
   total_spaces: number | null
-  fee: { value: number | null; evidence_class: 'Unknown' }
+  fee: { value: number | null; evidence_class: string; raw_text?: string; source?: string }
   business_hours: { value: string | null; evidence_class: 'Unknown' }
   budget_constraint: string
   quality_flags: string[]
-  future_availability: { status: 'DISABLED'; evidence_class: 'Unknown'; reason: string }
+  future_availability: { status: string; evidence_class: string; reason: string; predicted_available_spaces?: number; full_probability?: number; high_risk?: boolean; target_time?: string }
+  walking_route?: { distance_km: number; duration_minutes: number; provider: string } | null
 }
 
 export type AgentResponse = {
@@ -36,6 +37,7 @@ export type AgentResponse = {
   rejected_reasons: { scope: string; reason: string }[]
   response_generated_at: string
   refresh: RefreshResponse | null
+  review_action?: { action: string; instruction: string } | null
 }
 
 export type RefreshSource = {
@@ -81,6 +83,9 @@ export type QualityResponse = {
   failed_capture_events: number
   limitations: string[]
   operations: {
+    bind_policy: string
+    data_mode: string
+    prediction: { status: string }
     database_integrity: string
     database_bytes: number
     database_wal_bytes: number

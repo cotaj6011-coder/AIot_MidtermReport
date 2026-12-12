@@ -405,14 +405,14 @@ def train_and_evaluate(features: Path = FEATURES / "supervised", output: Path = 
         FROM read_parquet('{source}')""").fetchone()
     columns = ",".join(FEATURE_COLUMNS + ["target_available", "bucket_time", "district", "entity_key", "weekday", "slot"])
     split_counts = con.execute(f"""SELECT
-      sum(bucket_time <= ?)::BIGINT, sum(bucket_time > ? AND bucket_time <= ?)::BIGINT,
+      sum(bucket_time <= ? AND target_time <= ?)::BIGINT, sum(bucket_time > ? AND bucket_time <= ? AND target_time <= ?)::BIGINT,
       sum(bucket_time > ?)::BIGINT FROM read_parquet('{source}')""",
-      [train_end, train_end, validation_end, validation_end]).fetchone()
+      [train_end, train_end, train_end, validation_end, validation_end, validation_end]).fetchone()
     fit_times, inference_times, metrics = {}, {}, []
     registry = {"created_by": "tools/phase2_pipeline.py", "trusted_local_artifacts": {}}
     for horizon in (30, 60):
-        train = con.execute(f"SELECT {columns} FROM read_parquet('{source}') WHERE horizon_minutes=? AND bucket_time <= ?",
-                            [horizon, train_end]).fetch_df()
+        train = con.execute(f"SELECT {columns} FROM read_parquet('{source}') WHERE horizon_minutes=? AND bucket_time <= ? AND target_time <= ?",
+                            [horizon, train_end, train_end]).fetch_df()
         test = con.execute(f"SELECT {columns} FROM read_parquet('{source}') WHERE horizon_minutes=? AND bucket_time > ?",
                            [horizon, validation_end]).fetch_df()
         baseline_mean = test["historical_mean"].fillna(test["available_spaces"]).to_numpy()
@@ -484,7 +484,7 @@ def train_and_evaluate(features: Path = FEATURES / "supervised", output: Path = 
                        "train_rows": int(split_counts[0]), "validation_rows": int(split_counts[1]),
                        "test_rows": int(split_counts[2])},
         "features": FEATURE_COLUMNS, "target": "remaining available spaces at exact +30/+60 minutes",
-        "split": "global chronological 60/20/20; all models share the same test rows",
+        "split": "global chronological 60/20/20 with cross-boundary target labels purged; all models share the same test rows",
         "fit_seconds": fit_times, "random_forest_sampling": "standard full-size bootstrap per tree from the complete training split",
         "overall_metrics": overall.to_dict(orient="records"),
         "best_model_by_mae": overall.iloc[0]["model"],

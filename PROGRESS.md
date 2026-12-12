@@ -1,5 +1,18 @@
 # ParkLens 期末交付進度
 
+## 2026-12-12 專案盤點與待辦同步
+
+完整待辦清單已整理至 [FINAL_TODO](FINAL_TODO.md)。本次盤點確認以下關鍵落差與急迫事項：
+
+- **時程與繳交狀態**：第 7 組（組長楊季溍、組員劉長村）於 **12/16（三）第 3 順位**報告；iLearning 期末作業（`homework/77283`）截止 **12/26（六）**、占 **15%**、**不接受遲交**、**僅組長可按「交作業」**，目前尚未提交（0 人）。
+- **三版本不同步**：遠端 GitHub `origin/main`（`114bb3f`）與 Render Demo（`5f92cd7`）仍為 12/05 較早版（`prediction DISABLED`）；本機 `HEAD`（`340ae7d`）已納入 YouTube 連結但尚未 `git push`；本機工作區另有未 commit 的 12/05 功能補齊版（見 [IMPLEMENTATION_COMPLETION](final/IMPLEMENTATION_COMPLETION.md)，含費率、步行路線、臺中預測與校準、Top-k、消融、新北 purge）。
+- **規格與文件同步待補**：iLearning 規格與 10/7 逐字稿更正皆為 **PPT ≤ 20 頁**、**影片 ≤ 10 分鐘**，目前 PPT（24 頁）與影片（19:01）皆超標且未納入 12/05 補齊功能；論文、DIC3、Infograph、口試稿與開發 log 亦待同步更新並逐篇核對 Reference 真實性。
+- **高分加分優先項**：依 10/14、10/21、10/28 逐字稿「做越多分數越高」與進階加分點，優先補齊互動式「報告導覽模式（Walk Me Through）」與「自然語言指令＋動態生成式 UI（Generative UI）」，再重新部署 Render Demo。
+
+## 2026-12-05 功能補齊更新
+
+本機新增查詢條件、官方費率、步行路線、臺中研究預測／風險校準／Ground Truth／Top-k／Agent 消融、新北 purge 重訓。65 Python、3 前端測試及建置通過；8000 服務已重新載入。詳細結果與尚待公開授權、睡眠／重開機實測的界線，見 [IMPLEMENTATION_COMPLETION](final/IMPLEMENTATION_COMPLETION.md)。下方原資料截止與影片、文件、公開版本記錄保留為前一版狀態。
+
 更新日期：2026-12-05；資料截止 **2026-12-05 13:21（Asia/Taipei）**。目標 **12/16 前完成**；第 7 組 12/16 第三順位報告；12/26 為最終繳交截止。範圍是臺中資訊型 Agent／GIS＋新北分桶歷史預測比較，不等待八週臺中歷史。
 
 ## 已完成並驗證

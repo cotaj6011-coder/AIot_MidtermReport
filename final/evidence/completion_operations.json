@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-05T09:18:14.109578+00:00",
+  "transport": "real TCP HTTP, loopback",
+  "sleep_resume": "NOT_RUN",
+  "os_reboot": "NOT_RUN",
+  "query_performance": {
+    "requests": 40,
+    "concurrency": 4,
+    "success_http_200": 40,
+    "p50_seconds": 0.19001779984682798,
+    "p95_seconds": 0.25516280019655824,
+    "maximum_seconds": 0.302594100125134,
+    "scope": "warm persisted-snapshot query; excludes external capture/routing"
+  },
+  "health": {
+    "status": "ok",
+    "database": "ok",
+    "bind_policy": "localhost-only",
+    "management_policy": "localhost-only",
+    "admin_token_configured": false,
+    "prediction": {
+      "status": "EXPERIMENTAL",
+      "evidence_class": "Predicted",
+      "model_version": "2026-12-05T09:10:34.850552+00:00",
+      "production_go": false,
+      "reason": "短期歷史資料研究模型；來源更新時間未驗證，尚未達正式上線品質門檻。"
+    }
+  },
+  "owned_service_restart": {
+    "passed": true,
+    "seconds": 1.0888821999542415,
+    "observations_preserved": true
+  }
+}

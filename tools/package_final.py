@@ -139,7 +139,7 @@ def release_files() -> dict[str, bytes]:
         relative = path.relative_to(ROOT)
         if any(part in excluded_parts or (part.startswith(".") and part not in {".gitignore", ".dockerignore"}) or part.startswith("_smoke") for part in relative.parts):
             continue
-        if path.suffix.lower() in excluded_extensions or path.name in {"package_manifest.json", "release_manifest.json"}:
+        if path.suffix.lower() in excluded_extensions or path.name in {"package_manifest.json", "release_manifest.json", "portable_model.json"}:
             continue
         if path.name == ".env" or (".env" in path.name and not path.name.endswith(".example")):
             continue

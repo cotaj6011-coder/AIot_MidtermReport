@@ -1,6 +1,8 @@
 # ParkLens：臺中資訊型 Agent／GIS 與新北分桶歷史預測比較
 
-本專案的期末成果由兩條獨立工作組成：臺中停車資訊型 Agent 與 GIS 網站，以及新北市歷史資料的 30 分鐘分桶預測比較。網站提供已觀測資訊、品質狀態與可追溯排序；新北實驗中 Persistence 的整體 MAE 最佳。**臺中 prediction 固定為 `DISABLED`，沒有將新北模型套用到臺中。**
+本專案包含臺中停車 Agent／GIS 與獨立的新北歷史預測比較。**2026-12-05 功能更新已完成並同步至公開 GitHub `main` 與 Render 部署流程：臺中 +30／+60 分鐘研究預測、校準滿位風險、預算／車種／特殊車格／步行路線及評估流程。** 臺中使用獨立訓練的輕量純 JSON 模型（`final/deployment/model/portable_model.json`，約 200 KB），沒有套用新北權重；資料條件尚未達 production Go，標示 `EXPERIMENTAL`。完整新增功能、重訓數據及限制見 [本次完成紀錄](final/IMPLEMENTATION_COMPLETION.md)，待辦追蹤見 [FINAL_TODO.md](FINAL_TODO.md)。
+
+目前已發布之 YouTube 影片、Conference Draft 論文、DIC3 報告與 24 頁 PPT 仍描述前一版（`prediction DISABLED`）；待同步更新後再統一繳交。本次程式碼通過 65 Python、3 前端測試與正式建置。
 
 期末交付目標為 **2026-12-16 前完成**；第 7 組口頭報告為 12/16 第三順位，課程最終繳交截止為 12/26、不接受遲交、占 15%。本次使用既有資料與成果，不以蒐滿八週臺中歷史為交付前提。原八週與 coverage 門檻仍屬生產預測驗收，不代表已通過。
 
@@ -16,11 +18,11 @@
 | 簡報／資訊圖表／口試 | PPT 24 頁、A3 單頁 PDF／PNG、十題口試與三分鐘 Demo 流程已完成；見 [final/](final/README.md) |
 | 當次重驗／展示包 | 53 Python、2 前端 tests、build、8 個 replay 均符合預期；Source ZIP 乾淨解壓與全新 Windows Python 3.11 runtime 安裝／HTTP 驗證通過 |
 | 影片／紀錄 | [影片](final/video/ParkLens_Final_Presentation.mp4) **19:01.223**，24 頁＋4 段真實 Demo，全片解碼、字幕與抽幀驗證通過；[本次對話](final/logs/20261205_Codex對話匯出.md) 與 [紀錄彙整](final/logs/開發紀錄彙整.md) 已完成 |
-| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) 的 **首批期末成果已推送並驗證（`6cc065e`）**。[Render 免費公開 Demo](https://parklens-final-demo.onrender.com/) 已部署並通過外部 HTTP／replay 驗證（部署版本 `5f92cd7`）；後續見 [PUBLICATION_STATUS](final/PUBLICATION_STATUS.md) |
+| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) `main` 已納入 2026-12-05 完整功能更新與輕量臺中 `portable_model.json`，並連動部署至 [Render 免費公開 Demo](https://parklens-final-demo.onrender.com/)；YouTube 不公開影片為 https://youtu.be/J015CCX04pM（前版 19:01，待精簡更新） |
 
-[DESIGN.md](DESIGN.md) 說明目前實作；[PROGRESS.md](PROGRESS.md) 記錄交付狀態；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容，其中舊版 Planned／當時測試數不代表目前狀態。
+[DESIGN.md](DESIGN.md) 說明目前實作；[PROGRESS.md](PROGRESS.md) 記錄交付狀態；[FINAL_TODO.md](FINAL_TODO.md) 整理 12/16 報告與 12/26 繳交待辦；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容，其中舊版 Planned／當時測試數不代表目前狀態。
 
-公開 GitHub 已依 Source manifest 白名單推送；模型權重、完整 raw、logs 與影片未公開推送。此文件中的相關產物連結是本機交付入口，不代表公開 Repository 含有這些檔案。
+公開 GitHub 已納入核心程式碼、設定、測試、建置前端、官方兩來源固定快照與 200 KB 臺中 `portable_model.json`；大型新北／訓練模型權重（`models/`）、完整 raw、logs 與影片未公開推送。此文件中的相關產物連結是本機交付入口，不代表公開 Repository 含有這些檔案。
 
 影片驗證範圍見 [VIDEO_VALIDATION.md](final/video/VIDEO_VALIDATION.md)：Demo 於 16:35.300 起；287 段字幕採逐句近似時間，非逐字對齊。Trace 畫面只顯示標題與第一步頂端，未宣稱完整呈現所有步驟；音訊已完整解碼與量測，未全片人工聽審。
 

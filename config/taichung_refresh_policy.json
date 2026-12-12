@@ -1,5 +1,6 @@
 {
   "freshness_minutes": 30,
+  "source_freshness_minutes": {"roadside": 30, "offstreet": 1500},
   "status_cache_ttl_seconds": 10,
   "minimum_refresh_interval_seconds": 300,
   "source_minimum_refresh_interval_seconds": {

@@ -218,3 +218,38 @@ test('captures Chinese voice input via Web Speech API and auto-submits NL query'
     delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition
   }
 })
+
+test('auto-enables fixed snapshot replay when backend operations report fixed_snapshot mode', async () => {
+  const fetch = vi.fn().mockImplementation((url: string) =>
+    url.includes('/api/operations/status')
+      ? Promise.resolve({
+          ok: true,
+          json: async () => ({
+            generated_at: '2026-12-13T10:00:00+00:00',
+            sources: {},
+            failed_capture_events: 0,
+            limitations: [],
+            operations: {
+              bind_policy: 'public',
+              data_mode: 'fixed_snapshot',
+              prediction: { status: 'EXPERIMENTAL' },
+              database_integrity: 'ok',
+              database_bytes: 1024,
+              database_wal_bytes: 0,
+              database_storage_bytes: 1024,
+              sqlite_journal_mode: 'wal',
+              latest_backup: null,
+              disk_free_bytes: 1024,
+              disk_total_bytes: 2048,
+              disk_free_percent: 50,
+              service_health: 'HEALTHY',
+            },
+          }),
+        })
+      : Promise.reject(new Error('offline')),
+  )
+  vi.stubGlobal('fetch', fetch)
+  render(<App />)
+  const checkbox = screen.getByLabelText('離線快照重播展示') as HTMLInputElement
+  await waitFor(() => expect(checkbox.checked).toBe(true))
+})

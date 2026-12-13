@@ -59,7 +59,7 @@ class Phase4ApiTests(unittest.TestCase):
         self.assertEqual(refresh, payload["refresh"])
 
     def test_unknown_fee_is_not_fabricated(self):
-        payload = self.query(max_budget=40).json()
+        payload = self.query(parking_type="offstreet", max_budget=40).json()
         self.assertIsNone(payload["recommendations"][0]["fee"]["value"])
         self.assertEqual("Unknown", payload["recommendations"][0]["fee"]["evidence_class"])
         roadside = self.query(parking_type="roadside", max_budget=40).json()

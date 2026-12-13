@@ -95,13 +95,18 @@ export default function App() {
   const [uiBlocks, setUiBlocks] = useState<UIBlock[] | null>(null)
   const [tourOpen, setTourOpen] = useState(false)
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const replayTouchedRef = useRef(false)
 
   const selectedCandidate = useMemo(() => result?.recommendations.find(c => c.entity_key === selected), [result, selected])
 
   async function loadQuality() {
     const response = await fetch(api('/api/operations/status'))
     if (!response.ok) throw new Error()
-    setQuality(await response.json())
+    const data: QualityResponse = await response.json()
+    setQuality(data)
+    if (!replayTouchedRef.current && data.operations?.data_mode === 'fixed_snapshot') {
+      setReplay(true)
+    }
   }
 
   useEffect(() => { loadQuality().catch(() => setMessage('品質監控暫時無法載入')) }, [])
@@ -259,7 +264,7 @@ export default function App() {
             <label>預算上限（元／時）<input type="number" min="0" placeholder="未知費率將明確標示" value={budget} onChange={e => setBudget(e.target.value)} /></label>
             <label className="toggle"><input type="checkbox" checked={knownFee} onChange={e => setKnownFee(e.target.checked)} /><span />設定預算時排除費率未知</label>
             <label className="toggle"><input type="checkbox" checked={routeWalking} onChange={e => setRouteWalking(e.target.checked)} /><span />驗證實際步行路線（較慢）</label>
-            <label className="toggle"><input type="checkbox" checked={replay} onChange={e => setReplay(e.target.checked)} /><span />離線快照重播展示</label>
+            <label className="toggle"><input type="checkbox" checked={replay} onChange={e => { replayTouchedRef.current = true; setReplay(e.target.checked) }} /><span />離線快照重播展示</label>
             <button type="button" className="primary" onClick={runAgent} disabled={loading}>{loading ? 'Agent 決策中…' : '尋找停車資源 →'}</button>
             <small>* 未勾選路線驗證時為直線估算。費率以官方公告解析的最高時租估算，實際收費依現場公告。</small>
           </form>

@@ -1,7 +1,7 @@
 # ParkLens 期末報告與實作待辦清單
 
 > 建立日期：2026-12-12  
-> 組別：第 7 組（組長：**楊季溍**｜組員：**劉長村**）  
+> 組別：第 7 組（組長與組員）  
 > 盤點依據：本機專案與 Git 狀態、GitHub（`cotaj6011-coder/AIot_MidtermReport`）、Render Demo、iLearning 3.0 作業頁（`homework/77283`）、9/9–10/28 上課逐字稿。
 
 ---
@@ -80,7 +80,7 @@
 - [ ] 整理並確認所有加分附屬產出皆有條理、圖文並茂（額外完整報告、Infographic、AI 開發對話與排雷紀錄、完整驗證報告與測試證據）。
 - [ ] 執行最終全套回歸測試（Python `unittest`、前端 `npm test` & `npm run build`、`verify_final_operations`）並更新 `final/VALIDATION.md` 與打包 ZIP。
 - [ ] 更新 `final/SUBMISSION_TEXT.txt`（填妥最終 GitHub、Render Demo、YouTube 連結與 AI 使用揭露）。
-- [ ] **由第 7 組組長（楊季溍）登入 iLearning 提交作業**（期限 **2026-12-26**，不接受遲交）。
+- [ ] **由第 7 組組長登入 iLearning 提交作業**（期限 **2026-12-26**，不接受遲交）。
 - [ ] 提交後**重新開啟作業頁確認**：已顯示繳交成功、所有附件完整可下載、YouTube 連結可直接播放、GitHub 與 Demo 網址無誤，並截圖保存提交紀錄。
 
 ---

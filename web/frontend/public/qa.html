@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103f37">
+<title>ParkLens｜口試問答</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23113f37'/%3E%3Cpath d='M15 38V10h11a9 9 0 0 1 0 18h-4v10zm7-16h4a3 3 0 0 0 0-6h-4z' fill='%23ffce7c'/%3E%3C/svg%3E">
+<style>
+:root{--pine:#103f37;--green:#116b57;--muted:#61756e;--line:#dce4de;--mint:#e7f5ef;--ink:#192f2b;--gold:#ffcc79;--pad:clamp(20px,3vw,46px);--gap:20px;--paper:#fff;--shade:#f4f6f3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--shade);font:16px/1.6 "Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:disabled{opacity:.36;cursor:default}
+a{color:var(--green);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid #c78a2c;outline-offset:-2px}
+h1,h2,h3,p{margin:0}
+svg{width:19px;height:19px;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#symbols{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(100%,1490px);margin:auto;padding-inline:var(--pad)}
+.bar{background:var(--pine);color:white}
+.bar .wrap,.logo,.search,.download,nav,.tab,.list-head,.hint,.meta,.page,.star,.actions,.reader-head,.copy,.pager,.pager button,.eyebrow,.back{display:flex;align-items:center}
+.bar .wrap{justify-content:space-between;gap:32px;padding-block:20px}
+.logo{white-space:nowrap;gap:12px}
+.logo i{font-family:"Segoe UI",Arial,sans-serif;color:var(--pine);background:var(--gold);font-size:26px;line-height:39px;font-weight:900;font-style:normal;width:39px;height:39px;text-align:center;border-radius:12px;transform:rotate(-6deg)}
+.logo b{font:700 23px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px}
+.logo h1{border-left:1px solid #ffffff45;font-size:18px;line-height:1.25;letter-spacing:1px;padding-left:16px;margin-left:4px}
+.search{background:white;position:relative;border-radius:12px;flex:1;max-width:640px;padding:0 14px;gap:11px;height:50px;color:#536b62;box-shadow:0 1px 6px #00281e1f}
+.search:focus-within{box-shadow:0 0 0 3px #ffce7c}
+.search input{color:var(--ink);flex:1;min-width:0;outline:none;border:0;background:none;height:100%;padding:0;font-weight:500}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#687972;font-weight:400}
+.search svg{width:22px;height:22px}
+.search button{border-radius:50%;width:29px;height:29px;background:var(--shade)}
+kbd{padding:2px 7px;display:inline-grid;place-items:center;min-width:24px;border-radius:5px;background:#f7f9f7;border:1px solid var(--line);box-shadow:0 1px 0 var(--line);font:500 13px/1.25 "Segoe UI",sans-serif;color:var(--muted)}
+.download{gap:8px;color:white;text-decoration:none;padding:9px 13px;white-space:nowrap;border-radius:10px;font-weight:600;font-size:14px;border:1px solid #ffffff50}
+.download:hover{background:#ffffff18}
+header{flex:none}
+.navbar{background:#fff;box-shadow:0 1px 0 var(--line)}
+nav{overflow-x:auto;scrollbar-width:none;gap:clamp(18px,2.6vw,45px);white-space:nowrap}
+nav::-webkit-scrollbar{display:none}
+.tab{height:60px;position:relative;color:#53665f;gap:8px;font-weight:600;font-size:15px;flex:none}
+.tab:hover,.tab[aria-pressed=true]{color:var(--green)}
+.tab[aria-pressed=true]::after{content:"";height:3px;position:absolute;left:0;right:0;bottom:0;background:var(--green);border-radius:4px 4px 0 0}
+.tab small{font-weight:600;font-size:12px;line-height:21px;padding:0 7px;border-radius:7px;background:#f0f3f0;color:#63786e}
+.tab[aria-pressed=true] small{color:white;background:var(--green)}
+.keeper{margin-left:auto}
+main.wrap{flex:1;min-height:0;display:grid;grid-template-columns:clamp(350px,31.5%,430px) minmax(0,1fr);gap:var(--gap);padding-block:22px}
+.panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 2px 6px #103f3704}
+.list-head{justify-content:space-between;flex:none;min-height:57px;padding:0 19px;border-bottom:1px solid var(--line)}
+.list-head h2{font-size:15px;font-weight:700}
+.hint{gap:5px;color:var(--muted);font-size:13px}
+#items,article{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdcbc4 transparent}
+#items{flex:1;list-style:none;margin:0;padding:0}
+.choice{width:100%;text-align:left;padding:17px 18px 17px 19px;display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:baseline;border-bottom:1px solid #e8eee9;font-size:15.5px;font-weight:600;line-height:1.55}
+.choice:hover{background:#f6f9f6}
+.choice .num{color:#72867d;font:600 14px/1.6 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.choice[aria-current=true]{background:var(--mint);box-shadow:inset 4px 0 0 var(--green);color:#074f3d}
+.choice[aria-current=true] .num{color:var(--green)}
+.choice svg{width:15px;height:15px;color:#b27a15;fill:#ffda8c;margin-left:6px}
+.preview{display:none}
+article{flex:1;min-height:0;padding:clamp(21px,2.3vw,36px) clamp(24px,3vw,50px) 32px;overflow-wrap:anywhere}
+.reader-head{justify-content:space-between;gap:10px}
+.meta{flex-wrap:wrap;gap:9px;font-size:14px;font-weight:600;color:var(--muted)}
+#number{color:var(--green);font-size:14px;font-weight:700}
+.page{gap:6px}
+.page::before{content:"";height:14px;border-left:1px solid #c8d5ce;margin:0 8px 0 4px}
+.page svg{width:17px;height:17px}
+.star,.copy,.back{font-size:14px;gap:6px;color:#526960;white-space:nowrap;font-weight:600}
+.star{border:1px solid var(--line);border-radius:9px;padding:5px 12px}
+.star:hover,.star[aria-pressed=true]{color:#8a5908;background:#fffaed;border-color:#f1dbac}
+.star[aria-pressed=true] svg{fill:#ffcf75;color:#996203}
+#question{font-size:clamp(24px,2vw,31px);font-weight:750;color:#122f29;letter-spacing:.012em;line-height:1.48;margin:14px 0 21px;text-wrap:pretty}
+.shortbox{background:#edf7f2;border-radius:4px 13px 13px 4px;border-left:4px solid #19765d;padding:18px 23px 20px}
+.actions{justify-content:space-between;gap:12px}
+.eyebrow,.copy{color:var(--green);font-size:14px;gap:7px;font-weight:700}
+.copy{border:1px solid #c2ded2;background:#ffffffa8;border-radius:8px;font-size:13px;padding:4px 9px}
+.copy:hover{background:#fff}
+.copy svg{width:16px;height:16px}
+#quick{font-size:clamp(18px,1.42vw,22px);font-weight:600;line-height:1.75;color:#103e32;margin:10px 0 0}
+.divider{display:flex;align-items:center;gap:14px;color:#29483f;font-size:16px;margin:25px 0 12px}
+.divider::after{content:"";height:1px;background:var(--line);flex:1}
+#answer{color:#354a43;font-size:16.5px;line-height:1.85}
+#answer p,#answer ul,#answer ol{margin:0 0 .85em}
+#answer li{margin:5px 0}
+#answer ul,#answer ol{padding-left:1.45em}
+#answer li::marker{color:#19765d;font-weight:600}
+#answer strong{color:#193e35}
+#answer em{font-size:14px;color:var(--muted);font-style:normal}
+code{font:normal .9em/1.5 Consolas,monospace;color:#31594b;background:#f0f4f1;border-radius:4px;padding:1px 4px;white-space:normal}
+.table-scroll{overflow:auto;margin:14px 0 20px;border-radius:9px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:#194d42;color:white}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f5f8f6}
+mark{background:#ffe5a1;color:#293a31;border-radius:2px}
+details{margin-top:20px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;padding-block:5px}
+details p{margin:5px 0;color:#556860}
+details code{font-size:13px;margin-left:4px}
+.pager{justify-content:space-between;padding:12px clamp(20px,2.5vw,40px);font-size:14px;border-top:1px solid var(--line);color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.pager button{border-radius:9px;padding:7px 13px;gap:6px;color:var(--pine);font-weight:650;border:1px solid var(--line)}
+.pager button:not(:disabled):hover{background:var(--mint)}
+.pager button:last-child{background:var(--pine);color:white;border-color:transparent}
+.pager button:last-child:not(:disabled):hover{background:var(--green)}
+.back{display:none}
+#empty{grid-column:1/-1;align-items:center;justify-content:center;text-align:center;padding:30px 18px;gap:10px}
+#empty>svg{width:36px;height:36px;color:var(--green)}
+#empty h2{font-size:22px}
+#empty p{color:var(--muted)}
+#reset{background:var(--pine);color:#fff;border-radius:9px;padding:10px 19px;margin-top:10px}
+@media(max-width:1050px){
+:root{--pad:16px;--gap:14px}
+.bar .wrap{gap:17px}
+.logo{gap:8px}.logo b{font-size:20px}.logo h1{padding-left:12px;font-size:16px}
+main.wrap{grid-template-columns:310px minmax(0,1fr);padding-block:16px}
+.choice{padding:15px 14px;gap:5px;font-size:15px}
+.tab{height:54px;font-size:14px}
+article{padding:20px}.shortbox{padding:14px 17px}
+.meta{font-size:13px;gap:6px}.page::before{margin:0 2px}
+.star span{display:none}.star{padding:8px}
+}
+@media(max-width:790px){
+:root{--pad:15px}
+.bar .wrap{display:grid;grid-template-columns:1fr auto;gap:12px 8px;padding-block:13px 14px}
+.logo i{font-size:21px;width:31px;height:31px;line-height:31px;border-radius:10px}
+.logo b{font-size:19px}.logo h1{font-size:15px}
+.search{grid-column:1/-1;grid-row:2;width:100%;max-width:100%;height:45px;padding:0 12px}
+.download{padding:6px 9px;font-size:12px;gap:5px}.download svg{width:16px;height:16px}
+nav{gap:22px}.tab{height:49px}
+main.wrap{display:flex;flex-direction:column;padding:12px}
+.panel{flex:1;border-radius:13px}
+.hint,#shortcut{display:none}
+.list-head{min-height:45px;padding-inline:16px}
+.choice{padding:14px 15px;grid-template-columns:25px 1fr;gap:6px;font-size:16px}
+.choice[aria-current=true]{background:white;box-shadow:none;color:var(--ink)}
+.preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:14px;font-weight:400;color:var(--muted)}
+.filtered .preview{display:block;-webkit-line-clamp:unset;color:#335749}
+body:not(.reading) #reader,body.reading #index,body.reading .navbar{display:none}
+.back{display:flex;margin:0 0 10px;padding:4px 0;color:var(--green)}
+#question{font-size:22px;line-height:1.45;margin:10px 0 16px}
+article{padding:12px 16px 25px}
+#quick{font-size:17.5px;line-height:1.7}.shortbox{padding:14px}
+#answer{font-size:16px}
+.pager{padding:10px 15px max(10px,env(safe-area-inset-bottom))}
+.pager button{padding:7px 11px}
+.reader-head{gap:6px}.meta{gap:5px}
+#empty{overflow:auto}
+}
+@media(max-width:390px){.logo h1{letter-spacing:0}.page::before,.page svg{display:none}.page{flex-basis:100%}.download span{display:none}.download{padding:7px}.meta{font-size:13px}.search input{font-size:16px}}
+@media(max-height:550px){.bar .wrap{padding-block:8px;gap:6px}.search{height:40px}.tab{height:39px}.reading .logo,.reading .download{display:none}.reading .search{grid-row:1}.pager{padding-block:5px}main.wrap{padding-block:6px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="symbols" aria-hidden="true">
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="fav" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 1.3 7-6.3-3.3-6.3 3.3 1.3-7-5-5 7-1Z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="fwd" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="deck" viewBox="0 0 24 24"><path d="M2 4h20M4 5v12h16V5m-8 12v4m-3 0h6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M7 9h10M7 13h6"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+</svg>
+<header>
+<div class="bar"><div class="wrap">
+<div class="logo"><i aria-hidden="true">P</i><b>ParkLens</b><h1>口試問答</h1></div>
+<div class="search" role="search"><svg aria-hidden="true"><use href="#lens"/></svg>
+<input type="search" id="query" placeholder="搜尋關鍵字、題號或頁碼，如 P11" aria-label="搜尋問答" autocomplete="off" spellcheck="false" enterkeyhint="search">
+<kbd id="shortcut">/</kbd><button hidden type="button" id="clear" aria-label="清除搜尋"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+</div>
+<a class="download" id="savefile" title="下載整份問答，可直接用瀏覽器開啟" aria-label="下載離線版" download="ParkLens_口試QA.html"><svg aria-hidden="true"><use href="#dl"/></svg><span>下載離線版</span></a>
+</div></div>
+<div class="navbar"><nav class="wrap" aria-label="問答分類" id="tabs"></nav></div>
+</header>
+<main class="wrap">
+<aside id="index" class="panel" aria-label="題目清單">
+<div class="list-head"><h2 aria-live="polite" id="total"></h2><div class="hint"><kbd>↑</kbd><kbd>↓</kbd> 切換題目</div></div>
+<ol id="items"></ol>
+</aside>
+<section class="panel" id="reader" aria-label="問答內容">
+<article id="scroll">
+<button id="back" class="back"><svg aria-hidden="true"><use href="#prev"/></svg>返回題目清單</button>
+<div class="reader-head"><div class="meta">
+<span id="number"></span><span id="topic"></span>
+<span class="page"><svg aria-hidden="true"><use href="#deck"/></svg><span id="pages"></span></span></div>
+<button id="favorite" class="star" aria-label="收藏問題"><svg aria-hidden="true"><use href="#fav"/></svg><span>收藏</span></button>
+</div>
+<h2 id="question" aria-live="polite"></h2>
+<div class="shortbox">
+<div class="actions">
+<h3 class="eyebrow"><svg aria-hidden="true"><use href="#chat"/></svg>現場短答</h3>
+<button class="copy" id="copy"><svg aria-hidden="true"><use href="#duplicate"/></svg><span aria-live="polite">複製短答</span></button>
+</div><p id="quick"></p></div>
+<h3 class="divider">補充說明</h3>
+<div id="answer"></div>
+<details id="source"><summary>查看本節實作與資料來源</summary><div id="proof"></div></details>
+</article>
+<div class="pager"><button id="older"><svg aria-hidden="true"><use href="#prev"/></svg>上一題</button><span id="counter"></span><button id="newer">下一題<svg aria-hidden="true"><use href="#fwd"/></svg></button></div>
+</section>
+<section class="panel" id="empty" aria-live="polite" hidden><svg aria-hidden="true"><use href="#lens"/></svg><h2></h2><p></p><button id="reset">查看全部問題</button></section>
+</main>
+<script type="application/json" id="data">{"titles":["語音與 Agent","推薦邏輯","模型與成效","資料與部署","新北與專案貢獻"],"qs":[{"id":1,"group":0,"title":"語音辨識用什麼模型？是自己訓練的嗎？","short":"我們用瀏覽器的 Web Speech API，語言設為 zh-TW。底層模型由瀏覽器決定，沒有自訓語音模型。免架設辨識服務，但不保證離線可用。","pages":[8,18],"tags":["語音模型","麥克風","SpeechRecognition","ASR","Whisper","離線辨識","語音辨識模型","speech to text","STT","語音轉文字","Web Speech API","語音","語音模型是什麼"],"html":"\u003cp>我們呼叫瀏覽器 Web Speech API 的 \u003ccode>SpeechRecognition\u003c/code> 或 \u003ccode>webkitSpeechRecognition\u003c/code>，語言設成 \u003ccode>zh-TW\u003c/code>。這是辨識介面。底層模型由瀏覽器及其辨識服務決定，專案沒有指定模型名稱，也沒有自行訓練語音模型。\u003c/p>\n\u003cp>\u003cstrong>為什麼這樣選？\u003c/strong> 免架設語音推論服務，文字和語音可以共用後端。代價是受瀏覽器支援、麥克風權限和環境噪音影響。ParkLens 的查詢 API 收到的是文字與設定，部分瀏覽器會把音訊送到外部服務，無法保證離線辨識。\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition\">MDN 語音辨識說明\u003c/a>\u003c/p>\n"},{"id":2,"group":0,"title":"語音辨識準確率多少？講錯怎麼辦？","short":"尚未量測真人辨識準確率。可關閉自動送出，確認文字再查。實測「半小時後」可正確解析，「三十分鐘後」會被當成現在。","pages":[8,18],"tags":["語音錯誤","準確度","辨識率","30分鐘","口音","快速指令","辨識錯誤","語音準確率","三十分鐘","語音測試"],"html":"\u003cp>前端測試模擬辨識結果，驗證文字能填入、送出。沒有用真人語料量過辨識錯誤率。預設最終結果會自動送出，可以關閉自動送出、改字後再查，也可以直接點快速指令。\u003c/p>\n\u003cp>\u003cstrong>實測容易踩到的地方\u003c/strong>　文字是「半小時後」或「30 分鐘後」時，解析結果是 30。若語音服務打出「三十分鐘後」，或輸入「45 分鐘後」，目前都會查「現在」。這是時間解析規則的限制，不能直接歸因於麥克風。\u003c/p>\n"},{"id":3,"group":0,"title":"系統如何聽懂地名、時間、預算？任何地址都可以嗎？","short":"Python 用正規表示式和 8 組地標別名解析需求。沒匹配就沿用表單座標，其他地址可先用 Nominatim 搜尋。","pages":[8,18],"tags":["自然語言","NLP","地理編碼","regex","關鍵字","地址搜尋","自然語言處理","正則表達式","地標","地名"],"html":"\u003cp>後端用 Python 的 \u003ccode>re\u003c/code> 正規表示式、關鍵字和 8 組地標別名，抽出目的地、抵達時間、車種、車格、預算與步行上限。好處是每個判斷都能寫測試，限制是同義詞、否定語句和陌生地點可能解析錯。\u003c/p>\n\u003cp>地標沒匹配時沿用表單目前座標，沒有座標才預設市政府。要查其他地址，可先用表單搜尋，這時才會呼叫 OpenStreetMap Nominatim。別把「句子送出成功」當作「每個條件都辨識正確」。\u003c/p>\n"},{"id":4,"group":0,"title":"Agent 用 GPT、Gemini 還是什麼模型？","short":"我們用 Python 自寫規則式 Agent，讓它依條件選工具、重試和排序。查詢時沒有呼叫 GPT 或 Gemini。決策可追查、可重跑，但新需求需要人工補規則。","pages":[5,6],"tags":["Agent模型","規則式","LLM","ChatGPT","語言模型","自主決策","agent","AI Agent","Agent模型是什麼","代理人","大語言模型","LangChain","智能體","代理模型","AI代理"],"html":"\u003cp>Agent 是我們用 Python 寫的 \u003ccode>TaichungInformationAgent\u003c/code>。它從預先登記的工具中選擇路邊或路外資料，根據回傳結果決定重試、排除、推薦或請人確認。這條查詢流程沒有呼叫大型語言模型（LLM）。真正從停車資料學習的部分是滿位預測。\u003c/p>\n\u003cp>\u003cstrong>為何選規則式設計？\u003c/strong> 停車任務的資料欄位、車格資格、費率和時效都有明確規則。相同資料和條件下可以重跑、解釋、測試，也沒有逐次呼叫 LLM 的費用。代價是需要人工維護規則，無法自行發明工具或理解所有開放式需求。\u003c/p>\n"},{"id":5,"group":0,"title":"這和一般查詢表單、固定程式有什麼不同？","short":"一次指令就能選資料源、檢查、重試或請人確認。自主性限於預設工具與分支，可展開 Trace 比較路邊和路外的執行過程。","pages":[5,6,18],"tags":["自主性","決策紀錄","Trace","工具調用","工作流程","導覽","自動化","agent流程","agent差異"],"html":"\u003cp>我們把它定位成有固定任務範圍的工具型 Agent。一次輸入後，它能依條件選資料源、檢查結果、處理錯誤，再決定是否推薦。表單和自然語言共用這套流程。自主性限於事先定義的工具與分支，沒有宣稱它會自由規劃。\u003c/p>\n\u003cp>\u003cstrong>現場證明\u003c/strong>　先查路邊，再改查路外。展開 Trace，對照兩次選了哪些工具、讀到幾筆、資料通過哪些檢查。報告導覽有 6 步，介面摘要分 5 階段，實際 Trace 會隨查詢改變。\u003c/p>\n"},{"id":6,"group":0,"title":"一次語音查詢，前後端到底怎麼串？","short":"瀏覽器先轉文字，React 送到 FastAPI。後端解析條件，Agent 檢查並排序，再將候選和決策紀錄回傳到地圖與清單。","pages":[5,8,18],"tags":["資料流","前後端串接","API","Pydantic","nl-query","語音指令","流程","串接","架構","FastAPI","前後端"],"html":"\u003cp>以「半小時後到台中市政府，找路邊低滿位風險車位」為例。\u003c/p>\n\u003col>\n\u003cli>瀏覽器將語音轉成文字，React 把文字與目前目的地送到 \u003ccode>POST /api/agent/nl-query\u003c/code>。\u003c/li>\n\u003cli>FastAPI 解析指令，透過 Pydantic 建立查詢條件。這一例是市政府、30 分鐘、路邊、一般汽車，預設範圍 1 公里，最多回傳 10 筆。\u003c/li>\n\u003cli>Agent 選路邊來源，讀取快照、檢查時效、彙整路段、套用限制，有合格預測才加入風險。\u003c/li>\n\u003cli>後端回傳候選、計分依據、決策紀錄和顯示內容。前端把結果連動到地圖、圖表與清單。\u003c/li>\n\u003c/ol>\n"},{"id":7,"group":0,"title":"有做 RAG 或 Generative UI 嗎？","short":"我們直接查快照和費率表，沒有用 RAG。後端依結果組出 ui_blocks，React 用既有元件呈現風險圖、比較表或提示。","pages":[5,8],"tags":["生成式介面","動態介面","GenUI","檢索增強生成","React","ui_blocks","RAG","Generative UI","生成式UI"],"html":"\u003cp>目前直接查結構化快照、費率表和領域規則，沒有把檢索結果送進 LLM 生成答案的 RAG 流程。畫面會根據結果動態組合。後端產生 \u003ccode>ui_blocks\u003c/code>，React 依內容顯示風險圖、觀測圖、比較表或無候選提示。這種做法能固定欄位與單位，可呈現的版型則受已寫好的元件限制。\u003c/p>\n"},{"id":8,"group":1,"title":"推薦第一名怎麼算？越便宜越前面嗎？","short":"費率只用來篩選。分數是接近程度乘 0.7 加空位率乘 0.3，有品質旗標扣 0.2，有合格預測再扣滿位機率乘 0.3。","pages":[2,7,11],"tags":["排序公式","權重","評分","計分","推薦分數","ranking","公式","分數","怎麼算分","排序","推薦算法"],"html":"\u003cp>先排除車種、車格、距離或預算不合的候選，再用分數由高到低排序。費率用來篩選，不會因為更便宜就多加分。\u003c/p>\n\u003cp>\u003cstrong>分數 = 0.7 × 接近程度 ＋ 0.3 × 當下空位率 − 品質扣分 − 0.3 × 滿位機率\u003c/strong>\u003c/p>\n\u003cul>\n\u003cli>接近程度為 1 減去距離除以有效半徑，最低為 0。有效半徑取搜尋半徑與步行上限的較小值。\u003c/li>\n\u003cli>路邊空位率用可用格數除以總格數。路外燈號不轉成數字，這一項不加分。\u003c/li>\n\u003cli>有品質旗標就扣 0.2 一次。若大家都被扣相同分數，彼此名次不受影響。\u003c/li>\n\u003cli>只有取得合格預測才扣滿位風險分。缺預測代表未知，不能解讀為沒有風險。\u003c/li>\n\u003c/ul>\n"},{"id":9,"group":1,"title":"為什麼是 0.7 和 0.3？說「低風險」會自動調高權重嗎？","short":"權重由人設定，優先考慮距離，尚未證明最佳。「低風險」不會改權重，指定 30 或 60 分鐘且資料合格就會扣風險分。","pages":[2,11],"tags":["參數","最佳化","加權","比重","低滿位風險","weights","權重","70%","30%"],"html":"\u003cp>這是設計時設定的權重，讓距離占較大比重，再用可用率與風險修正。沒有做過完整的權重搜尋，不能說是最佳比例。「低風險」這幾個字本身不會改權重。指定 30 或 60 分鐘且資料合格時，才會套用風險扣分。\u003c/p>\n"},{"id":10,"group":1,"title":"第 2 頁為什麼推薦比較遠的路段？請算一次。","short":"約 320 公尺的路段有 4／14 格空位，空位率比近處高，原本就領先。加入風險後分數為 0.3423 對 0.3009，差距更大。","pages":[2,8,11],"tags":["市政府","6457501","6457401","首選","分數試算","距離","第2頁","320公尺"],"html":"\u003cp>這是 12 月 13 日的市政府查詢。有效半徑 1 公里，兩段都有 0.2 的品質扣分。\u003c/p>\n\u003cdiv class=\"table-scroll\" tabindex=\"0\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>路段\u003c/th>\n\u003cth align=\"right\">距離\u003c/th>\n\u003cth align=\"right\">空位\u003c/th>\n\u003cth align=\"right\">原始風險 → 校準後\u003c/th>\n\u003cth align=\"right\">未扣風險\u003c/th>\n\u003cth align=\"right\">最終分數\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>6457501\u003c/td>\n\u003ctd align=\"right\">約 320 公尺\u003c/td>\n\u003ctd align=\"right\">4 / 14\u003c/td>\n\u003ctd align=\"right\">5.56% → 6.41%\u003c/td>\n\u003ctd align=\"right\">0.3615\u003c/td>\n\u003ctd align=\"right\">0.3423\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>6457401\u003c/td>\n\u003ctd align=\"right\">約 296 公尺\u003c/td>\n\u003ctd align=\"right\">2 / 10\u003c/td>\n\u003ctd align=\"right\">17.75% → 17.31%\u003c/td>\n\u003ctd align=\"right\">0.3528\u003c/td>\n\u003ctd align=\"right\">0.3009\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>第一段約為 \u003ccode>0.7 × (1 − 0.320285) + 0.3 × (4/14) − 0.2 − 0.3 × 0.064064 = 0.3423\u003c/code>。第一段距離稍遠，但空位比例較高、滿位風險較低。這裡的距離是直線估算。\u003c/p>\n\u003cp>\u003cstrong>追問「加了模型才換第一名嗎？」\u003c/strong>　這兩段原本就由 6457501 領先，風險讓差距加大。要證明風險排序的額外效果，看第 11 頁相同查詢的比較。\u003c/p>\n\u003cp>\u003cem>計算依據為本機 12 月 13 日的查詢紀錄與模型。\u003c/em>\u003c/p>\n"},{"id":11,"group":1,"title":"資料抓不到怎麼辦？怎麼證明重試有用？","short":"Agent 讀取快照失敗最多重試 1 次，仍失敗就查其餘允許的來源。暫時故障測試中，重試找回 2 筆，不重試剩 1 筆，遇錯即停為 0 筆。","pages":[6,12],"tags":["重試","retry","消融","故障測試","逾時","20組","錯誤處理","例外","斷線","重試次數","fallback"],"html":"\u003cp>Agent 預設每個快照工具最多重試 1 次，仍失敗就處理原先允許的其他來源。指定只找路邊時，不會擅自改查路外。全部工具都失敗就請人確認。另有對外重新擷取資料的機制，本機設定最多重試 2 次，兩者作用不同。\u003c/p>\n\u003cp>我們用正常、暫時失敗、持續失敗、過期、全部失敗共 5 種狀況，各跑 4 種策略。暫時故障案例中，完整流程找回 2 筆，不重試剩 1 筆，遇錯即停為 0 筆。另一次把時效門檻從 30 放寬到 9,999 分鐘後，才誤收 60 分鐘前的舊資料。這是 20 組控制測試，不能推算真實服務的可用率。\u003c/p>\n"},{"id":12,"group":1,"title":"如果找不到符合預算的停車場，Agent 會自己加錢嗎？","short":"找不到候選時會請使用者確認。點放寬會清除預算、把搜尋和步行範圍改為 2 公里，改查一般車格，確認後才重新送出。","pages":[6,12,18],"tags":["人工介入","HITL","放寬條件","無候選","人工確認","恢復查詢","人機協作","放寬"],"html":"\u003cp>不會。條件篩完沒有候選時，畫面會提示使用者調整。點「放寬」會清除預算、將範圍和步行上限改為 2 公里、車格改為一般，仍須確認後重送。透過 \u003ccode>previous_query_id\u003c/code> 可連回前一次查詢。時效檢查仍然生效。\u003c/p>\n"},{"id":13,"group":2,"title":"真正有訓練的 AI 在哪裡？為什麼用決策樹？","short":"用 scikit-learn 的決策樹分別預測 30 和 60 分鐘後是否滿位。決策樹容易解釋，但易過度擬合，因此限制樹深為 8，每個葉節點至少 100 筆。","pages":[10],"tags":["AI模型","決策樹","DecisionTreeClassifier","scikit-learn","機器學習","過度擬合","預測模型","決策樹模型","模型","ML","decision tree","分類樹","sklearn"],"html":"\u003cp>臺中把「抵達時剩 0 格」定義為滿位，用 Python、pandas、NumPy 處理資料，透過 scikit-learn 的 \u003ccode>DecisionTreeClassifier\u003c/code> 分別訓練 30 與 60 分鐘模型。決策樹依條件逐層分支，最後得到滿位機率，再用等張迴歸校準。\u003c/p>\n\u003cp>決策樹適合這批表格資料，能表達非線性的條件組合，容易追查且可在一般電腦推論。缺點是容易過度擬合，原始機率也可能偏離實際頻率。實作限制最大深度為 8，每個葉節點至少要有 100 筆樣本。沒有做過與所有深度學習模型的比較，不能聲稱它一定最準。\u003c/p>\n"},{"id":14,"group":2,"title":"模型學了哪些特徵？為何時間要用 sin 和 cos？","short":"輸入空位數、總格數、空位率、星期、時距和時刻的正弦與餘弦。時間用圓周表示，讓午夜前後仍相近。座標只用於篩選排序。","pages":[10],"tags":["特徵工程","features","時間編碼","週期","sin","cos","特徵","輸入"],"html":"\u003cp>輸入有目前空位數、總格數、空位率、臺灣當地時刻的正弦和餘弦、星期、預測時距。時間繞成一圈後，23:59 和 00:01 會很接近。30 和 60 分鐘各自訓練，時距欄在單一模型內固定。位置用於篩選和排序，模型沒有直接學路段名稱、經緯度、天氣或活動資訊。\u003c/p>\n"},{"id":15,"group":2,"title":"6.4% 怎麼來？為什麼不直接用 4 除以 14？","short":"4／14 是當下空位率 28.57%。半小時後滿位的機率由決策樹估為 5.56%，用獨立資料做等張迴歸校準後約為 6.41%。","pages":[2,10],"tags":["校準","等張迴歸","Isotonic","6.4%","機率","6457501","6.4","校正","機率校準"],"html":"\u003cp>4 除以 14 是\u003cstrong>現在的空位率 28.57%\u003c/strong>。6.4% 回答的是\u003cstrong>半小時後整段變成 0 格的機率\u003c/strong>。第 2 頁的 6457501 路段，決策樹先輸出約 5.56%，校準後約 6.41%，畫面顯示一位小數。\u003c/p>\n\u003cp>等張迴歸（Isotonic Regression）用獨立資料學習如何把原始分數對應到實際滿位頻率。它能調整非線性偏差，且校準後分數的高低順序不會反轉。樣本少時容易過度擬合，也可能讓不同分數校準後變成平手。\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://scikit-learn.org/stable/modules/calibration.html#isotonic\">scikit-learn 校準說明\u003c/a>\u003c/p>\n"},{"id":16,"group":2,"title":"既然預測有 4 格，為什麼還有滿位風險？","short":"格數和滿位風險分開預測。驗證集上沿用現值的格數誤差比回歸樹低，所以估 4 格。分類樹另估抵達時降到 0 格的機率。","pages":[2,10],"tags":["沿用現值","Persistence","格數預測","點估計","分類","回歸","格數","回歸樹"],"html":"\u003cp>我們分開回答兩個問題。格數預測比較過回歸樹和沿用現值（Persistence）。30 分鐘驗證集的平均絕對誤差分別約 1.196、1.148 格，60 分鐘約 1.564、1.541 格，所以兩組都採用現值。這個點估計只給一個數字，另由分類模型估計剛好降到 0 格的機率。\u003c/p>\n"},{"id":17,"group":2,"title":"122 萬筆都拿去訓練嗎？如何避免偷看答案？","short":"1,227,836 筆是 361 個路段的有效觀測。按時間切為六成訓練、一成校準、一成驗證、兩成測試，並排除答案跨期的樣本。","pages":[10,12],"tags":["時間切分","資料洩漏","訓練集","測試集","data-leakage","跨期","時間洩漏","資料切分","樣本數","122萬","洩漏"],"html":"\u003cp>1,227,836 筆是臺中 361 個路段的有效觀測。每筆查詢配對同一路段在抵達後 0 至 10 分鐘內的第一筆有效觀測，排除故障及前後容量不同的資料。按時間先後切成 60% 訓練、10% 校準、10% 驗證選模與定門檻、20% 測試。若答案超過該區間，就剔除這筆樣本。\u003c/p>\n\u003cp>例如，訓練期間最後 5 分鐘提出的 30 分鐘預測，答案會落在下一期，不能拿來訓練。實際 30／60 分鐘訓練筆數為 655,856／679,959，測試筆數為 207,473／213,556。兩個時距會用到部分相同觀測，不能直接相加當作新資料。\u003c/p>\n"},{"id":18,"group":2,"title":"高風險為什麼不用 50%？測試有達到 80% 嗎？","short":"在驗證集找召回率至少 80% 的最高門檻，30 和 60 分鐘分別是 36.60% 和 34.99%。測試召回率約 79%，未達八成。","pages":[10],"tags":["閾值","召回率","Recall","ECE","AP","高風險門檻","recall","0.80","PR-AUC","校準誤差","79%"],"html":"\u003cp>我們希望少漏掉真的滿位的路段，所以在驗證集找滿位召回率至少 80% 的最高門檻。30 分鐘約 36.60%，60 分鐘約 34.99%。門檻影響畫面上的高風險標記，排序會直接用連續機率扣分。\u003cstrong>測試召回率約 79%，未達 80%。\u003c/strong>\u003c/p>\n\u003cdiv class=\"table-scroll\" tabindex=\"0\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>臺中測試指標\u003c/th>\n\u003cth align=\"right\">30 分鐘\u003c/th>\n\u003cth align=\"right\">60 分鐘\u003c/th>\n\u003cth>口頭解釋\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>格數 MAE\u003c/td>\n\u003ctd align=\"right\">1.17 格\u003c/td>\n\u003ctd align=\"right\">1.59 格\u003c/td>\n\u003ctd>預測格數平均差多少\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>滿位召回率\u003c/td>\n\u003ctd align=\"right\">79.05%\u003c/td>\n\u003ctd align=\"right\">79.52%\u003c/td>\n\u003ctd>所有真正滿位的案例中，事先標出多少\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>平均精確率 AP\u003c/td>\n\u003ctd align=\"right\">0.7990\u003c/td>\n\u003ctd align=\"right\">0.7498\u003c/td>\n\u003ctd>綜合不同門檻下的精確率與召回率，越高越好\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>校準誤差 ECE\u003c/td>\n\u003ctd align=\"right\">0.0045\u003c/td>\n\u003ctd align=\"right\">0.0056\u003c/td>\n\u003ctd>機率分成 10 組，各組預測與實際頻率之差取絕對值，再按樣本數加權\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>程式的 \u003ccode>pr_auc\u003c/code> 欄位實際呼叫 \u003ccode>average_precision_score\u003c/code>，上台稱 AP。ECE 小表示整體機率與觀測頻率接近，無法解讀為 99% 的個案都猜對。\u003c/p>\n"},{"id":19,"group":2,"title":"第 11 頁的 96.28% 是模型準確率嗎？基準是什麼？","short":"96.28% 是半小時後首選路段有空位的比例。511 次可判定查詢中，加入風險後從 478 次增至 492 次，多 14 次。未追蹤實際停車。","pages":[11,19],"tags":["有位率","成功率","Top-1","96.28%","回測","準確率","topk","命中率","1140","正確率","96.28","基準","提升","2.74"],"html":"\u003cp>這是 \u003cstrong>30 分鐘首選路段有位率\u003c/strong>。5 個目的地、114 個查詢時間，各測 30 和 60 分鐘，共 1,140 次。每個時距 570 次，在 1 公里範圍內比較以下策略。\u003c/p>\n\u003cdiv class=\"table-scroll\" tabindex=\"0\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>首選策略\u003c/th>\n\u003cth align=\"right\">30 分鐘，511 次可判定\u003c/th>\n\u003cth align=\"right\">60 分鐘，492 次可判定\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>只選最近\u003c/td>\n\u003ctd align=\"right\">431 次，84.34%\u003c/td>\n\u003ctd align=\"right\">422 次，85.77%\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>距離加目前空位率\u003c/td>\n\u003ctd align=\"right\">478 次，93.54%\u003c/td>\n\u003ctd align=\"right\">452 次，91.87%\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>再加入滿位機率\u003c/td>\n\u003ctd align=\"right\">492 次，96.28%\u003c/td>\n\u003ctd align=\"right\">471 次，95.73%\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>\u003cstrong>要隔離風險模型的貢獻，對照後兩列。\u003c/strong> 在相同可判定查詢中，30 分鐘淨增 14 次，提升 2.74 個百分點。60 分鐘淨增 19 次，提升 3.86 個百分點。最近距離組雖然分母相同，能判定的查詢並非逐筆完全相同。\u003c/p>\n"},{"id":20,"group":2,"title":"不能判定的去哪了？風險模型會不會反而害人選錯？","short":"30 和 60 分鐘各有 59、78 次缺少後續觀測。加入風險後，各有 15、20 次從無位轉有位，但兩組也各有 1 次反而從有位轉無位。","pages":[11,19],"tags":["未知","失敗案例","分母","成效下限","退步","配對比較","失敗","錯誤率","漏掉","反例"],"html":"\u003cp>30 分鐘有 59 次、60 分鐘有 78 次，缺少足以判定首選的後續觀測。若全部視為失敗，風險排序的有位率下限分別為 492/570 = 86.32%、471/570 = 82.63%。\u003c/p>\n\u003cp>把同一筆查詢加風險前後配對，30 分鐘有 15 次從無位變有位、1 次反而從有位變無位。60 分鐘分別為 20 次與 1 次。這些都是歷史路段觀測，沒有追蹤真實駕駛，也不能保證每次改排都比較好。\u003c/p>\n\u003cp>\u003cem>依第 11 頁的評估流程，使用本機的 \u003ccode>sections.parquet\u003c/code>、\u003ccode>heldout_predictions_30.parquet\u003c/code> 和 \u003ccode>heldout_predictions_60.parquet\u003c/code> 重算。\u003c/em>\u003c/p>\n"},{"id":21,"group":2,"title":"能舉一個模型真的改變首選的例子嗎？","short":"12 月 3 日市政府回測，加入風險後首選從 296 公尺改到 426 公尺。半小時後原路段已滿，改推路段還有 4 格。","pages":[11,19],"tags":["排名翻轉","真實案例","市政府","6457402","6457401","改排","案例","翻轉","成功案例","實例","模型效果"],"html":"\u003cp>2026 年 12 月 3 日中午 12:36，模擬半小時後抵達臺中市政府。先看當時觀測，再看加入滿位風險後的首選。\u003c/p>\n\u003cdiv class=\"table-scroll\" tabindex=\"0\">\u003ctable>\n\u003cthead>\n\u003ctr>\n\u003cth>路段\u003c/th>\n\u003cth align=\"right\">直線距離\u003c/th>\n\u003cth align=\"right\">當時空位\u003c/th>\n\u003cth align=\"right\">30 分鐘滿位風險\u003c/th>\n\u003cth align=\"right\">加入風險前 → 後\u003c/th>\n\u003cth align=\"right\">13:06 觀測\u003c/th>\n\u003c/tr>\n\u003c/thead>\n\u003ctbody>\u003ctr>\n\u003ctd>6457401\u003c/td>\n\u003ctd align=\"right\">296 公尺\u003c/td>\n\u003ctd align=\"right\">1 / 10\u003c/td>\n\u003ctd align=\"right\">30.44%\u003c/td>\n\u003ctd align=\"right\">0.3228 → 0.2315\u003c/td>\n\u003ctd align=\"right\">0 格\u003c/td>\n\u003c/tr>\n\u003ctr>\n\u003ctd>6457402\u003c/td>\n\u003ctd align=\"right\">426 公尺\u003c/td>\n\u003ctd align=\"right\">5 / 34\u003c/td>\n\u003ctd align=\"right\">2.75%\u003c/td>\n\u003ctd align=\"right\">0.2457 → 0.2375\u003c/td>\n\u003ctd align=\"right\">4 格\u003c/td>\n\u003c/tr>\n\u003c/tbody>\u003c/table>\u003c/div>\n\u003cp>\u003cstrong>可直接回答\u003c/strong>　「原來第一名距離近，但只剩一格。加上滿位風險後，系統改推直線距離多約 130 公尺的路段。半小時後，原本那段已滿，改推的那段還有四格。」這是歷史回測，和第 2 頁的畫面是兩次不同查詢。\u003c/p>\n\u003cp>\u003cem>依第 11 頁的評估流程，使用本機的 \u003ccode>sections.parquet\u003c/code>、\u003ccode>heldout_predictions_30.parquet\u003c/code> 和 \u003ccode>heldout_predictions_60.parquet\u003c/code> 重算。\u003c/em>\u003c/p>\n"},{"id":22,"group":3,"title":"物聯網在哪裡？你們有自己裝感測器嗎？","short":"使用臺中市政府開放的路邊車格、路外停車場與費率資料。團隊負責擷取、檢查、分析及應用，沒有自行安裝感測器。","pages":[4,9],"tags":["物聯網","IoT","硬體","資料來源","開放資料","OpenData","市政府","感測器"],"html":"\u003cp>我們使用臺中市政府開放的\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://data.gov.tw/dataset/158166\">路邊車格狀態\u003c/a>、\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://data.gov.tw/dataset/83931\">路外停車場資訊\u003c/a>和\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://data.gov.tw/dataset/116052\">路外費率\u003c/a>。專案負責擷取、儲存、品質檢查、時序分析與應用，沒有自行部署感測器。無法從 API 確認底層硬體型號或每個感測器何時更新。\u003c/p>\n"},{"id":23,"group":3,"title":"為什麼用 SQLite？資料相同還一直存嗎？","short":"SQLite 適合單機排程，免另架資料庫。用 SHA-256 判斷內容是否重複，同一份原始檔只存一次，但每次成功擷取都記錄時間。","pages":[9],"tags":["資料庫","去重","SHA256","WAL","備份","排程","SQLite","儲存","資料擷取"],"html":"\u003cp>Windows 工作排程器每 10 分鐘抓路邊，每日 03:15 抓路外。Python 對回傳內容計算 SHA-256，重複內容共用原始檔，每次成功取得資料的時間仍會記錄。這樣可以區分「連續兩次抓到同樣內容」和「第二次根本沒抓到」。\u003c/p>\n\u003cp>SQLite 省去額外資料庫服務，適合單機排程。開啟 WAL 讓讀取和寫入較容易並行，每日 03:45 備份，保留最近 7 份。限制是多個寫入者仍需排隊，而且現有 Windows 排程依賴登入狀態。\u003c/p>\n"},{"id":24,"group":3,"title":"為什麼同時有 10、30、1,500 分鐘？剛抓到就是即時嗎？","short":"預測只用 10 分鐘內的路邊觀測。一般查詢可用路邊 30 分鐘內、路外 25 小時內的快照。這是擷取時間，官方更新時間仍未知。","pages":[4,9,12],"tags":["時效","過期","即時性","新鮮度","1500分鐘","stale","更新","即時","時效門檻","即時資料"],"html":"\u003cp>10 分鐘是路邊排程間隔，也是模型容許的最大觀測年齡。一般查詢的路邊快照最多 30 分鐘，路外最多 1,500 分鐘，即 25 小時。這是本系統配合擷取頻率訂的規則，官方更新時間仍未知。\u003c/p>\n\u003cp>例如，手上只有 15 分鐘前取得的合格路邊資料，可以列出當時觀測，但不顯示滿位預測。預測還要求一般路邊車格、無故障、30 或 60 分鐘，且查詢時間必須晚於模型評估截止時間。\u003c/p>\n"},{"id":25,"group":3,"title":"路外代碼 B 是不是滿位？為什麼不預測路外？","short":"1,436 場中有 895 場顯示 B，定義不明就保留代碼。路外缺少確切剩餘格數，且一天只擷取一次，無法驗證短期滿位預測。","pages":[4,7,18],"tags":["燈號","RGB","代碼B","路外停車場","62.3%","未知狀態","B","代碼 B","路外","色碼","B代碼"],"html":"\u003cp>12 月 13 日的 1,436 場中，有 895 場為 B，約 62.3%。目前沒有可核對的 B 定義，保留原始代碼。路外缺精確剩餘格數，且每日只擷取一次，無法取得穩定的半小時或一小時後滿位答案來驗證。\u003c/p>\n"},{"id":26,"group":3,"title":"說「預算 40 元」就一定不超過 40 元嗎？","short":"40 元指每小時上限，預設排除未知費率。路邊一般汽車以每小時 20 元估算，實際總價還得看現場告示、優惠與停放時間。","pages":[4,7,18],"tags":["預算","費率","時租","收費","40元","20元","停車費"],"html":"\u003cp>指令把 40 元解讀為\u003cstrong>每小時上限\u003c/strong>，預設排除費率未知者。路邊一般汽車以每小時 20 元、08:00–20:00 作估計，實際看現場告示。路外配對到 732 場，其中 626 場能判讀汽車時租。半小時費率換算為時租，有多種時租時取可判讀的最高值。累進、優惠和實際停留時間都可能影響帳單。\u003c/p>\n"},{"id":27,"group":3,"title":"地圖和距離怎麼算？隔著河也能走過去嗎？","short":"預設用 Haversine 算直線距離，無法反映繞路。開啟步行路線後，用 Valhalla 最多查最近 20 個合格候選，排除無路線或太遠者。","pages":[7,8,18],"tags":["GIS","步行路徑","路線","Leaflet","OpenStreetMap","Valhalla","地圖","步行","距離","導航","OSM"],"html":"\u003cp>React Leaflet 顯示 OpenStreetMap 底圖。預設用 Haversine 公式從經緯度估計直線距離，速度快，無法反映河道或繞路。啟用步行路線後，用 Valhalla 的行人路徑估算，按直線距離最多查最近 20 個合格候選，排除查不到路線或超過上限者。這需要網路，無法保證找到全區最短路線。\u003c/p>\n"},{"id":28,"group":3,"title":"前後端、部署與測試用了什麼？為什麼公開站看不到風險？","short":"React 前端與 FastAPI 後端用 Docker 部署到 Render。公開站重播固定快照，查詢時間未晚於模型評估截止就不預測。","pages":[12,17,18],"tags":["部署","Render","Docker","固定快照","測試","77項","網站","雲端","後端","前端","vitest","部署工具","公開站","備援"],"html":"\u003cp>前端用 React、TypeScript、Vite，方便重用圖表和候選元件、檢查型別。後端用 Python、FastAPI、Pydantic、Uvicorn，讓畫面和分析程式共用明確的資料格式。模型以 JSON 保存樹節點和校準資料，部署時用 Python 走訪決策樹，減少訓練套件依賴。\u003c/p>\n\u003cp>公開站用 Docker 部署到 Render，預設重播固定快照，適合重現流程。若重播時間早於或等於模型評估截止時間，系統就不顯示預測，避免用未來資料回答過去的查詢。課堂本機服務可讀近期快照，能否預測仍須通過檢查。\u003c/p>\n\u003cp>12 月 14 日複查通過 Python unittest 70 項及前端 Vitest 7 項，另做 TypeScript 型別檢查與 Vite 建置。這是測試案例數，不代表 77 個使用者實測，也無法推出語音準確率或服務可用率。\u003c/p>\n"},{"id":29,"group":4,"title":"臺中已經有資料，為什麼還要用新北？6,155 萬筆怎麼處理？","short":"臺中評估推薦，新北用較長的歷史資料比較格數預測。新北 363 個日檔轉為 Parquet，用 DuckDB 分批按路段和半小時整理。","pages":[3,13],"tags":["雙城市","大數據","6155萬","DuckDB","Parquet","JSONL","新北","兩個城市","資料量","6155萬筆"],"html":"\u003cp>臺中研究「抵達時先去哪一段」，新北獨立研究「未來剩幾格」。新北有較長的歷史資料，適合比較五種預測方法。我們沒有直接把新北模型套到臺中。\u003c/p>\n\u003cp>新北 363 個 JSONL 日檔共有 61,550,068 筆原始紀錄。用 PyArrow 轉成可分批讀取的 Parquet，再用 DuckDB 按路段與半小時整理，降低整批載入記憶體的壓力。代價是需要管理中間檔、分區與時間對齊。這裡的 30、60 分鐘指向後 1、2 個半小時區間。\u003c/p>\n"},{"id":30,"group":4,"title":"缺了超過一半的資料，怎麼還能訓練？會不會有偏差？","short":"新北只有 46.75% 的時間格有觀測。缺值保留，不能當成零格。只配對有未來答案的樣本，若忙碌時較常缺資料，結果可能有偏差。","pages":[13,16],"tags":["缺失值","缺漏","補值","抽樣偏差","53.25%","missing","空值","缺值","補零"],"html":"\u003cp>51,205,980 個時間格中有 23,939,068 個有觀測，占 46.75%。沒資料的時間格不補成零，因為「沒觀測」和「觀測到零格」意義相反。只配對有未來答案的資料。每個起點可能配到兩種時距，共形成 43,384,609 筆樣本。\u003c/p>\n\u003cp>重訓時，部分缺少的歷史輸入特徵用訓練集欄位中位數處理，與補造預測答案是兩件事。若缺資料的日子剛好特別忙，評估就可能偏向容易觀測的時段，所以結果只適用於可配對樣本。\u003c/p>\n"},{"id":31,"group":4,"title":"為什麼不用更複雜的模型？隨機森林輸了就沒用嗎？","short":"新北逾八成樣本前後格數相同，沿用現值的平均絕對誤差最低。隨機森林在原始測試的均方根誤差較低，也更擅長處理大幅變動。","pages":[14,15,16],"tags":["RandomForest","隨機森林","MAE","RMSE","Persistence","基準模型","誤差","RF","模型比較"],"html":"\u003cp>比較過沿用現值、歷史平均、歷史中位數、隨機森林、直方圖梯度提升。30 分鐘有 85.35%、60 分鐘有 80.75% 的樣本前後格數相同，這些樣本沿用現值就完全命中。不能因此斷言中間從未有車進出。\u003c/p>\n\u003cp>原始測試的 MAE 是沿用現值 0.327 格、隨機森林 0.403 格。對大誤差較敏感的 RMSE 則是隨機森林 1.257 格、沿用現值 1.295 格。30 分鐘變動至少 5 格時，隨機森林的 MAE 也較低。但查詢當下還不知道哪些路段會大幅變動，不能看完答案再選模型。\u003c/p>\n"},{"id":32,"group":4,"title":"第 14 頁和第 16 頁的結果為什麼不同？","short":"第 14 頁合併兩個時距評估原始模型。第 16 頁移除跨期樣本、分時距抽樣重訓，再用全部 9,178,935 筆測試資料評估。","pages":[14,16],"tags":["重訓","跨期標記","PurgedSplit","抽樣","測試集","918萬","重新訓練","切分","驗證集"],"html":"\u003cp>第 14 頁是原始切分、合併兩個時距的測試結果。第 16 頁是依答案時間移除跨期樣本後再做的實驗。訓練移除 4,966 筆，驗證移除 5,047 筆。受記憶體限制，每個時距抽 50 萬筆訓練、10 萬筆驗證，重訓兩種樹模型，共 4 個模型。\u003c/p>\n\u003cp>兩個時距都由驗證集選出沿用現值，再用完整的 9,178,935 筆測試資料評估。30、60 分鐘的測試 MAE 分別是 0.2643、0.3918 格。不要把這兩個數字當成驗證集成績。\u003c/p>\n"},{"id":33,"group":4,"title":"既然是政府資料，又有 AI 協助開發，你們的貢獻是什麼？","short":"我們把開放資料整理成可追溯的觀測，串接選源、品質檢查、風險排序與人工確認，再用故障實驗和歷史回測驗證成效。Codex 協助開發與核對。","pages":[5,6,19],"tags":["專案貢獻","組員分工","創新","Codex","AI協作","開發工具","價值","特色","分工","貢獻","工具","AI協助開發"],"html":"\u003cp>可以從三件可現場驗證的工作說明。第一，將有缺漏的車格資料整理成可追溯的路段觀測。第二，把選擇來源、品質檢查、預算限制、風險排序和人工確認串成一次查詢。第三，用故障測試和歷史回測量出改善與失敗的情況。\u003c/p>\n\u003cp>專案有使用 Codex 協助開發與核對的紀錄。老師如果追問個人分工，依自己實際做過的工作，挑一個決策、一段程式和一筆結果說明。不要代替另一位組員認領工作，也不要把開發工具說成線上 Agent 的模型。\u003c/p>\n"},{"id":34,"group":4,"title":"可以直接提供給全市駕駛使用嗎？最大的限制是什麼？","short":"目前是研究展示。臺中觀測未滿 8 週，官方更新時間未知，且回測僅涵蓋 5 個目的地。能說首選較常有空位，不能保證駕駛停得到。","pages":[11,17,19],"tags":["研究限制","實際上線","可靠性","泛化","實地驗證","EXPERIMENTAL","限制","不足","缺點","上線","實用性"],"html":"\u003cp>目前定位為研究展示。臺中這版模型的資料期間未滿 8 週，官方來源更新時間不明，評估只涵蓋 5 個目的地的歷史查詢，也沒有追蹤真實停車結果。能主張的是「在這批查詢上，加入風險後首選路段更常有空位」。不能把它說成實際停車成功率或節省了多少找車時間。\u003c/p>\n\u003cp>\u003cstrong>課堂依據\u003c/strong>　9 月 30 日約 00:06:10，老師強調組員要能自己說明報告內容。10 月 14 日約 01:29:24，老師提到 Agent 搭配自有資料與 RAG 的延伸方向。10 月 28 日約 00:04:03，老師希望從一次指令開始，能持續調用工具直到任務結束。這些提醒用來推估追問方向，未另列為新增的繳交條件。\u003c/p>\n"},{"id":35,"group":4,"title":"智慧停車很熱門，近期也有很多研究發表。為什麼還選這個題目？你們的突破點在哪裡，和別人有什麼差異？","short":"前人已研究空位預測，我們想知道預測能否幫駕駛選對第一個路段。在臺中 511 次可判定的 30 分鐘查詢中，加入滿位風險後，首選有位淨增 14 次。","pages":[6,11,12],"tags":["突破點","差異","差異化","創新","創新點","特色","熱門","近期發表","研究動機","選題動機","為什麼做","與別人比較","跟別人有什麼不同","與其他研究的差異","文獻比較","競品","貢獻","新穎性","novelty","related work"],"html":"\u003cp>\u003cstrong>為什麼做？\u003c/strong> 駕駛出發前查到附近有空位，開到現場卻可能撲空。我們想知道，如果半小時後才到，該先去哪一段找車位？\u003c/p>\n\u003cp>\u003cstrong>和前人有什麼差異？\u003c/strong> \u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://doi.org/10.1016/j.tra.2025.104391\">Cao 等人（2025）\u003c/a> 用動態圖模型預測路邊空位，\u003ca target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mdpi.com/1424-8220/25/11/3463\">Nezhadettehad 等人（2025）\u003c/a> 用貝氏神經網路研究預測的不確定性。我們把重點放在臺中實際的選路段決策，追蹤加入滿位風險後，第一個推薦的路段在抵達時有沒有空位。\u003c/p>\n\u003cp>\u003cstrong>我們做了兩項驗證。\u003c/strong>\u003c/p>\n\u003col>\n\u003cli>\u003cstrong>多看風險，選擇有沒有變好？\u003c/strong> 第 11 頁固定同一批查詢，先用距離和當下空位率排序，再加入校準後的滿位機率。30 分鐘組有 511 次可判定，首選有位從 478 次增至 492 次，從 93.54% 提高到 96.28%。其中 15 次由無位改為有位，1 次反而變差，淨增 14 次。\u003c/li>\n\u003cli>\u003cstrong>資料不夠時，系統知道何時該停嗎？\u003c/strong> 第 6、12 頁說明如何測試失效和過期資料。路邊觀測若已過 15 分鐘，仍可顯示當時格數，但不提供滿位預測。路外只有燈號時，就保留原始代碼。使用者可以查看決策紀錄，知道系統為什麼推薦或暫停預測。\u003c/li>\n\u003c/ol>\n\u003cp>\u003cstrong>如果老師追問「所以你們比這些論文準嗎？」\u003c/strong> 我們沒有用相同資料與條件重跑他們的模型。能證明的是在這批臺中歷史查詢中，加入風險讓首選有位率提高 2.74 個百分點。這是本地應用與驗證上的貢獻，沒有宣稱演算法首創，也沒有測到駕駛實際停車成功率。\u003c/p>\n"}],"refs":[[["語音輸入","web/frontend/src/components/GenerativeAgentPanel.tsx#L103"],["辨識模擬測試","web/frontend/src/App.test.tsx#L155"],["指令解析與動態介面","src/agent/nl_parser.py#L33"],["API 入口","web/backend/app.py#L224"],["Agent 主流程","src/agent/taichung_mvp.py#L117"]],[["評分公式","src/domain_rules/taichung_ranking.py#L15"],["風險扣分","src/agent/taichung_mvp.py#L219"],["故障實驗","tools/evaluate_taichung.py#L104"],["實驗結果","final/evidence/taichung_agent_ablations.json"],["放寬條件","web/frontend/src/App.tsx#L219"]],[["訓練與時間切分","tools/train_taichung.py#L101"],["特徵與預測","src/services/taichung_prediction.py#L10"],["臺中測試結果","final/evidence/taichung_training_report.json"],["三種排序回測","tools/evaluate_taichung.py#L58"],["查詢統計","final/evidence/taichung_topk_comparison.json"]],[["快照擷取","tools/capture_taichung.py#L196"],["更新設定","config/taichung_refresh_policy.json"],["費率規則","src/domain_rules/taichung_constraints.py#L7"],["步行路線","src/services/pedestrian_routes.py"],["公開站啟動","final/deployment/start_render.py#L8"],["測試複查","final/IMPLEMENTATION_COMPLETION.md#L5"]],[["新北處理流程","tools/phase2_pipeline.py#L246"],["重訓程式","tools/retrain_new_taipei.py#L31"],["原始方法比較","final/evidence/new_taipei_metrics.csv"],["分組誤差","final/evidence/new_taipei_stratified_metrics.csv"],["重訓結果","final/evidence/new_taipei_purged_training.json"]]]}</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {qs,titles,refs} = JSON.parse(el('data').textContent);
+const input = el('query'), items = el('items'), mobile = matchMedia('(max-width:790px)');
+const key = 'parkLens.oralQA.stars';
+const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+const label = id => String(id).padStart(2,'0');
+const plain = s => s.normalize('NFKC').toLowerCase().replaceAll('臺','台').replace(/[\s，,、／\/_-]/g,'');
+let group=-1, shown=[], selected=0, pattern=null, copyTimer, favorites=new Set();
+try {favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(n=>qs[n-1]));}catch{}
+el('savefile').href=location.href.split('#')[0].split('?')[0];
+for(const q of qs){
+ const span=document.createElement('div');
+ span.innerHTML=q.html;
+ q.fields=[plain(q.title),q.tags.map(plain),plain(q.short),plain(span.textContent)];
+}
+const tabs=['全部問題',...titles,'收藏'].map((t,i)=>{
+ const btn=document.createElement('button'),g=i-1;
+ btn.className='tab'+(g===5?' keeper':'');
+ btn.innerHTML=(g===5?icon('fav'):'')+t+(g===-1||g===5?'<small></small>':'');
+ btn.onclick=()=>{group=g;leaveReader();refresh();btn.scrollIntoView({inline:'nearest',block:'nearest'})};
+ el('tabs').append(btn);return btn;
+});
+function updateTabs(){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i-1===group)));
+ tabs[0].querySelector('small').textContent=qs.length;
+ tabs.at(-1).querySelector('small').textContent=favorites.size;
+}
+function matchQuery(q,terms){
+ let score=0;
+ for(const term of terms){
+  if(term.page){if(!q.pages.includes(term.page))return -1;continue}
+  if(term.id){if(term.id!==q.id)return -1;continue}
+  const s=term.text,[title,tags,quick,body]=q.fields;
+  if(s===String(q.id)||s===label(q.id))score+=130;
+  else if(tags.includes(s))score+=110;
+  else if(title.includes(s))score+=90;
+  else if(tags.some(t=>t.includes(s)))score+=55;
+  else if(quick.includes(s))score+=40;
+  else if(body.includes(s))score+=15;
+  else return -1;
+ }
+ return score;
+}
+function queryTerms(){
+ const words=input.value.normalize('NFKC').trim()
+  .replace(/(?:第\s*)?(\d+)\s*頁/g,' p$1 ').replace(/(?:第\s*)?(\d+)\s*題/g,' q$1 ')
+  .replace(/(^|\s)(?:ppt|page|p)\s*\.?\s*(\d+)\b/gi,' p$2 ')
+  .split(/[\s、]+/).filter(Boolean);
+ const terms=words.map(w=>{
+  const m=w.match(/^(p|q|qa|#)0*(\d+)$/i);
+  if(m)return m[1].toLowerCase()==='p'?{page:Number(m[2])}:{id:Number(m[2])};
+  return {text:plain(w)};
+ }).filter(t=>t.text||t.id||t.page);
+ const tokens=words.filter(w=>!(/^(p|qa?|#)\d+$/i.test(w))).map(w=>w.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&').replace(/[台臺]/g,'[台臺]'));
+ pattern=tokens.length?new RegExp(tokens.sort((a,b)=>b.length-a.length).join('|'),'giu'):null;
+ return terms;
+}
+function highlight(parent){
+ if(!pattern)return;
+ const iter=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT),nodes=[];
+ while(iter.nextNode())nodes.push(iter.currentNode);
+ for(const n of nodes){
+  const str=n.nodeValue;
+  let at=0;
+  const frag=document.createDocumentFragment();
+  for(const m of str.matchAll(pattern)){
+   const mark=document.createElement('mark');mark.textContent=m[0];
+   frag.append(str.slice(at,m.index),mark);at=m.index+m[0].length;
+  }
+  if(at){frag.append(str.slice(at));n.replaceWith(frag)}
+ }
+}
+function goToReader(){
+ if(!mobile.matches)return;
+ if(!document.body.classList.contains('reading')){
+  try {history.pushState({reading:true},'',location.href)}catch{}
+ }
+ document.body.classList.add('reading');
+}
+function leaveReader(){
+ document.body.classList.remove('reading');
+ if(history.state?.reading)history.back();
+}
+function select(index,scroll=false){
+ if(index<0||index>=shown.length)return;
+ selected=index;
+ const q=shown[index],saved=favorites.has(q.id);
+ items.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ const current=items.children[index].firstElementChild;
+ current.setAttribute('aria-current','true');
+ if(scroll&&!mobile.matches)current.scrollIntoView({block:'nearest'});
+ el('number').textContent='Q'+label(q.id);
+ el('topic').textContent=titles[q.group];
+ el('pages').textContent='簡報第 '+q.pages.join('、')+' 頁';
+ el('favorite').setAttribute('aria-pressed',String(saved));
+ el('favorite').setAttribute('aria-label',saved?'取消收藏':'收藏問題');
+ el('favorite').querySelector('span').textContent=saved?'已收藏':'收藏';
+ el('question').textContent=q.title;
+ el('quick').textContent=q.short;
+ el('answer').innerHTML=q.html;
+ ['question','quick','answer'].forEach(id=>highlight(el(id)));
+ el('source').open=false;
+ el('proof').replaceChildren(...refs[q.group].map(([title,ref])=>{
+   const p=document.createElement('p'),code=document.createElement('code');
+   code.textContent=ref;p.append(title+' ',code);return p;
+ }));
+ el('older').disabled=index===0;el('newer').disabled=index===shown.length-1;
+ el('counter').textContent=(index+1)+' / '+shown.length;
+ el('scroll').scrollTop=0;
+ el('copy').querySelector('span').textContent='複製短答';
+}
+function refresh(keepId){
+ const terms=queryTerms();
+ items.classList.toggle('filtered',terms.length>0);
+ shown=qs.filter(q=>group===-1||(group===5?favorites.has(q.id):q.group===group))
+  .map(q=>({q,score:matchQuery(q,terms)})).filter(x=>x.score>=0)
+  .sort((a,b)=>b.score-a.score||a.q.id-b.q.id).map(x=>x.q);
+ updateTabs();
+ el('clear').hidden=!input.value;el('shortcut').hidden=!!input.value;
+ el('total').textContent=(terms.length?'搜尋結果':'題目清單')+' · '+shown.length+' 題';
+ const empty=!shown.length;
+ el('empty').hidden=!empty;el('reader').hidden=empty;el('index').hidden=empty;
+ if(empty){
+  const saved=group===5&&favorites.size===0;
+  el('empty').querySelector('h2').textContent=saved?'還沒有收藏的問題':'沒有符合的問題';
+  el('empty').querySelector('p').textContent=saved?'在答案右上方點選星號，就能集中複習。':group!==-1?'切換到全部問題，或換個關鍵字試試。':'試試「語音模型」、「滿位風險」或「P11」。';
+  el('reset').textContent=!saved&&group!==-1&&terms.length?'搜尋全部分類':'查看全部問題';
+  return;
+ }
+ const previous=items.scrollTop;
+ items.replaceChildren(...shown.map((q,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.className='choice';
+  b.innerHTML='<span class="num">'+label(q.id)+'</span><span class="name"></span>';
+  const name=b.lastElementChild;
+  name.textContent=q.title;
+  if(favorites.has(q.id))name.insertAdjacentHTML('beforeend',icon('fav'));
+  const s=document.createElement('span');s.className='preview';s.textContent=q.short;name.append(s);highlight(name);
+  b.onclick=()=>{goToReader();select(i)};
+  li.append(b);return li;
+ }));
+ items.scrollTop=keepId?previous:0;
+ select(Math.max(0,shown.findIndex(q=>q.id===keepId)),!!keepId);
+}
+function focusSearch(){leaveReader();input.focus();input.select()}
+input.addEventListener('input',()=>{leaveReader();refresh()});
+el('clear').onclick=()=>{input.value='';focusSearch();refresh()};
+el('reset').onclick=()=>{
+ if(group===-1||!favorites.size&&group===5)input.value='';
+ group=-1;leaveReader();refresh();el('tabs').scrollLeft=0;
+};
+el('favorite').onclick=()=>{
+ const q=shown[selected];
+ if(favorites.has(q.id))favorites.delete(q.id);else favorites.add(q.id);
+ try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{}
+ const keep=group===5?(shown[selected+1]||shown[selected-1]||q):q;
+ const prev=el('scroll').scrollTop;
+ refresh(keep.id);
+ if(group!==5)el('scroll').scrollTop=prev;
+ if(!shown.length)leaveReader();
+};
+el('copy').onclick=async()=>{
+ const text=shown[selected].short;
+ const status=el('copy').querySelector('span');
+ try{
+  await navigator.clipboard.writeText(text);
+  status.textContent='已複製';
+ }catch{
+  const range=document.createRange();range.selectNodeContents(el('quick'));
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  let copied=false;try{copied=document.execCommand('copy')}catch{}
+  status.textContent=copied?'已複製':'已選取，請複製';
+  if(copied)sel.removeAllRanges();
+ }
+ clearTimeout(copyTimer);copyTimer=setTimeout(()=>status.textContent='複製短答',2000);
+};
+el('older').onclick=()=>select(selected-1,true);
+el('newer').onclick=()=>select(selected+1,true);
+el('back').onclick=leaveReader;
+window.addEventListener('popstate',e=>document.body.classList.toggle('reading',Boolean(e.state?.reading&&shown.length)));
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='/'&&document.activeElement!==input&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  e.preventDefault();focusSearch();return;
+ }
+ if(e.key==='Escape'){
+  e.preventDefault();
+  if(document.body.classList.contains('reading'))leaveReader();
+  else if(input.value)el('clear').click();
+  else input.blur();
+  return;
+ }
+ if(!shown.length||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Enter'&&document.activeElement===input){
+  e.preventDefault();input.blur();goToReader();select(selected,true);
+ }
+ if((!mobile.matches||document.body.classList.contains('reading'))&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
+  e.preventDefault();select(selected+(e.key==='ArrowDown'?1:-1),true);
+ }
+});
+refresh();
+</script>
+</body>
+</html>

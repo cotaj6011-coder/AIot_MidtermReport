@@ -21,9 +21,9 @@ YouTube（新版 <10 分鐘，不公開，8:09，繁中字幕已驗證）：http
 附件清單：
 - 期末簡報（18 頁 2020 A–Z SOP 版）：ParkLens_第7組_A2Z重整版.pptx（或匿名公開版 智慧停車AI_Agent_期末報告.pptx）
 - 會議格式論文草稿（3 頁英文 IEEE 版）：ParkLens_Conference_Draft.pdf
-- DIC3 專案解析報告（8 頁繁中 V2 版）：ParkLens_DIC3_Report.pdf
+- DIC3 專案解析報告（9 頁繁中 V2 版）：ParkLens_DIC3_Report.pdf
 - A3 向量資訊圖表（V2 版）：ParkLens_Infographic.pdf / ParkLens_Infographic.png
-- 開發紀錄與協作對話：20261220_V2協作開發對話紀錄.md、20261220_V2改版開發摘要.md、20261205_Codex對話匯出.md
+- 完整跨工具開發對話紀錄（09/30–12/21 單一統整檔）：06_完整跨工具開發對話紀錄_0930-1221.md（對應倉庫 final/logs/20261221_ParkLens跨工具開發對話紀錄.md）
 - 可重現交接包：GitHub 內含 README.md、DESIGN.md、portable_model.json、src/domain_rules/、tools/ 一鍵重建腳本與 86 項自動化測試
 
 AI 使用說明：AI 協助程式重構、自動化測試、資料核對、圖表／簡報／報告／論文草稿編排及繁中語音合成；全組員均已檢視並須能說明架構、方法、結果與誠實限制。

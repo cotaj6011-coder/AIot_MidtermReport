@@ -16,7 +16,7 @@ ParkLens 是一個 **POC 概念驗證** 級別的智慧停車領域 AI Agent（�
 | 新北 6,155 萬筆實驗 | 原五方法比較與四個權重見 [實驗交接包](final/EXPERIMENT_HANDOVER.md)。清除跨邊界標籤後完成 [Purged 抽樣重訓與全測試集評估](final/evidence/new_taipei_purged_training.json)，排名完全一致 |
 | 論文／DIC3／資訊圖表 | 已同步更新為 V2：3 頁英文會議論文 [PDF](final/paper/ParkLens_Conference_Draft.pdf)、8 頁繁中 DIC3 報告 [PDF](final/report/ParkLens_DIC3_Report.pdf)、A3 向量資訊圖表 [PDF](final/infographic/ParkLens_Infographic.pdf)／[PNG](final/infographic/ParkLens_Infographic.png) |
 | 簡報（`< 20 頁`） | 已重整為 **18 頁 2020 A–Z SOP** 架構：公開匿名版 [智慧停車AI_Agent_期末報告.pptx](final/presentation/deliverables/智慧停車AI_Agent_期末報告.pptx)（已通過 `verify_no_names()`）；含姓名課堂繳交版保留於 gitignored `final/presentation/現場報告/` |
-| 影片（`< 10 分鐘`） | **已上傳 YouTube（不公開，8:10）**：[https://youtu.be/0dPewN87POY](https://youtu.be/0dPewN87POY)（本地檔：[ParkLens_Final_Presentation.mp4](final/video/ParkLens_Final_Presentation.mp4)＋153 段繁中 [SRT](final/video/ParkLens_Final_Presentation.srt)，待於後台補傳 `.srt` 字幕；已取代舊版 19:01 影片） |
+| 影片（`< 10 分鐘`） | **已上傳 YouTube（不公開，8:09）且繁中字幕實測正常**：[https://youtu.be/0dPewN87POY](https://youtu.be/0dPewN87POY)（`中文（台灣）` 軌道已啟用、18 個章節時間戳可點擊；已取代舊版 19:01 影片） |
 | 開發紀錄 | [12/05 對話匯出](final/logs/20261205_Codex對話匯出.md) ＋ [12/20 V2 改版開發摘要](final/logs/20261220_V2改版開發摘要.md)，總索引見 [開發紀錄彙整](final/logs/開發紀錄彙整.md) |
 | 自動化驗證 | **2026-12-20 通過 75 項 Python `unittest`＋11 項前端 `Vitest`（合計 86 項全過）**、TypeScript 型別檢查與 Vite 正式建置 |
 

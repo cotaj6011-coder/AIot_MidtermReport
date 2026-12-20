@@ -3,7 +3,7 @@
 新版影片已完成重製，長度 **08:09（489.723 秒）**，嚴格符合課程「小於 10 分鐘（`<10 min`）」規範，全面取代 12/05 舊版 19:01 超時影片。
 
 > [!NOTE]
-> **已上傳至 YouTube（不公開，顯示片長 `8:10`）**：[https://youtu.be/0dPewN87POY](https://youtu.be/0dPewN87POY)（影片 ID：`0dPewN87POY`，已同步寫入 `final/SUBMISSION_TEXT.txt` 與 `final/evidence/youtube_publication.json`）。影片處理與檢查皆無問題；**中文字幕尚未上傳**，建議至 YouTube Studio 該影片「字幕」頁手動上傳 [ParkLens_Final_Presentation.srt](ParkLens_Final_Presentation.srt)（選「含時間軸」）並點發布。
+> **已上傳至 YouTube（不公開，播放頁片長 `8:09`）並完成繁中字幕實測**：[https://youtu.be/0dPewN87POY](https://youtu.be/0dPewN87POY)（影片 ID：`0dPewN87POY`，已同步寫入 `final/SUBMISSION_TEXT.txt` 與 `final/evidence/youtube_publication.json`）。2026-12-20 實測確認可正常播放、說明欄 18 個時間戳可點擊跳轉，且 **`中文（台灣）` 繁體中文字幕軌道已啟用並於 `0:06`、`3:11` 正常同步顯示、無亂碼**。
 
 ## 新版影片規格（`ffprobe` 實測）
 

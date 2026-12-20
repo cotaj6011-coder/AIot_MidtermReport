@@ -33,14 +33,19 @@ def parse_nl_query(prompt: str, fallback_destination: dict[str, Any] | None = No
     destination, landmark_matched = _match_destination(text, fallback_destination)
     signals: list[str] = [f"目的地：{destination['label']}" + ("" if landmark_matched else "（沿用目前座標）")]
 
+    explicit_time_mentioned = False
     if re.search(r"60\s*分鐘|1\s*小時|一小時|1\s*hr", text, re.IGNORECASE):
         arrival_minutes = 60
+        explicit_time_mentioned = True
         signals.append("抵達：60 分鐘後（研究預測）")
     elif re.search(r"30\s*分鐘|半小時|0\.5\s*小時", text, re.IGNORECASE):
         arrival_minutes = 30
+        explicit_time_mentioned = True
         signals.append("抵達：30 分鐘後（研究預測）")
     else:
         arrival_minutes = 0
+        if re.search(r"現在|馬上|立刻|當下", text):
+            explicit_time_mentioned = True
         signals.append("抵達：現在（即時觀測）")
 
     if re.search(r"機車|摩托車|重機|scooter|motorcycle", text, re.IGNORECASE):
@@ -110,10 +115,13 @@ def parse_nl_query(prompt: str, fallback_destination: dict[str, Any] | None = No
             "vehicle_type": vehicle_type,
             "space_type": space_type,
             "walking_mode": walking_mode,
+            "require_available_now": arrival_minutes == 0,
             "top_k": 10,
         },
         "matched_signals": signals,
         "landmark_matched": landmark_matched,
+        "needs_destination_clarification": not landmark_matched and fallback_destination is None,
+        "explicit_time_mentioned": explicit_time_mentioned,
     }
 
 
@@ -145,7 +153,9 @@ def build_generative_ui_blocks(prompt: str, parsed: dict[str, Any], agent_payloa
         for item in recommendations
     )
 
-    if recommendations:
+    if agent_payload.get("agent_summary"):
+        summary_text = str(agent_payload["agent_summary"])
+    elif recommendations:
         lead = recommendations[0]
         lead_dist = (
             f"{lead['walking_route']['distance_km']:.2f} km 步行"
@@ -254,11 +264,15 @@ def build_generative_ui_blocks(prompt: str, parsed: dict[str, Any], agent_payloa
         })
     else:
         review = agent_payload.get("review_action") or {}
-        blocks.append({
+        followup = agent_payload.get("followup_question") or {}
+        hitl_block: dict[str, Any] = {
             "type": "hitl_recovery",
             "title": "證據不足／無符合條件候選（人工介入建議）",
-            "instruction": str(review.get("instruction") or "建議放寬搜尋半徑、預算或改查一般車格後再次送出。"),
+            "instruction": str(followup.get("question") or review.get("instruction") or "建議放寬搜尋半徑、預算或改查一般車格後再次送出。"),
             "reasons": list(agent_payload.get("rejected_reasons") or []),
-        })
+        }
+        if isinstance(followup.get("options"), list) and followup["options"]:
+            hitl_block["options"] = followup["options"]
+        blocks.append(hitl_block)
 
     return blocks

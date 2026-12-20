@@ -1,40 +1,43 @@
-# ParkLens：臺中資訊型 Agent／GIS 與新北分桶歷史預測比較
+# ParkLens：臺中智慧停車 AI Agent 與跨城歷史預測比較
 
-本專案包含臺中停車 Agent／GIS 與獨立的新北歷史預測比較。**2026-12-05 功能更新已完成並同步至公開 GitHub `main` 與 Render 部署流程：臺中 +30／+60 分鐘研究預測、校準滿位風險、預算／車種／特殊車格／步行路線及評估流程。** 臺中使用獨立訓練的輕量純 JSON 模型（`final/deployment/model/portable_model.json`，約 200 KB），沒有套用新北權重；資料條件尚未達 production Go，標示 `EXPERIMENTAL`。完整新增功能、重訓數據及限制見 [本次完成紀錄](final/IMPLEMENTATION_COMPLETION.md)，待辦追蹤見 [FINAL_TODO.md](FINAL_TODO.md)。
+ParkLens 是一個 **POC 概念驗證** 級別的智慧停車領域 AI Agent（聚焦臺中核心熱點與公開開放資料），以「**一鍵找附近車位 → 缺資訊／無解只問一題 → 遇滿保留條件改選 → 本機無個資隱性回饋閉環**」為核心互動，並支援繁體中文文字、語音與可收合的進階條件表單。臺中一般路邊車格另有 +30／+60 分鐘抵達滿位風險校準模型（`EXPERIMENTAL`，`production_go = false`）。新北 6,155 萬筆歷史資料僅用於獨立的離線基準實驗，絕不混用至臺中。
 
-目前已發布之 YouTube 影片、Conference Draft 論文、DIC3 報告與 24 頁 PPT 仍描述前一版（`prediction DISABLED`）；待同步更新後再統一繳交。本次程式碼通過 65 Python、3 前端測試與正式建置。
+**2026-12-20（V2 改版）狀態**　依 12/16 課堂老師反饋已完成 V2 重構（一鍵停車＋單題追問＋隱性回饋＋PDCA / Heartbeat QC 雙層閉環）、18 頁 2020 A–Z SOP 簡報、3 頁英文會議論文草稿、8 頁 DIC3 期末報告、A3 向量資訊圖表與 **08:09 新版專題影片**（`< 10 min`）。固定資料統計截止時間維持 `2026-12-05 13:21`（Asia/Taipei）。[GitHub main](https://github.com/cotaj6011-coder/AIot_MidtermReport) 目前遠端仍停在 `60aad9f`；[Render 公開 Demo](https://parklens-final-demo.onrender.com/) 預設重播固定快照，將於 push `main` 後自動同步 V2 前端。
 
-期末交付目標為 **2026-12-16 前完成**；第 7 組口頭報告為 12/16 第三順位，課程最終繳交截止為 12/26、不接受遲交、占 15%。本次使用既有資料與成果，不以蒐滿八週臺中歷史為交付前提。原八週與 coverage 門檻仍屬生產預測驗收，不代表已通過。
+第 7 組 [iLearning 期末作業](https://lms2020.nchu.edu.tw/course/homework/77283) 占 15%，**2026-12-26（六）23:59 截止**，由組長繳交，不接受遲交。無須再次上台報告，僅需完成上傳與推播。
 
-## 成果與交付入口
+## 成果與交付入口（V2 同步版）
 
 | 項目 | 現有證據與界線 |
 |---|---|
-| 臺中資訊型 Agent | 動態選擇路邊／路外工具、品質閘門、retry/replan、HITL、排序分解與 Trace 已實作 |
-| GIS 網站 | FastAPI＋React／TypeScript／Leaflet 已完成本機展示；含地圖、候選、品質與營運狀態 |
-| 更新與排程 | 有受限更新、observations、去重 raw、SQLite 備份及四個 Windows 工作；2026-11-12 曾實際啟用驗證，今日狀態應另查 |
-| 新北實驗 | 四個 RF／HGB 權重、五方法結果與獨立 [實驗交接包](final/EXPERIMENT_HANDOVER.md) 已完成雜湊驗證；不含全量重訓資料，僅為有條件可信的離線比較 |
-| 論文／DIC3 | Conference draft 4 頁、DIC3 解析 10 頁，DOCX／PDF 已產出並逐頁檢查通過 |
-| 簡報／資訊圖表／口試 | PPT 24 頁、A3 單頁 PDF／PNG、十題口試與三分鐘 Demo 流程已完成；見 [final/](final/README.md) |
-| 當次重驗／展示包 | 53 Python、2 前端 tests、build、8 個 replay 均符合預期；Source ZIP 乾淨解壓與全新 Windows Python 3.11 runtime 安裝／HTTP 驗證通過 |
-| 影片／紀錄 | [影片](final/video/ParkLens_Final_Presentation.mp4) **19:01.223**，24 頁＋4 段真實 Demo，全片解碼、字幕與抽幀驗證通過；[本次對話](final/logs/20261205_Codex對話匯出.md) 與 [紀錄彙整](final/logs/開發紀錄彙整.md) 已完成 |
-| GitHub／Demo | [既有 Repository](https://github.com/cotaj6011-coder/AIot_MidtermReport) `main` 已納入 2026-12-05 完整功能更新與輕量臺中 `portable_model.json`，並連動部署至 [Render 免費公開 Demo](https://parklens-final-demo.onrender.com/)；YouTube 不公開影片為 https://youtu.be/J015CCX04pM（前版 19:01，待精簡更新） |
+| V2 臺中 AI Agent／GIS | 預設收合 10 欄位表單，改以「一鍵找附近車位」啟動；缺地名不猜預設改拋 4 顆熱點鈕；無解僅問 1 題單選；遇滿位保留原條件排除改選；具本機無個資隱性回饋面板與 6 步導覽 |
+| 臺中風險校準實驗 | 1,227,836 筆有效觀測（361 路段），Isotonic 校準 ECE `0.0045`（+30m）／`0.0056`（+60m），匯出 200 KB `portable_model.json`；1,140 次查詢 +30m Top-1 有位率達 **96.28%**（距排 84.34%）；20 組故障消融驗證通過，見 [實驗紀錄](final/IMPLEMENTATION_COMPLETION.md) |
+| 擷取接口與排程 | 透過可抽換 Connector 解耦：**POC 採限速受控輪詢＋本地快取**，商轉介面預留 **Push / MQTT** 訂閱推播；具 SHA-256 內容去重、SQLite WAL 備份及 4 個 Windows 排程 |
+| 新北 6,155 萬筆實驗 | 原五方法比較與四個權重見 [實驗交接包](final/EXPERIMENT_HANDOVER.md)。清除跨邊界標籤後完成 [Purged 抽樣重訓與全測試集評估](final/evidence/new_taipei_purged_training.json)，排名完全一致 |
+| 論文／DIC3／資訊圖表 | 已同步更新為 V2：3 頁英文會議論文 [PDF](final/paper/ParkLens_Conference_Draft.pdf)、8 頁繁中 DIC3 報告 [PDF](final/report/ParkLens_DIC3_Report.pdf)、A3 向量資訊圖表 [PDF](final/infographic/ParkLens_Infographic.pdf)／[PNG](final/infographic/ParkLens_Infographic.png) |
+| 簡報（`< 20 頁`） | 已重整為 **18 頁 2020 A–Z SOP** 架構：公開匿名版 [智慧停車AI_Agent_期末報告.pptx](final/presentation/deliverables/智慧停車AI_Agent_期末報告.pptx)（已通過 `verify_no_names()`）；含姓名課堂繳交版保留於 gitignored `final/presentation/現場報告/` |
+| 影片（`< 10 分鐘`） | **已上傳 YouTube（不公開，8:10）**：[https://youtu.be/0dPewN87POY](https://youtu.be/0dPewN87POY)（本地檔：[ParkLens_Final_Presentation.mp4](final/video/ParkLens_Final_Presentation.mp4)＋153 段繁中 [SRT](final/video/ParkLens_Final_Presentation.srt)，待於後台補傳 `.srt` 字幕；已取代舊版 19:01 影片） |
+| 開發紀錄 | [12/05 對話匯出](final/logs/20261205_Codex對話匯出.md) ＋ [12/20 V2 改版開發摘要](final/logs/20261220_V2改版開發摘要.md)，總索引見 [開發紀錄彙整](final/logs/開發紀錄彙整.md) |
+| 自動化驗證 | **2026-12-20 通過 75 項 Python `unittest`＋11 項前端 `Vitest`（合計 86 項全過）**、TypeScript 型別檢查與 Vite 正式建置 |
 
-[DESIGN.md](DESIGN.md) 說明目前實作；[PROGRESS.md](PROGRESS.md) 記錄交付狀態；[FINAL_TODO.md](FINAL_TODO.md) 整理 12/16 報告與 12/26 繳交待辦；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容，其中舊版 Planned／當時測試數不代表目前狀態。
+[DESIGN.md](DESIGN.md) 說明目前 V2 架構與實作映射；[FINAL_TODO.md](FINAL_TODO.md) 與 [final/SUBMISSION_CHECKLIST.md](final/SUBMISSION_CHECKLIST.md) 記錄 12/26 上傳收尾狀態；[final/HANDOVER.md](final/HANDOVER.md) 提供移機與驗收清單。`proposal/` 與 `PHASE*_REPORT.md` 保留歷史內容。
 
-公開 GitHub 已納入核心程式碼、設定、測試、建置前端、官方兩來源固定快照與 200 KB 臺中 `portable_model.json`；大型新北／訓練模型權重（`models/`）、完整 raw、logs 與影片未公開推送。此文件中的相關產物連結是本機交付入口，不代表公開 Repository 含有這些檔案。
+公開 GitHub 已納入核心程式碼、設定、測試、官方兩來源固定快照與 200 KB 臺中 `portable_model.json`；大型新北／訓練模型權重（`models/`）、完整 raw 與大型 MP4 影片未公開推送。含組員姓名之簡報與預覽圖嚴格鎖於 gitignored `final/presentation/現場報告/`。
 
-影片驗證範圍見 [VIDEO_VALIDATION.md](final/video/VIDEO_VALIDATION.md)：Demo 於 16:35.300 起；287 段字幕採逐句近似時間，非逐字對齊。Trace 畫面只顯示標題與第一步頂端，未宣稱完整呈現所有步驟；音訊已完整解碼與量測，未全片人工聽審。
+### 一鍵重建 V2 交付物腳本（Agent Know-How 封裝）
+
+- 18 頁 A–Z 簡報（雙版＋姓名檢查）：`python tools/build_az_presentation.py`
+- 論文草稿＋DIC3 期末報告（雙份＋姓名檢查）：`python tools/build_final_documents.py`
+- A3 向量資訊圖表（PDF＋PNG）：`python tools/build_final_infographic.py`
+- 08:09 新版專題影片（`< 10 min` 守門＋字幕＋章節文案）：`python tools/build_final_video.py --rebuild-audio`
 
 ## 交付包快速重播
 
-GitHub 訪客可使用 **Code → Download ZIP** 取得新副本，解壓並進入專案根目錄後，直接依 [部署說明第 2 步](final/deployment/README.md) 建立 venv、安裝 runtime、啟動 Demo；公開副本已含 `demo_data` 與 `dist`，不必另取得下列內部 Source ZIP。
+GitHub 訪客可用 **Code → Download ZIP** 取得新副本，解壓後進入專案根目錄，依[部署說明](final/deployment/README.md)建立虛擬環境、安裝執行依賴並啟動 Demo。公開副本已含 `demo_data` 與 `dist`，無須另取 12/05 舊版 Source ZIP。
 
-[Source ZIP](final/deployment/release/ParkLens_Final_Source_20261205.zip) 已附前端建置檔與兩來源固定快照；[Snapshots ZIP](final/deployment/release/ParkLens_Frozen_Snapshots_20261205.zip) 可獨立檢查資料。依 [部署說明](final/deployment/README.md) 解壓到新目錄再啟動，不在正式資料目錄執行展示初始化。此包只有兩筆來源觀測，不是全量訓練資料包。
+12/05 的 [Source ZIP](final/deployment/release/ParkLens_Final_Source_20261205.zip) 與 [Snapshots ZIP](final/deployment/release/ParkLens_Frozen_Snapshots_20261205.zip) 保留供重播舊版，合計涵蓋路邊、路外各一筆觀測。舊 Source ZIP 未包含後續導覽與臺中研究模型。請在新目錄執行展示初始化，以免混用正式資料。
 
-本次除乾淨解壓驗證外，已在**全新、隔離的 Windows Python 3.11.9 venv** 從 PyPI 安裝展示 runtime，安裝與 `pip check` 通過；health、首頁、前端 JS 與路邊 replay 皆通過 HTTP 檢查。查詢前後 observation／payload／capture event 均維持兩筆，沒有新擷取；33 個 runtime 檔案與實測包雜湊一致。證據見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json) 與 [驗證說明](final/deployment/FRESH_ENVIRONMENT_VALIDATION.md)。
-
-這是**展示 runtime** 安裝驗證，不是全量訓練依賴重新安裝或重訓；本機 Docker engine 未測；Render 平台已完成 Docker 建置與部署，見 [公開驗證](final/deployment/render_public_validation.json)。[口試與三分鐘 Demo](final/ORAL_DEFENSE.md) 已對齊固定截止資料 **2026-12-05 13:21（Asia/Taipei）**。
+舊版在全新 Windows Python 3.11.9 虛擬環境通過安裝、`pip check`、首頁、JS 與重播查詢。查詢未新增觀測，33 個執行檔案的雜湊與當時的測試包一致。詳見[驗證紀錄](final/deployment/fresh_environment_validation.json)與[適用範圍](final/deployment/FRESH_ENVIRONMENT_VALIDATION.md)。測試未涵蓋完整訓練依賴、本機 Docker 或此後的程式變更。
 
 ## 安裝 Python 與 Node 依賴
 
@@ -63,13 +66,20 @@ Python 核對版本：FastAPI 0.121.3、httpx 0.28.1、Uvicorn 0.38.0、DuckDB 1
 
 ## 首次資料初始化與既有資料恢復
 
-Git 不包含大型歷史資料、SQLite、raw payload、模型權重與 `dist/`。只有原始碼的 checkout 不能直接視為可重現全部實驗。
+Git 包含展示用的 SQLite、兩份原始快照、已建置的 `web/frontend/dist/` 與臺中模型。全量歷史、正式環境 SQLite、完整 raw 及新北模型須另行取得。
 
 ### 臺中網站資料
 
-本機已有 `data/taichung_capture/capture.sqlite3` 與 `raw/`。移機重播應取得可信資料交付包，將 SQLite 與它引用的 raw 檔案一起恢復到相同相對目錄；單獨複製 SQLite 不足以載入快照。服務運作時應使用一致性備份交付 SQLite。
+本機已有 `data/taichung_capture/capture.sqlite3` 與 `raw/`。移機時需將 SQLite 一致性備份與引用的 raw 檔一起恢復至相同相對目錄。
 
-全新、沒有快照的環境可由以下 one-shot 命令建立資料庫與兩個來源的第一筆觀測；它會連線官方 API，但不安裝或啟動排程。本次文件整理**未執行**此擷取。
+後端從 `models/taichung/portable_model.json` 載入研究模型。Docker 建置時會自動複製。若在全新 Git 副本直接用 Python 啟動且需要模型，啟動前執行下列命令。沒有模型時服務仍可展示觀測值，模型狀態為 `DISABLED`。
+
+```powershell
+New-Item -ItemType Directory -Force -Path models/taichung | Out-Null
+Copy-Item -LiteralPath final/deployment/model/portable_model.json -Destination models/taichung/portable_model.json
+```
+
+若要建立獨立的即時資料庫，可在沒有快照的環境擷取兩個來源的第一筆觀測。下列命令會連線官方 API，不會啟動排程。
 
 ```powershell
 python tools/capture_taichung.py --source all --max-retries 2 --timeout 30
@@ -88,9 +98,9 @@ python tools/phase2_pipeline.py train
 python tools/phase2_pipeline.py benchmark-baselines
 ```
 
-以上是既有實驗的完整重建順序，會重建產物並重新訓練，**不是本次期末整理的必做步驟，也未於本次執行**。本次採用已存在的報告、Parquet 與四個權重；可信度限制見下文。網站不依賴新北資料或模型。
+以上命令會重建產物並重訓，網站展示無須執行。現行管線已排除跨越切分邊界的標籤，重跑結果可能與原版表格不同。另可用 `python -m tools.retrain_new_taipei` 重現下方的抽樣重訓。
 
-四個模型、registry、指標與小型處理報告已打包為 [Experiment Artifacts ZIP](final/deployment/release/ParkLens_Experiment_Artifacts_20261205.zip)，通過四權重與全部 ZIP 成員的雜湊／大小驗證；詳見 [EXPERIMENT_HANDOVER.md](final/EXPERIMENT_HANDOVER.md)。此包不含原始歷史、Parquet 或 SQLite，也未反序列化模型或重跑訓練。
+原版四個模型、registry、指標與小型處理報告已打包為 [Experiment Artifacts ZIP](final/deployment/release/ParkLens_Experiment_Artifacts_20261205.zip)，通過權重與 ZIP 成員的雜湊／大小驗證，詳見 [EXPERIMENT_HANDOVER.md](final/EXPERIMENT_HANDOVER.md)。此包不含原始歷史、Parquet、SQLite 或後續抽樣重訓的權重。
 
 ## 網站啟動與 Demo
 
@@ -105,9 +115,11 @@ python -m uvicorn web.backend.app:app --host 127.0.0.1 --port 8000
 
 開啟 <http://127.0.0.1:8000>；這是前景程序，`Ctrl+C` 停止。若既有排程服務已佔用 8000，直接使用該服務。既有 `tools/start_phase4_demo.ps1` 執行相同 Uvicorn 指令，並先確認 `dist/index.html` 存在。
 
-展示既有資料時，選擇**離線快照重播**；它不觸發官方停車 API 更新。地圖圖磚與地名搜尋仍需網路。畫面應保留歷史警語、Observed／Estimated／Unknown 分類及 prediction disabled。切換目前資料模式或手動更新可能觸發受限擷取；擷取時間不等於來源更新時間。
+點選「報告導覽模式」可查看六步操作說明。使用「離線快照重播展示」會保留歷史警語，停車資料不會更新。地圖圖磚、地名搜尋與選用的步行路線仍需要網路。
 
-不開網站也可重播 Agent；本次新增決策輸出集中於 `final/evidence/`：
+展示抵達風險時，請使用有持續擷取資料的本機服務，取消重播並查詢「30 分鐘後到台中市政府，找路邊低滿位風險車位」。預測限模型評估結束後、十分鐘內且無故障的路邊一般車格觀測。目前資料模式可能觸發受限擷取，擷取時間無法證明來源更新時間。
+
+也可從命令列重播 Agent 並保存決策紀錄。
 
 ```powershell
 New-Item -ItemType Directory -Force final/evidence | Out-Null
@@ -119,20 +131,18 @@ python tools/run_taichung_agent.py --replay-at-snapshot --query-file examples/ph
 ## Tests 與驗證
 
 ```powershell
-python tools/final_evidence.py python-tests
+python -m unittest discover -s tests
 Push-Location web/frontend
-npm.cmd test
+npm.cmd test -- --run
 npm.cmd run build
 Pop-Location
 ```
 
-2026-12-05 當次重驗：**53／53 Python tests、2／2 前端 tests、production build、8 個固定快照 replay 情境均符合預期**；本機 health 為 HTTP 200、database `ok`、prediction `DISABLED`。Python 命令使用原測試集，對正式 SQLite 採唯讀 guard，決策 log 寫入 `final/evidence/`。證據見 [VALIDATION.md](final/VALIDATION.md)。
+2026-12-20 已通過 **Python `unittest` 75／75、前端 `Vitest` 11／11（合計 86 項全過）、TypeScript 型別檢查與 Vite 正式建置**（含 `tests/test_agent_v2_upgrade.py` 與 `web/frontend/src/App.test.tsx` 中一鍵停車、遇滿排除改選、高鐵單題追問與隱性回饋權重適應測試）。
 
-8 個情境包含拒絕與無候選，不代表 8 次成功推薦。乾淨 Source ZIP 的 HTTP 驗證見 [deployment_validation.json](final/deployment/deployment_validation.json)，全新 runtime 安裝見 [fresh_environment_validation.json](final/deployment/fresh_environment_validation.json)。完整測試依賴的歷史資料與模型不全在小型展示包內；runtime 通過不代表全量重訓或本機 Docker 已測；公開 Demo 已另行驗證，課程提交尚未完成。
+12/05 的 [53 項 Python、2 項前端與 8 個重播案例](final/VALIDATION.md)、[65 項 Python／3 項前端](final/IMPLEMENTATION_COMPLETION.md)及 12/14 的 70／7 驗證紀錄均屬於歷史版本，供版本追溯參考。
 
-[YouTube 期末影片](https://youtu.be/J015CCX04pM)已發布為**不公開**；19:01，繁體中文字幕已發布，觀看頁實測可播放並顯示 720p。iLearning 繳交按鈕停用，須由第 7 組組長繳交，尚未提交。
-
-排程為已實作的運維能力，非 Demo 啟動前提。只讀狀態命令如下；本次不安裝、不啟用排程：
+查看本機 Windows 排程狀態可執行下列命令，固定快照展示不依賴排程。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/task_scheduler/status_all.ps1
@@ -142,8 +152,10 @@ powershell -ExecutionPolicy Bypass -File tools/task_scheduler/status_all.ps1
 
 | 資料／模型 | 來源與版本依據 | 使用範圍 |
 |---|---|---|
-| 臺中路邊 | [政府資料集 158166](https://data.gov.tw/dataset/158166)；端點在 `config/taichung_sources.json`；SQLite observation 時間與 payload SHA-256 識別快照 | 路格狀態聚合與資訊展示 |
-| 臺中路外 | [政府資料集 83931](https://data.gov.tw/dataset/83931)；同樣保存 observation／SHA-256 | 原始 RGB 燈號，不轉精確空位 |
+| 臺中路邊 | [政府資料集 158166](https://data.gov.tw/dataset/158166)，SQLite 觀測時間與 payload SHA-256 識別快照 | 路段聚合、一般車格抵達預測與滿位風險 |
+| 臺中路外 | [政府資料集 83931](https://data.gov.tw/dataset/83931)，端點見 `config/taichung_sources.json` | 保留原始 RGB 燈號，無精確空位數或抵達預測 |
+| 費率 | [路外官方費率](https://data.gov.tw/dataset/116052)與 `config/taichung_fee_catalog.json` | 路外配對 732 場，626 場可解析汽車時租。路邊一般汽車每小時 20 元為估算基準，實際依現場告示 |
+| 臺中模型 | [訓練紀錄](final/evidence/taichung_training_report.json)與 `final/deployment/model/portable_model.json` | 獨立訓練，來源更新時間仍無法查證 |
 | 新北歷史 | 本地月 ZIP；363 個有效 JSONL、61,550,068 筆；分桶資料時間範圍為 2025-05-02 15:30 至 2026-11-02 23:30（Asia/Taipei）；inventory／manifest 雜湊追溯 | 歷史比較，不外推臺中 |
 | Phase 2 四個模型 | `models/new_taipei/phase2/`；registry 記錄 RF／HGB 各兩個 horizon 的 SHA-256；入口 `tools/phase2_pipeline.py` | 離線比較；`predict.py` 先驗證雜湊 |
 | 舊外來模型 | `models/new_taipei/model.joblib`，來源與訓練版本未驗證 | 保持 UNVERIFIED，不載入、不計入比較 |
@@ -151,7 +163,7 @@ powershell -ExecutionPolicy Bypass -File tools/task_scheduler/status_all.ps1
 
 ## 新北結果與限制
 
-30／60 分鐘名稱指 **30 分鐘分桶後向後 1／2 桶**的目標；桶內取最後有效觀測。這不是相對任意即時查詢時刻的精確 +30／+60 分鐘承諾。共同 test 有 9,178,935 筆可配對樣本；以下合併兩個 horizon：
+以下是**原版 Phase 2 實驗**兩個預測時距的合併結果，共 9,178,935 筆可配對測試樣本。30／60 分鐘指 30 分鐘時間桶向後 1／2 桶，桶內取最後有效觀測。此定義不保證從任意查詢時間起算正好 30／60 分鐘。
 
 | 方法 | MAE | RMSE |
 |---|---:|---:|
@@ -161,12 +173,11 @@ powershell -ExecutionPolicy Bypass -File tools/task_scheduler/status_all.ps1
 | Historical Mean | 2.574218 | 6.863792 |
 | Historical Median | 2.609080 | 8.614173 |
 
-來源為 `processed/phase2/training_report.json` 與 `model_metrics.csv`。Persistence 整體 MAE 最佳；RF 僅整體 RMSE 較低，不宣稱 ML 全面改善，也不代表臺中 Agent 正在執行 Persistence 預測。
+原版結果見 [new_taipei_metrics.csv](final/evidence/new_taipei_metrics.csv)。Persistence 整體 MAE 最低，RF 的整體 RMSE 最低。兩者在不同指標下各有優勢。
 
-- 全域時間順序分割名義上為 60/20/20；保留的 validation split 未用於模型訓練或調參。
-- 稽核發現 4,966 筆 train label、5,047 筆 validation label 越過各自名義邊界。train label 仍早於 test 約兩個月；稽核未發現 test leakage，但尚未 purge／重訓。
+- 原版依全域時間順序切分 60／20／20，驗證集未用於訓練或調參。稽核發現 4,966 筆訓練、5,047 筆驗證標籤越過各自邊界，未發現測試資料洩漏。
+- [後續重訓](final/evidence/new_taipei_purged_training.json)排除上述標籤，每個時距抽取 50 萬筆訓練、10 萬筆驗證，並在完整測試集評估。兩個時距均由驗證集選出 Persistence。上表保留原版數值。
 - Test 規則網格有效觀測率只有 54.26%；評估又要求未來桶有觀測，有 missingness selection bias。30／60 分鐘測試列零變化比例為 85.35%／80.75%。
 - `202511` 空月、`202512` 損壞、`202608` 缺失均保留缺值，不補零、不造資料。
-- 臺中來源更新時間無法驗證；Haversine 是估計直線距離，費率與路外精確車位等欄位保留 Unknown。未驗證抵達時可用量、Top-k 成效改善或線上 SLA。
 
-完整設計見 [DESIGN.md](DESIGN.md)。期末論文與簡報使用上述口徑；歷史報告的「精確 +30／+60」應解讀為桶時間鍵匹配，不是即時服務保證。
+臺中模型的校準、歷史查詢與可用範圍見 [DESIGN.md](DESIGN.md)。臺中抵達後有位的觀測結果無法代表駕駛實際停入率或線上服務保證。

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import hmac
 import os
@@ -64,6 +65,10 @@ class AgentQuery(BaseModel):
     space_type: str = Field(default="general", pattern="^(general|accessible|family|electric)$")
     walking_mode: str = Field(default="straight_line", pattern="^(straight_line|pedestrian_route)$")
     previous_query_id: str | None = Field(default=None, pattern="^[a-f0-9]{16}$")
+    excluded_entity_keys: list[str] = Field(default_factory=list, max_length=20)
+    require_available_now: bool = False
+    preference_bias: str = Field(default="balanced", pattern="^(balanced|closer|more_spaces)$")
+    replan_reason: str | None = Field(default=None, max_length=200)
 
 
 class NaturalLanguageQuery(BaseModel):
@@ -72,6 +77,9 @@ class NaturalLanguageQuery(BaseModel):
     replay_at_snapshot: bool = False
     refresh_if_stale: bool = True
     previous_query_id: str | None = Field(default=None, pattern="^[a-f0-9]{16}$")
+    excluded_entity_keys: list[str] = Field(default_factory=list, max_length=20)
+    preference_bias: str = Field(default="balanced", pattern="^(balanced|closer|more_spaces)$")
+    require_explicit_destination: bool = False
 
 
 class RefreshRequest(BaseModel):
@@ -190,6 +198,40 @@ def operations_status() -> dict:
         raise HTTPException(status_code=503, detail=f"operations status unavailable: {type(error).__name__}") from error
 
 
+DESTINATION_CLARIFICATION_OPTIONS = [
+    {"id": "dest_yizhong", "label": "一中街商圈", "patch": {"destination": {"label": "一中街商圈", "lat": 24.1497, "lng": 120.6848}}},
+    {"id": "dest_parklane", "label": "勤美誠品綠園道", "patch": {"destination": {"label": "勤美誠品綠園道", "lat": 24.1510, "lng": 120.6638}}},
+    {"id": "dest_cityhall", "label": "臺中市政府", "patch": {"destination": {"label": "臺中市政府", "lat": 24.1618, "lng": 120.6466}}},
+    {"id": "dest_fengjia", "label": "逢甲夜市", "patch": {"destination": {"label": "逢甲夜市", "lat": 24.1790, "lng": 120.6466}}},
+]
+
+
+def _build_agent_summary(payload: dict, excluded_keys: list[str]) -> str:
+    recommendations = payload.get("recommendations") or []
+    if recommendations:
+        top = recommendations[0]
+        if top.get("walking_route"):
+            dist_text = f"{top['walking_route']['distance_km']:.2f} km 步行"
+        elif top["distance_km"] < 1.0:
+            dist_text = f"{int(round(top['distance_km'] * 1000))} 公尺"
+        else:
+            dist_text = f"{top['distance_km']:.2f} km"
+        if top["source_type"] == "roadside" and top.get("observed_available_spaces") is not None:
+            avail_text = f"剩 {top['observed_available_spaces']} 格"
+        else:
+            signal = (top.get("observed_status_signal") or {}).get("value") or "未知"
+            avail_text = f"燈號 {signal}"
+        prob = (top.get("future_availability") or {}).get("full_probability")
+        risk_text = f"、滿位風險 {prob * 100:.0f}%" if isinstance(prob, (int, float)) else ""
+        if excluded_keys:
+            return f"已排除 {len(excluded_keys)} 處已滿路段並保留原條件，改推「{top['display_name']}」（{dist_text}、{avail_text}{risk_text}）。"
+        alt_text = "與 1 個備選" if len(recommendations) > 1 else ""
+        return f"已選出首選「{top['display_name']}」（{dist_text}、{avail_text}{risk_text}）{alt_text}。"
+    if excluded_keys:
+        return f"排除 {len(excluded_keys)} 處已滿路段後，原條件內暫無其他合格車位；請從下方單項調整擇一確認。"
+    return "目前條件內無合格車位，請從下方單項調整擇一確認。"
+
+
 @app.post("/api/agent/query")
 def query_agent(request: AgentQuery) -> dict:
     selected_sources = ([request.parking_type] if request.parking_type != "any"
@@ -204,7 +246,10 @@ def query_agent(request: AgentQuery) -> dict:
         fee_catalog=FEE_CATALOG, predictor=PREDICTOR, walking_router=WALKING_ROUTER,
     )
     now = _snapshot_replay_time() if request.replay_at_snapshot else datetime.now(timezone.utc)
-    result = agent.run(request.model_dump(exclude={"replay_at_snapshot", "refresh_if_stale"}), now=now)
+    result = agent.run(
+        request.model_dump(exclude={"replay_at_snapshot", "refresh_if_stale", "replan_reason"}),
+        now=now,
+    )
     payload = asdict(result)
     payload["mode"] = "OFFLINE_SNAPSHOT_REPLAY" if request.replay_at_snapshot else "CURRENT_DATA_CHECK"
     payload["replay_disclaimer"] = (
@@ -215,6 +260,9 @@ def query_agent(request: AgentQuery) -> dict:
     payload["response_generated_at"] = datetime.now(timezone.utc).isoformat()
     payload["refresh"] = refresh
     payload["previous_query_id"] = request.previous_query_id
+    payload["excluded_entity_keys"] = list(request.excluded_entity_keys)
+    payload["preference_bias"] = request.preference_bias
+    payload["agent_summary"] = _build_agent_summary(payload, list(request.excluded_entity_keys))
     payload["review_action"] = ({"action": "revise_and_resubmit", "editable_fields": ["destination", "radius_km", "max_budget", "vehicle_type", "space_type"],
                                 "instruction": "調整條件後重新查詢；不會略過品質門檻。"}
                                if result.status != "ok" else None)
@@ -225,8 +273,55 @@ def query_agent(request: AgentQuery) -> dict:
 def query_agent_nl(request: NaturalLanguageQuery) -> dict:
     fallback = request.fallback_destination.model_dump() if request.fallback_destination else None
     parsed = parse_nl_query(request.prompt, fallback_destination=fallback)
+    if request.require_explicit_destination and parsed.get("needs_destination_clarification"):
+        payload: dict = {
+            "status": "clarification_required",
+            "intent": parsed["query"],
+            "recommendations": [],
+            "limitations": [],
+            "trace": [
+                {
+                    "stage": "nl_intent_parse",
+                    "prompt": request.prompt,
+                    "matched_signals": parsed["matched_signals"],
+                    "parsed_query": parsed["query"],
+                },
+                {
+                    "stage": "human_in_the_loop",
+                    "action": "request_destination_clarification",
+                    "reason": "missing explicit destination",
+                },
+            ],
+            "replans": 0,
+            "query_id": hashlib.sha256(request.prompt.encode("utf-8")).hexdigest()[:16],
+            "mode": "OFFLINE_SNAPSHOT_REPLAY" if request.replay_at_snapshot else "CURRENT_DATA_CHECK",
+            "replay_disclaimer": (
+                "離線歷史快照重播，僅供介面與決策流程展示；不是目前或抵達時可用車位。"
+                if request.replay_at_snapshot else None
+            ),
+            "rejected_reasons": [],
+            "response_generated_at": datetime.now(timezone.utc).isoformat(),
+            "refresh": None,
+            "previous_query_id": request.previous_query_id,
+            "excluded_entity_keys": list(request.excluded_entity_keys),
+            "preference_bias": request.preference_bias,
+            "agent_summary": "找不到你輸入的地點，請先選一個附近熱點或開啟定位。",
+            "followup_question": {
+                "kind": "destination_clarification",
+                "question": "請問要在哪裡附近找車位？",
+                "options": DESTINATION_CLARIFICATION_OPTIONS,
+            },
+            "review_action": None,
+            "parsed_query": parsed["query"],
+            "matched_signals": parsed["matched_signals"],
+        }
+        payload["ui_blocks"] = build_generative_ui_blocks(request.prompt, parsed, payload)
+        return payload
+
     agent_query = AgentQuery(
         **parsed["query"],
+        excluded_entity_keys=request.excluded_entity_keys,
+        preference_bias=request.preference_bias,
         replay_at_snapshot=request.replay_at_snapshot,
         refresh_if_stale=request.refresh_if_stale,
         previous_query_id=request.previous_query_id,

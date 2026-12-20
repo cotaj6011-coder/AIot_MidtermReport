@@ -1,5 +1,19 @@
 export type Destination = { label: string; lat: number; lng: number }
 
+export type PreferenceBias = 'balanced' | 'closer' | 'more_spaces'
+
+export type FollowupOption = {
+  id: string
+  label: string
+  patch: Record<string, unknown>
+}
+
+export type FollowupQuestion = {
+  kind: 'no_candidates_recovery' | 'arrival_time_check' | 'destination_clarification'
+  question: string
+  options: FollowupOption[]
+}
+
 export type Candidate = {
   entity_key: string
   display_name: string
@@ -38,6 +52,10 @@ export type AgentResponse = {
   response_generated_at: string
   refresh: RefreshResponse | null
   review_action?: { action: string; instruction: string } | null
+  agent_summary?: string
+  followup_question?: FollowupQuestion | null
+  excluded_entity_keys?: string[]
+  preference_bias?: PreferenceBias
 }
 
 export type RefreshSource = {
@@ -159,6 +177,7 @@ export type UIBlock =
       title: string
       instruction: string
       reasons: { scope: string; reason: string }[]
+      options?: FollowupOption[]
     }
 
 export type NLAgentResponse = AgentResponse & {

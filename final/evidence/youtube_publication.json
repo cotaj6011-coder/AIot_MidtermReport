@@ -1,18 +1,18 @@
 {
-  "verified_at_utc": "2026-12-05T08:44:46.190849+00:00",
-  "url": "https://youtu.be/J015CCX04pM",
-  "video_id": "J015CCX04pM",
-  "title": "ParkLens 智慧停車資訊 Agent｜第 7 組期末專題",
+  "verified_at_utc": "2026-12-20T14:56:01Z",
+  "url": "https://youtu.be/0dPewN87POY",
+  "video_id": "0dPewN87POY",
+  "title": "ParkLens 智慧停車 AI Agent｜第 7 組期末專題（V2・18 頁精簡版）",
   "visibility": "unlisted",
+  "video_language": "zh-TW",
   "subtitle_language": "zh-Hant",
-  "subtitles_published": true,
-  "watch_page_duration": "19:01",
-  "playback_verified_seconds": [
-    0,
-    3,
-    7
-  ],
-  "quality_menu": "auto (720p)",
-  "verification_scope": "Authenticated watch-page playback spot check; no complete online listening or signed-out playback test.",
+  "subtitles_published": false,
+  "subtitle_note": "Pending manual upload of final/video/ParkLens_Final_Presentation.srt in YouTube Studio subtitles tab.",
+  "watch_page_duration": "08:10",
+  "local_mp4_duration_seconds": 489.723,
+  "local_mp4_sha256": "914f30f3f807ece9ddd2ca6f0d7b47b513ddd8ba319354f219abd53193ee5473",
+  "previous_version_url": "https://youtu.be/J015CCX04pM",
+  "previous_version_note": "2026-12-05 old 19:01 version superseded by 0dPewN87POY (<10 min).",
+  "verification_scope": "Published unlisted in YouTube Studio; processing and copyright/content checks completed. Manual SRT upload and signed-out watch-page playback check still recommended.",
   "ilearning_submitted": false
 }

@@ -11,14 +11,14 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '[data-tour="nl-agent"]',
     title: '1. 自然語言指令與 Generative UI',
-    talkingPoint: '使用自然語言下達複合條件（目的地、抵達時間、預算、車種、步行距離），Agent 會自主拆解任務、調用工具並動態組裝決策視覺卡片，而非寫死單一表單。',
+    talkingPoint: '使用一句話或語音下達需求（例如「去一中街」），Agent 會自主拆解任務、調用工具並動態組裝決策視覺卡片，不需要填寫繁瑣表單。',
     hint: '可點選下方「執行示範指令」現場自動跑一次完整分析！',
   },
   {
     target: '[data-tour="control-panel"]',
     title: '2. 領域條件控制與研究開關',
-    talkingPoint: '支援 +30／+60 分鐘抵達預測、汽機車與身障／親子／電動車專用格隔離、官方費率預算上限，以及 Valhalla 實際步行路線與離線重播切換。',
-    hint: '自然語言解析出的條件會自動同步回左側表單，方便微調再送出。',
+    talkingPoint: '預設為「一鍵找附近車位」極簡入口，把 10 個領域參數（抵達預測、車種、特殊車格、預算、Valhalla 路線與離線重播）收合於進階抽屜中，並整合隱性回饋滿意度學習面板。',
+    hint: '自然語言解析或追問微調的條件會自動同步進進階面板，也可直接模擬偏好變化。',
   },
   {
     target: '[data-tour="quality-ops"]',
@@ -35,13 +35,13 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: '[data-tour="results-panel"]',
     title: '5. 證據分級排序與人工介入（HITL）',
-    talkingPoint: '每個候選都清楚標示 Observed／Estimated／Unknown 證據等級，顯示校準後滿位機率；若無符合條件者，Agent 拒絕猜測並引導人工放寬條件。',
-    hint: '點擊任一候選即可查看費率來源、排序權重分解與抵達風險預測。',
+    talkingPoint: '預設呈現「1 個首選＋1 個備選」與一句話理由，支援「這裡滿了，換下一個」有狀態改選，僅在無解或缺資訊時拋出單題極簡按鈕追問，並以隱性回饋評估模型滿意度。',
+    hint: '可試按首選卡片的「這裡滿了，換下一個」或「就停這裡」，觀察系統記憶排除與隱性回饋更新。',
   },
   {
     target: '[data-tour="trace-section"]',
     title: '6. 完整多步驟決策 Trace（可追溯性）',
-    talkingPoint: '展開 Trace 可逐一檢視意圖解析、工具調用、品質閘門篩選、領域規則與拒絕原因，確保每一次推薦都可稽核、可重現。',
+    talkingPoint: '展開 Trace 可逐一檢視意圖解析、任務排除狀態、工具調用、品質閘門篩選、領域規則與拒絕原因，確保每一次推薦都可稽核、可重現。',
     hint: '若尚未執行查詢，Trace 區塊將在第一次查詢完成後出現。',
   },
 ]

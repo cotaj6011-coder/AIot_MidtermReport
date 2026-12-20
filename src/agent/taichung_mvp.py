@@ -10,8 +10,14 @@ from pathlib import Path
 from typing import Callable
 
 from src.connectors.taichung_snapshot import Snapshot
-from src.domain_rules.taichung_ranking import haversine_km, rank_information_candidate
+from src.domain_rules.taichung_ranking import PREFERENCE_WEIGHTS, haversine_km, rank_information_candidate
 from src.domain_rules.taichung_constraints import budget_status
+
+RISK_PENALTY_WEIGHTS: dict[str, float] = {
+    "balanced": 0.3,
+    "more_spaces": 0.4,
+    "closer": 0.2,
+}
 
 
 @dataclass(frozen=True)
@@ -29,6 +35,9 @@ class Intent:
     vehicle_type: str = "car"
     space_type: str = "general"
     walking_mode: str = "straight_line"
+    excluded_entity_keys: tuple[str, ...] = ()
+    require_available_now: bool = False
+    preference_bias: str = "balanced"
 
 
 @dataclass(frozen=True)
@@ -48,6 +57,26 @@ class InformationAgentResult:
     trace: tuple[dict, ...]
     replans: int
     query_id: str
+    followup_question: dict | None = None
+
+
+def _parse_excluded_keys(raw: object) -> tuple[str, ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise ValueError("excluded_entity_keys must be a list of strings")
+    seen: list[str] = []
+    for item in raw:
+        key = str(item).strip()
+        if key and key not in seen:
+            seen.append(key)
+    return tuple(seen)
+
+
+def _format_distance_label(km: float) -> str:
+    if km < 1.0:
+        return f"{int(round(km * 1000))} 公尺"
+    return f"{km:.1f} 公里"
 
 
 def parse_intent(query: dict | str) -> Intent:
@@ -87,14 +116,19 @@ def parse_intent(query: dict | str) -> Intent:
     vehicle = str(data.get("vehicle_type", "car"))
     space = str(data.get("space_type", "general"))
     walking = str(data.get("walking_mode", "straight_line"))
+    excluded_keys = _parse_excluded_keys(data.get("excluded_entity_keys"))
+    require_available_now = bool(data.get("require_available_now", False))
+    preference_bias = str(data.get("preference_bias", "balanced"))
     if arrival not in {0, 30, 60}: raise ValueError("arrival_minutes must be 0, 30 or 60")
     if vehicle not in {"car", "motorcycle"}: raise ValueError("vehicle_type must be car or motorcycle")
     if space not in {"general", "accessible", "family", "electric"}: raise ValueError("unsupported space_type")
     if walking not in {"straight_line", "pedestrian_route"}: raise ValueError("unsupported walking_mode")
+    if preference_bias not in PREFERENCE_WEIGHTS: raise ValueError("unsupported preference_bias")
     return Intent(str(data.get("destination_label", "provided coordinates")), latitude, longitude,
                   radius, parking_type, float(data["max_budget"]) if data.get("max_budget") is not None else None,
                   float(walk) if walk is not None else None, max(1, min(20, int(data.get("top_k", 5)))),
-                  bool(data.get("require_known_fee", False)), arrival, vehicle, space, walking)
+                  bool(data.get("require_known_fee", False)), arrival, vehicle, space, walking,
+                  excluded_keys, require_available_now, preference_bias)
 
 
 class TaichungInformationAgent:
@@ -131,6 +165,8 @@ class TaichungInformationAgent:
             result = InformationAgentResult("human_review_required", None, (), (str(error),), tuple(trace), 0, query_id)
             self._write_log(result); return result
         trace.append({"stage": "intent", "action": "validated", "intent": asdict(intent)})
+        if intent.excluded_entity_keys:
+            trace.append({"stage": "session_state", "action": "exclude_reported_full", "excluded_entity_keys": list(intent.excluded_entity_keys)})
         selected_types = [intent.parking_type] if intent.parking_type != "any" else ["roadside", "offstreet"]
         plan = [tool for tool in self.registry.values() if tool.source_type in selected_types]
         plan.sort(key=lambda item: selected_types.index(item.source_type))
@@ -152,36 +188,104 @@ class TaichungInformationAgent:
             trace.append({"stage": "human_in_the_loop", "action": "abstain", "reason": "all selected sources failed"})
             result = InformationAgentResult("human_review_required", asdict(intent), (), ("No verified Taichung snapshot is available.",), tuple(trace), replans, query_id)
             self._cache[query_id] = result; self._write_log(result); return result
-        candidates: list[dict] = []
         limitations = {"Source update time and source freshness are UNVERIFIED.", "Distances are straight-line estimates, not walking-route distances.",
                        "Observed snapshot status is not arrival-time availability."}
         if intent.arrival_minutes: limitations.add("Arrival forecasts are experimental; availability does not guarantee parking success.")
+        valid_snapshots = self._validate_snapshots(snapshots, now, trace)
+        if intent.walking_mode == "pedestrian_route" and valid_snapshots:
+            limitations.discard("Distances are straight-line estimates, not walking-route distances.")
+            limitations.add("Pedestrian routes are checked for the nearest 20 eligible resources; provider failures are excluded.")
+        filtered, stats = self._filter_and_rank(valid_snapshots, intent, now, check_routes=True)
+        effective_radius = min(intent.radius_km, intent.max_walk_km) if intent.max_walk_km is not None else intent.radius_km
+        domain_step = {
+            "stage": "domain_rules",
+            "action": "filter_and_rank",
+            "input_candidates": stats["input_candidates"],
+            "within_constraints": len(filtered),
+            "effective_radius_km": effective_radius,
+            "unknown_fee_policy": "exclude" if intent.require_known_fee else "retain_with_warning",
+        }
+        if stats["excluded_count"]:
+            domain_step["excluded_count"] = stats["excluded_count"]
+        if stats["zero_space_filtered"]:
+            domain_step["zero_space_filtered"] = stats["zero_space_filtered"]
+        if intent.preference_bias != "balanced":
+            domain_step["preference_bias"] = intent.preference_bias
+        trace.append(domain_step)
+        if not filtered:
+            trace.append({"stage": "human_in_the_loop", "action": "no_candidate", "reason": "no verified candidate satisfies constraints"})
+            followup = self._suggest_followup(intent, valid_snapshots, "no_candidates", now)
+            result = InformationAgentResult("no_candidates", asdict(intent), (), tuple(sorted(limitations)), tuple(trace), replans, query_id, followup)
+        else:
+            trace.append({"stage": "decision", "action": "recommend_resources", "count": min(intent.top_k, len(filtered)), "prediction_used": any(item["future_availability"]["status"] == "EXPERIMENTAL" for item in filtered)})
+            followup = self._suggest_followup(intent, valid_snapshots, "ok", now)
+            result = InformationAgentResult("ok", asdict(intent), tuple(filtered[:intent.top_k]), tuple(sorted(limitations)), tuple(trace), replans, query_id, followup)
+        self._cache[query_id] = result; self._write_log(result); return result
+
+    def _validate_snapshots(self, snapshots: list[Snapshot], now: datetime, trace: list[dict] | None) -> list[tuple[Snapshot, list[str]]]:
+        valid: list[tuple[Snapshot, list[str]]] = []
         for snapshot in snapshots:
             age = max(0.0, (now.astimezone(timezone.utc) - snapshot.observed_at.astimezone(timezone.utc)).total_seconds() / 60)
             flags = list(snapshot.quality.get("flags", []))
-            if snapshot.source_updated_at is None and "source_timestamp_unavailable" not in flags: flags.append("source_timestamp_unavailable")
+            if snapshot.source_updated_at is None and "source_timestamp_unavailable" not in flags:
+                flags.append("source_timestamp_unavailable")
             if not snapshot.quality.get("valid", False):
-                trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "reject", "reason": "capture quality invalid"}); continue
+                if trace is not None:
+                    trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "reject", "reason": "capture quality invalid"})
+                continue
             threshold = self.source_max_age_minutes.get(snapshot.source, self.max_capture_age_minutes)
             if age > threshold:
-                trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "reject", "reason": "capture_stale", "capture_age_minutes": round(age, 2)}); continue
-            trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "pass_with_limitations", "capture_age_minutes": round(age, 2), "source_freshness": "UNVERIFIED", "flags": flags})
-            trace[-1]["capture_threshold_minutes"] = threshold
-            candidates.extend(self._roadside_candidates(snapshot, flags, intent) if snapshot.source == "roadside" else self._offstreet_candidates(snapshot, flags, intent))
+                if trace is not None:
+                    trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "reject", "reason": "capture_stale", "capture_age_minutes": round(age, 2)})
+                continue
+            if trace is not None:
+                trace.append({"stage": "quality_gate", "source": snapshot.source, "status": "pass_with_limitations", "capture_age_minutes": round(age, 2), "source_freshness": "UNVERIFIED", "flags": flags})
+                trace[-1]["capture_threshold_minutes"] = threshold
+            valid.append((snapshot, flags))
+        return valid
+
+    def _filter_and_rank(
+        self,
+        valid_snapshots: list[tuple[Snapshot, list[str]]],
+        intent: Intent,
+        now: datetime,
+        check_routes: bool = True,
+    ) -> tuple[list[dict], dict[str, int]]:
+        allowed_sources = {intent.parking_type} if intent.parking_type != "any" else {"roadside", "offstreet"}
+        candidates: list[dict] = []
+        for snapshot, flags in valid_snapshots:
+            if snapshot.source not in allowed_sources:
+                continue
+            candidates.extend(
+                self._roadside_candidates(snapshot, flags, intent)
+                if snapshot.source == "roadside"
+                else self._offstreet_candidates(snapshot, flags, intent)
+            )
         effective_radius = min(intent.radius_km, intent.max_walk_km) if intent.max_walk_km is not None else intent.radius_km
-        filtered = []
-        routes_checked = 0
-        if intent.walking_mode == "pedestrian_route":
+        excluded_set = set(intent.excluded_entity_keys)
+        if check_routes and intent.walking_mode == "pedestrian_route":
             candidates.sort(key=lambda item: haversine_km(intent.latitude, intent.longitude, item["latitude"], item["longitude"]))
-            limitations.discard("Distances are straight-line estimates, not walking-route distances.")
-            limitations.add("Pedestrian routes are checked for the nearest 20 eligible resources; provider failures are excluded.")
+        filtered: list[dict] = []
+        routes_checked = 0
+        excluded_count = 0
+        zero_space_filtered = 0
+        risk_weight = RISK_PENALTY_WEIGHTS.get(intent.preference_bias, 0.3)
         for candidate in candidates:
+            if candidate["entity_key"] in excluded_set:
+                excluded_count += 1
+                continue
+            if intent.require_available_now and candidate["source_type"] == "roadside":
+                if (candidate.get("observed_available_spaces") or 0) <= 0:
+                    zero_space_filtered += 1
+                    continue
             distance = haversine_km(intent.latitude, intent.longitude, candidate["latitude"], candidate["longitude"])
-            if distance > effective_radius: continue
+            if distance > effective_radius:
+                continue
             catalog = self.fee_catalog.get("entries", {}).get(candidate["entity_key"], {})
             fee = catalog.get("fees", {}).get(intent.vehicle_type, {"value": None, "evidence_class": "Unknown"})
             # Metadata joins must still identify the same official facility.
-            if catalog and catalog.get("name") != candidate["display_name"]: fee = {"value": None, "evidence_class": "Unknown"}
+            if catalog and catalog.get("name") != candidate["display_name"]:
+                fee = {"value": None, "evidence_class": "Unknown"}
             roadside_policy = self.fee_catalog.get("roadside_policy", {}) if candidate["source_type"] == "roadside" else {}
             fee_source = self.fee_catalog.get("source")
             if not catalog and roadside_policy:
@@ -195,41 +299,150 @@ class TaichungInformationAgent:
                 else {"value": None, "evidence_class": "Unknown"}
             )
             constraint = budget_status(fee, intent.max_budget)
-            if constraint == "OVER_BUDGET" or (constraint == "UNKNOWN_NOT_VERIFIED" and intent.require_known_fee): continue
+            if constraint == "OVER_BUDGET" or (constraint == "UNKNOWN_NOT_VERIFIED" and intent.require_known_fee):
+                continue
             route = None
-            if intent.walking_mode == "pedestrian_route":
-                if routes_checked >= 20: break
-                if self.walking_router is None: continue
+            if check_routes and intent.walking_mode == "pedestrian_route":
+                if routes_checked >= 20:
+                    break
+                if self.walking_router is None:
+                    continue
                 routes_checked += 1
                 route = self.walking_router(candidate["latitude"], candidate["longitude"], intent.latitude, intent.longitude)
-                if route is None or (intent.max_walk_km is not None and route["distance_km"] > intent.max_walk_km): continue
-            candidate = {**candidate, "distance_km": round(distance, 6), "distance_evidence_class": "Estimated",
-                         "walking_route": route, "vehicle_type": intent.vehicle_type, "space_type": intent.space_type,
-                         "fee": {**fee, "source": fee_source, "retrieved_at": self.fee_catalog.get("retrieved_at")},
-                         "business_hours": business_hours, "budget_constraint": constraint,
-                         "future_availability": self.predictor.predict(candidate, intent.arrival_minutes, now)
-                            if self.predictor and intent.arrival_minutes else self.prediction_interface()}
+                if route is None or (intent.max_walk_km is not None and route["distance_km"] > intent.max_walk_km):
+                    continue
+            candidate = {
+                **candidate,
+                "distance_km": round(distance, 6),
+                "distance_evidence_class": "Estimated",
+                "walking_route": route,
+                "vehicle_type": intent.vehicle_type,
+                "space_type": intent.space_type,
+                "fee": {**fee, "source": fee_source, "retrieved_at": self.fee_catalog.get("retrieved_at")},
+                "business_hours": business_hours,
+                "budget_constraint": constraint,
+                "future_availability": (
+                    self.predictor.predict(candidate, intent.arrival_minutes, now)
+                    if self.predictor and intent.arrival_minutes
+                    else self.prediction_interface()
+                ),
+            }
             if self.predictor and not intent.arrival_minutes:
                 candidate["future_availability"]["reason"] = "此查詢僅查看觀測；選擇 30 或 60 分鐘後抵達可要求研究預測。"
-            filtered.append(rank_information_candidate(candidate, effective_radius))
+            filtered.append(rank_information_candidate(candidate, effective_radius, preference_bias=intent.preference_bias))
             if route is not None:
-                ranked = rank_information_candidate({**candidate, "distance_km": route["distance_km"]}, effective_radius)
+                ranked = rank_information_candidate(
+                    {**candidate, "distance_km": route["distance_km"]},
+                    effective_radius,
+                    preference_bias=intent.preference_bias,
+                )
                 filtered[-1] = {**ranked, "distance_km": candidate["distance_km"]}
                 filtered[-1]["rank_explanation"]["distance_basis"] = "pedestrian_route"
             prediction = candidate["future_availability"]
             if prediction.get("status") == "EXPERIMENTAL":
-                filtered[-1]["rank_score"] -= .3 * prediction["full_probability"]
-                filtered[-1]["rank_explanation"]["arrival_risk_penalty"] = round(.3 * prediction["full_probability"], 4)
-        trace.append({"stage": "domain_rules", "action": "filter_and_rank", "input_candidates": len(candidates), "within_constraints": len(filtered),
-                      "effective_radius_km": effective_radius, "unknown_fee_policy": "exclude" if intent.require_known_fee else "retain_with_warning"})
+                penalty = round(risk_weight * prediction["full_probability"], 4)
+                filtered[-1]["rank_score"] = round(filtered[-1]["rank_score"] - risk_weight * prediction["full_probability"], 6)
+                filtered[-1]["rank_explanation"]["arrival_risk_penalty"] = penalty
         filtered.sort(key=lambda item: (-item["rank_score"], item["distance_km"], item["entity_key"]))
-        if not filtered:
-            trace.append({"stage": "human_in_the_loop", "action": "no_candidate", "reason": "no verified candidate satisfies constraints"})
-            result = InformationAgentResult("no_candidates", asdict(intent), (), tuple(sorted(limitations)), tuple(trace), replans, query_id)
+        return filtered, {
+            "input_candidates": len(candidates),
+            "excluded_count": excluded_count,
+            "zero_space_filtered": zero_space_filtered,
+        }
+
+    def _suggest_followup(
+        self,
+        intent: Intent,
+        valid_snapshots: list[tuple[Snapshot, list[str]]],
+        status: str,
+        now: datetime,
+    ) -> dict | None:
+        if status == "ok":
+            if intent.arrival_minutes == 0:
+                return {
+                    "kind": "arrival_time_check",
+                    "question": "現在就要停，還是等一下才到？",
+                    "options": [
+                        {"id": "arrive_30", "label": "30 分鐘後到（看滿位風險）", "patch": {"arrival_minutes": 30, "require_available_now": False}},
+                        {"id": "arrive_60", "label": "60 分鐘後到", "patch": {"arrival_minutes": 60, "require_available_now": False}},
+                    ],
+                }
+            return {
+                "kind": "arrival_time_check",
+                "question": "要改看現在當下空位嗎？",
+                "options": [
+                    {"id": "arrive_now", "label": "看現在即時空位", "patch": {"arrival_minutes": 0, "require_available_now": True}},
+                ],
+            }
+
+        if status != "no_candidates":
+            return None
+
+        options: list[dict] = []
+        probe_snapshots = list(valid_snapshots)
+        if intent.parking_type == "roadside":
+            if not any(snap.source == "offstreet" for snap, _ in probe_snapshots):
+                extra_snaps: list[Snapshot] = []
+                for tool in self.registry.values():
+                    if tool.source_type == "offstreet":
+                        try:
+                            extra_snaps.append(tool.fetch())
+                        except Exception:
+                            pass
+                probe_snapshots.extend(self._validate_snapshots(extra_snaps, now, trace=None))
+            off_hits, _ = self._filter_and_rank(probe_snapshots, replace(intent, parking_type="any"), now, check_routes=False)
+            if off_hits:
+                options.append({"id": "allow_offstreet", "label": "改看路外停車場", "patch": {"parking_type": "any"}})
+
+        effective_radius = min(intent.radius_km, intent.max_walk_km) if intent.max_walk_km is not None else intent.radius_km
+        for next_radius in (0.8, 1.5, 2.0, 3.0):
+            if next_radius <= effective_radius + 1e-6:
+                continue
+            expanded_intent = replace(
+                intent,
+                radius_km=max(intent.radius_km, next_radius),
+                max_walk_km=max(intent.max_walk_km, next_radius) if intent.max_walk_km is not None else next_radius,
+            )
+            radius_hits, _ = self._filter_and_rank(valid_snapshots, expanded_intent, now, check_routes=False)
+            if radius_hits:
+                options.append({
+                    "id": "expand_radius",
+                    "label": f"擴大到 {_format_distance_label(next_radius)}",
+                    "patch": {"radius_km": max(intent.radius_km, next_radius), "max_walk_km": next_radius},
+                })
+                break
+
+        if len(options) < 2 and intent.max_budget is not None and valid_snapshots:
+            bumped = float(int(round(intent.max_budget + 20)))
+            bumped_hits, _ = self._filter_and_rank(valid_snapshots, replace(intent, max_budget=bumped), now, check_routes=False)
+            if bumped_hits:
+                options.append({
+                    "id": "relax_budget",
+                    "label": f"預算放寬至 {int(bumped)} 元/時",
+                    "patch": {"max_budget": int(bumped)},
+                })
+            else:
+                no_budget_hits, _ = self._filter_and_rank(valid_snapshots, replace(intent, max_budget=None), now, check_routes=False)
+                if no_budget_hits:
+                    options.append({"id": "relax_budget", "label": "不限預算", "patch": {"max_budget": None}})
+
+        if len(options) < 2 and intent.excluded_entity_keys and valid_snapshots:
+            reset_hits, _ = self._filter_and_rank(valid_snapshots, replace(intent, excluded_entity_keys=()), now, check_routes=False)
+            if reset_hits:
+                options.append({"id": "reset_exclusions", "label": "重新納入已排除路段", "patch": {"excluded_entity_keys": []}})
+
+        if not options:
+            return None
+
+        radius_label = _format_distance_label(effective_radius)
+        if options[0]["id"] == "allow_offstreet":
+            question = f"{radius_label}內沒有符合條件的路邊車位，要改看路外停車場或擴大範圍嗎？" if len(options) > 1 else f"{radius_label}內沒有符合條件的路邊車位，要改看路外停車場嗎？"
+        elif options[0]["id"] == "expand_radius":
+            question = f"{radius_label}內沒有符合條件的車位，要放寬一項條件試試嗎？"
         else:
-            trace.append({"stage": "decision", "action": "recommend_resources", "count": min(intent.top_k, len(filtered)), "prediction_used": any(item["future_availability"]["status"] == "EXPERIMENTAL" for item in filtered)})
-            result = InformationAgentResult("ok", asdict(intent), tuple(filtered[:intent.top_k]), tuple(sorted(limitations)), tuple(trace), replans, query_id)
-        self._cache[query_id] = result; self._write_log(result); return result
+            question = "目前條件內找不到符合的車位，要調整哪一項條件？"
+
+        return {"kind": "no_candidates_recovery", "question": question, "options": options[:2]}
 
     @staticmethod
     def _roadside_candidates(snapshot: Snapshot, base_flags: list[str], intent: Intent | None = None) -> list[dict]:

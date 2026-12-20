@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
-import type { UIBlock } from '../types'
+import type { FollowupOption, UIBlock } from '../types'
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string
@@ -53,8 +53,8 @@ function describeSpeechError(code: string): string {
 }
 
 const PRESET_PROMPTS = [
+  '一中街附近現在停車',
   '30 分鐘後到台中市政府，找路邊低滿位風險車位',
-  '找台中市政府附近預算 40 元內路外停車場',
   '現在騎機車去逢甲夜市，500 公尺內停車',
 ]
 
@@ -67,6 +67,7 @@ type Props = {
   selectedEntityKey: string | null
   onSelectCandidate: (entityKey: string) => void
   onRelaxConstraints: () => void
+  onApplyFollowup?: (option: FollowupOption) => void
 }
 
 export default function GenerativeAgentPanel({
@@ -78,6 +79,7 @@ export default function GenerativeAgentPanel({
   selectedEntityKey,
   onSelectCandidate,
   onRelaxConstraints,
+  onApplyFollowup,
 }: Props) {
   const [collapsed, setCollapsed] = useState(false)
   const [listening, setListening] = useState(false)
@@ -342,9 +344,24 @@ export default function GenerativeAgentPanel({
                           ))}
                         </ul>
                       )}
-                      <button type="button" className="genui-relax-btn" onClick={onRelaxConstraints}>
-                        一鍵放寬表單條件（需再確認送出）
-                      </button>
+                      {block.options && block.options.length > 0 && onApplyFollowup ? (
+                        <div className="followup-options">
+                          {block.options.map(option => (
+                            <button
+                              key={option.id}
+                              type="button"
+                              className="followup-option-btn"
+                              onClick={() => onApplyFollowup(option)}
+                            >
+                              {option.label}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <button type="button" className="genui-relax-btn" onClick={onRelaxConstraints}>
+                          一鍵放寬表單條件（需再確認送出）
+                        </button>
+                      )}
                     </article>
                   )
                 }

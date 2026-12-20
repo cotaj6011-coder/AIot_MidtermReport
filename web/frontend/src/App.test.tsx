@@ -1,13 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import App, { describeRefresh } from './App'
+import { clearFeedbackState } from './lib/implicitFeedback'
 
 vi.mock('react-leaflet', () => ({
   MapContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   TileLayer: () => null, Circle: () => null, CircleMarker: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   Popup: ({ children }: { children: React.ReactNode }) => <div>{children}</div>, useMap: () => ({ flyTo: vi.fn() }),
 }))
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => { cleanup(); clearFeedbackState(true); vi.unstubAllGlobals() })
 
 test('renders evidence and safety labels', () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
@@ -252,4 +253,249 @@ test('auto-enables fixed snapshot replay when backend operations report fixed_sn
   render(<App />)
   const checkbox = screen.getByLabelText('離線快照重播展示') as HTMLInputElement
   await waitFor(() => expect(checkbox.checked).toBe(true))
+})
+
+function makeCandidate(overrides: Record<string, unknown>) {
+  return {
+    entity_key: 'roadside:S1',
+    display_name: '路段 S1',
+    source_type: 'roadside',
+    latitude: 24.15,
+    longitude: 120.68,
+    distance_km: 0.2,
+    rank_score: 0.9,
+    rank_explanation: { proximity_component: 0.6 },
+    observed_at: '2026-12-05T05:00:00+00:00',
+    source_freshness: 'UNVERIFIED',
+    availability_evidence_class: 'Observed',
+    observed_available_spaces: 2,
+    total_spaces: 10,
+    fee: { value: 20, evidence_class: 'Estimated', raw_text: '20元/時' },
+    business_hours: { value: '08:00–20:00', evidence_class: 'Observed' },
+    budget_constraint: 'WITHIN_BUDGET',
+    quality_flags: [],
+    future_availability: { status: 'DISABLED', evidence_class: 'Unknown', reason: 'now' },
+    walking_route: null,
+    ...overrides,
+  }
+}
+
+test('one-tap parking queries immediately when geolocation succeeds and asks single question when denied', async () => {
+  const fetch = vi.fn().mockImplementation((url: string) =>
+    url.includes('/api/agent/query')
+      ? Promise.resolve({
+          ok: true,
+          json: async () => ({
+            status: 'ok',
+            mode: 'CURRENT_DATA_CHECK',
+            replay_disclaimer: null,
+            recommendations: [makeCandidate({})],
+            limitations: [],
+            trace: [],
+            replans: 0,
+            query_id: 'aaaa111122223333',
+            rejected_reasons: [],
+            response_generated_at: '2026-12-05T05:00:00+00:00',
+            refresh: null,
+            agent_summary: '已選出首選「路段 S1」。',
+          }),
+        })
+      : Promise.reject(new Error('offline')),
+  )
+  vi.stubGlobal('fetch', fetch)
+
+  const getCurrentPosition = vi.fn((success: PositionCallback) => {
+    success({ coords: { latitude: 24.1497, longitude: 120.6848 } } as GeolocationPosition)
+  })
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition } })
+
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '📍 一鍵找附近車位' }))
+  await waitFor(() => expect(fetch.mock.calls.some(([url]) => url.includes('/api/agent/query'))).toBe(true))
+  const sent = JSON.parse(fetch.mock.calls.find(([url]) => url.includes('/api/agent/query'))![1].body)
+  expect(sent).toMatchObject({
+    destination: { label: '目前位置', lat: 24.1497, lng: 120.6848 },
+    arrival_minutes: 0,
+    require_available_now: true,
+    excluded_entity_keys: [],
+  })
+
+  cleanup()
+  const fetchDenied = vi.fn().mockRejectedValue(new Error('offline'))
+  vi.stubGlobal('fetch', fetchDenied)
+  const deniedGeo = vi.fn((_success: PositionCallback, error: PositionErrorCallback) => {
+    error({ code: 1, message: 'denied' } as GeolocationPositionError)
+  })
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: deniedGeo } })
+
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: '📍 一鍵找附近車位' }))
+  await screen.findByText('無法取得目前定位，請問要在哪裡附近找車位？')
+  expect(fetchDenied.mock.calls.some(([url]) => url.includes('/api/agent/query'))).toBe(false)
+})
+
+test('report full replans with excluded_entity_keys while preserving original constraints', async () => {
+  const fetch = vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
+    if (_url.includes('/api/agent/query')) {
+      const body = JSON.parse(String(init?.body ?? '{}'))
+      const excluded: string[] = body.excluded_entity_keys ?? []
+      const rec = excluded.includes('roadside:S1')
+        ? makeCandidate({ entity_key: 'roadside:S2', display_name: '路段 S2', distance_km: 0.35 })
+        : makeCandidate({ entity_key: 'roadside:S1', display_name: '路段 S1', distance_km: 0.20 })
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          status: 'ok',
+          mode: 'CURRENT_DATA_CHECK',
+          replay_disclaimer: null,
+          recommendations: [rec],
+          limitations: [],
+          trace: [],
+          replans: 0,
+          query_id: excluded.length ? 'bbbb111122223333' : 'aaaa111122223333',
+          rejected_reasons: [],
+          response_generated_at: '2026-12-05T05:00:00+00:00',
+          refresh: null,
+          excluded_entity_keys: excluded,
+          agent_summary: excluded.length ? '已排除 1 處已滿路段並保留原條件，改推「路段 S2」。' : '已選出首選「路段 S1」。',
+        }),
+      })
+    }
+    return Promise.reject(new Error('offline'))
+  })
+  vi.stubGlobal('fetch', fetch)
+
+  render(<App />)
+  fireEvent.change(screen.getByLabelText('預算上限（元／時）'), { target: { value: '30' } })
+  fireEvent.change(screen.getByLabelText('車格需求'), { target: { value: 'accessible' } })
+  fireEvent.click(screen.getByRole('button', { name: '尋找停車資源 →' }))
+  await screen.findByText('已選出首選「路段 S1」。')
+
+  fireEvent.click(screen.getByRole('button', { name: '🔄 這裡滿了，換下一個' }))
+  await screen.findByText('已排除 1 處已滿路段並保留原條件，改推「路段 S2」。')
+  const queryCalls = fetch.mock.calls.filter(([url]) => url.includes('/api/agent/query'))
+  const secondBody = JSON.parse(queryCalls[1][1].body)
+  expect(secondBody).toMatchObject({
+    max_budget: 30,
+    space_type: 'accessible',
+    excluded_entity_keys: ['roadside:S1'],
+    replan_reason: 'user_reported_full',
+  })
+  expect(screen.getByText('1 次回報已滿')).toBeInTheDocument()
+})
+
+test('single-click followup option updates only one constraint and preserves others', async () => {
+  const fetch = vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
+    if (_url.includes('/api/agent/query')) {
+      const body = JSON.parse(String(init?.body ?? '{}'))
+      if (body.parking_type === 'roadside') {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            status: 'no_candidates',
+            mode: 'CURRENT_DATA_CHECK',
+            replay_disclaimer: null,
+            recommendations: [],
+            limitations: [],
+            trace: [],
+            replans: 0,
+            query_id: 'cccc111122223333',
+            rejected_reasons: [],
+            response_generated_at: '2026-12-05T05:00:00+00:00',
+            refresh: null,
+            followup_question: {
+              kind: 'no_candidates_recovery',
+              question: '1.0 公里內沒有符合條件的路邊車位，要改看路外停車場嗎？',
+              options: [{ id: 'allow_offstreet', label: '改看路外停車場', patch: { parking_type: 'any' } }],
+            },
+          }),
+        })
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          status: 'ok',
+          mode: 'CURRENT_DATA_CHECK',
+          replay_disclaimer: null,
+          recommendations: [makeCandidate({ entity_key: 'offstreet:P1', display_name: '高鐵停車場', source_type: 'offstreet', observed_available_spaces: null })],
+          limitations: [],
+          trace: [],
+          replans: 0,
+          query_id: 'dddd111122223333',
+          rejected_reasons: [],
+          response_generated_at: '2026-12-05T05:00:00+00:00',
+          refresh: null,
+        }),
+      })
+    }
+    return Promise.reject(new Error('offline'))
+  })
+  vi.stubGlobal('fetch', fetch)
+
+  render(<App />)
+  fireEvent.change(screen.getByLabelText('停車類型'), { target: { value: 'roadside' } })
+  fireEvent.change(screen.getByLabelText('預算上限（元／時）'), { target: { value: '40' } })
+  fireEvent.click(screen.getByRole('button', { name: '尋找停車資源 →' }))
+
+  await screen.findByRole('button', { name: '改看路外停車場' })
+  fireEvent.click(screen.getByRole('button', { name: '改看路外停車場' }))
+  await screen.findByRole('button', { name: /高鐵停車場/ })
+
+  const queryCalls = fetch.mock.calls.filter(([url]) => url.includes('/api/agent/query'))
+  const retryBody = JSON.parse(queryCalls[1][1].body)
+  expect(retryBody).toMatchObject({ parking_type: 'any', max_budget: 40, radius_km: 1 })
+})
+
+test('implicit feedback ignores auto-selected top1, learns more_spaces after 3 manual alt clicks, and clears cleanly', async () => {
+  const nearFew = makeCandidate({ entity_key: 'roadside:NEAR', display_name: '近距少位路段', distance_km: 0.15, observed_available_spaces: 1 })
+  const farMany = makeCandidate({ entity_key: 'roadside:MANY', display_name: '稍遠多位路段', distance_km: 0.45, observed_available_spaces: 12 })
+
+  const fetch = vi.fn().mockImplementation((url: string) =>
+    url.includes('/api/agent/query')
+      ? Promise.resolve({
+          ok: true,
+          json: async () => ({
+            status: 'ok',
+            mode: 'CURRENT_DATA_CHECK',
+            replay_disclaimer: null,
+            recommendations: [nearFew, farMany],
+            limitations: [],
+            trace: [],
+            replans: 0,
+            query_id: 'eeee111122223333',
+            rejected_reasons: [],
+            response_generated_at: '2026-12-05T05:00:00+00:00',
+            refresh: null,
+          }),
+        })
+      : Promise.reject(new Error('offline')),
+  )
+  vi.stubGlobal('fetch', fetch)
+
+  render(<App />)
+  for (let i = 0; i < 3; i += 1) {
+    fireEvent.click(screen.getByRole('button', { name: '尋找停車資源 →' }))
+    await screen.findByRole('button', { name: /稍遠多位路段/ })
+    // Auto-select must NOT record any alternative switch yet
+    if (i === 0) {
+      expect(screen.getByText('0 次跳過首選')).toBeInTheDocument()
+    }
+    fireEvent.click(screen.getByRole('button', { name: /稍遠多位路段/ }))
+  }
+
+  expect(screen.getByText('3 次跳過首選')).toBeInTheDocument()
+  expect(screen.getByText(/目前排序：偏好空位多／低風險/)).toBeInTheDocument()
+
+  // Next query should transmit preference_bias: 'more_spaces'
+  fireEvent.click(screen.getByRole('button', { name: '尋找停車資源 →' }))
+  await waitFor(() => {
+    const queryCalls = fetch.mock.calls.filter(([url]) => url.includes('/api/agent/query'))
+    expect(queryCalls.length).toBeGreaterThanOrEqual(4)
+  })
+  const fourthBody = JSON.parse(fetch.mock.calls.filter(([url]) => url.includes('/api/agent/query'))[3][1].body)
+  expect(fourthBody.preference_bias).toBe('more_spaces')
+
+  // Clear resets inferred bias back to balanced
+  fireEvent.click(screen.getByRole('button', { name: '清除紀錄' }))
+  await waitFor(() => expect(screen.getByText(/目前排序：均衡預設/)).toBeInTheDocument())
 })

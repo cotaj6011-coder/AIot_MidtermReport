@@ -352,7 +352,7 @@ def build_paper(paper_fig: Path) -> Path:
     )
     p(
         d,
-        "Keywords: smart parking, domain AI agent, probability calibration, implicit feedback, open data quality, time-series benchmark",
+        "Index Terms—smart parking, domain AI agent, probability calibration, implicit feedback, open data quality, time-series benchmark",
         bold=True,
         size=8.2,
     )
@@ -387,12 +387,12 @@ def build_paper(paper_fig: Path) -> Path:
         d,
         ["Reference", "Core Approach", "Limitation / Cost", "ParkLens Design Choice"],
         [
-            ["Cao et al. [4]", "Attention dynamic graph", "Needs full topology & long logs", "Lightweight tree + isotonic calibration"],
-            ["Nezhadettehad [5]", "Bayesian NN uncertainty", "Selective abstention lowers coverage", "Transparent hard gates + ECE < 0.006"],
-            ["Piccialli et al. [6]", "City digital twin", "Requires proprietary HW feeds", "Open-data single-trip decision agent"],
-            ["Hu et al. [7]", "Implicit-feedback MF", "Cold-start & negative ambiguity", "Local tradeoff counter, zero PII"],
-            ["Joachims et al. [8]", "Counterfactual click debias", "Needs propensity estimation", "Exclude auto-select; track rank/impression"],
-            ["Stolfi [9] / Gov [1–3]", "Open parking feeds", "Varied schemas & timestamps", "Four-tier evidence & UNVERIFIED flags"],
+            ["Cao et al. (2025) [4]", "Attention dynamic graph", "Needs topology & long logs", "Lightweight tree + isotonic cal."],
+            ["Nezhadettehad (2025) [5]", "Bayesian NN uncertainty", "Abstention lowers coverage", "Hard gates + ECE < 0.006"],
+            ["Piccialli et al. (2025) [6]", "City digital twin", "Needs proprietary HW feeds", "Open-data single-trip agent"],
+            ["Hu et al. (2008) [7]", "Implicit-feedback MF", "Cold-start & neg. ambiguity", "Local tradeoff counter, zero PII"],
+            ["Joachims et al. (2017) [8]", "Counterfactual click debias", "Needs propensity estimation", "Exclude auto-select; log rank"],
+            ["Stolfi (2017) [9] / Gov [1–3]", "Open parking feeds", "Varied schemas & timestamps", "Four-tier evidence & UNVERIFIED"],
         ],
         widths=[0.92, 0.90, 0.92, 0.88],
         paper=True,
@@ -407,7 +407,7 @@ def build_paper(paper_fig: Path) -> Path:
     d.add_heading("A. Decoupled Acquisition, Storage & POC-to-Commercial Interface", 2)
     p(
         d,
-        "Acquisition, backup, and web serving execute as decoupled processes. Source connectors normalize heterogeneous APIs and store deduplicated raw JSON payloads by SHA-256 hash inside SQLite WAL, keeping raw payloads, observations, and failure events distinct. Because public government portals expose REST endpoints without public push webhooks [1–3], our POC adopts rate-limited controlled polling with local caching to protect upstream servers. Crucially, the ingestion layer is abstracted behind a swappable Connector interface so future POS/POB commercial deployments can seamlessly plug in subscription-based Push or MQTT event streams (e.g., transit/TDX-style brokers) without altering downstream quality gates or agent logic.",
+        "Acquisition, backup, and web serving execute as decoupled processes organized into a five-layer AI agent stack (L1 sensing & open data, L2 callable tools, L3 memory & state, L4 reasoning & calibrated ranking, L5 multimodal interaction). Source connectors normalize heterogeneous APIs and store deduplicated raw JSON payloads by SHA-256 hash inside SQLite WAL, keeping raw payloads, observations, and failure events distinct. Because public government portals expose REST endpoints without public push webhooks [1–3], our POC adopts rate-limited controlled polling with local caching to protect upstream servers. Crucially, the ingestion layer is abstracted behind a swappable Connector interface so future POS/POB commercial deployments can seamlessly plug in subscription-based Push or MQTT event streams (e.g., transit/TDX-style brokers) without altering downstream quality gates or agent logic.",
     )
     d.add_heading("B. Stateful One-Tap Agent, Minimal Follow-Up & Implicit Feedback", 2)
     p(
@@ -622,22 +622,22 @@ def build_report() -> Path:
     )
 
     # 三、Related Work
-    d.add_heading("三、Related Work：5 篇關鍵文獻比較與設計取捨", 1)
+    d.add_heading("三、Related Work：5 篇關鍵文獻完整比較表（Article Summary Table）", 1)
     p(
         d,
-        "本專題同時涵蓋「停車預測／數位分身」與「隱性回饋／點擊偏差修正」兩大文獻脈絡，避免閉門造車並明確界定不重造深度網路的工程取捨。",
+        "本專題兼顧 AI 技術與領域知識（1/2 停車預測／數位分身 ＋ 1/2 隱性回饋／點擊偏差修正），以下依課程規範彙整年份、問題與領域／資料集、AI 核心方法、關鍵發現與限制及本組取捨。",
     )
     table(
         d,
-        ["文獻", "核心方法", "限制或導入成本", "ParkLens 取捨"],
+        ["文獻與年份", "問題與領域／資料集", "AI 核心方法", "關鍵發現與限制", "ParkLens 取捨"],
         [
-            ["Cao et al. (2025) [4]", "注意力機制＋動態圖預測路邊空位與尋位時間", "需完整路段拓樸與長期連續序列", "採輕量決策樹＋Isotonic 校準，易追查排序變化"],
-            ["Nezhadettehad et al. (2025) [5]", "貝氏神經網路估計不確定性與選擇性預測", "拒絕低信心樣本會縮小推薦覆蓋率", "採透明硬性品質閘門＋可解釋滿位機率校準"],
-            ["Piccialli et al. (2025) [6]", "城市級數位分身整合感測與政策預測", "高度依賴硬體設備與跨系統授權資料", "聚焦公開開放資料之單次駕駛停車決策"],
-            ["Hu et al. (2008) [7]", "隱性回饋信心加權協同過濾", "冷啟動問題且未點選負向語意不明", "採單機規則統計有效取捨，零資料外洩"],
-            ["Joachims et al. (2017) [8]", "反事實加權修正曝光位置偏差", "須先可靠估計各名次觀察機率", "記錄曝光名次並排除系統自動預選，先控偏差"],
+            ["Cao et al.\n(2025) [4]", "路邊空位預測與尋位時間／城市路網感測序列", "注意力機制＋動態圖神經網路", "空間連動可降尋位成本；但需完整拓樸與長期連續觀測", "採輕量決策樹＋Isotonic 校準，易追查排序變化"],
+            ["Nezhadettehad\n(2025) [5]", "低品質與雜訊下佔用率預測／城市停車資料", "貝氏神經網路（雙重不確定性）", "可辨識低信心樣本；但過度拒推會縮小服務覆蓋範圍", "透明硬性品質閘門＋可解釋滿位機率校準"],
+            ["Piccialli et al.\n(2025) [6]", "城市級停車管理與需求預估／跨系統感測資料", "數位分身＋時空需求預測框架", "利於政策與區域模擬；但高度依賴硬體建置與跨單位授權", "聚焦公開開放資料之單次駕駛停車決策"],
+            ["Hu et al.\n(2008) [7]", "無顯式評分下之個人偏好學習／隱性行為日誌", "信心加權隱性回饋矩陣分解", "免填問卷即可建模；但具冷啟動且未點選負向原因不明", "採單機規則統計有效取捨，零資料外洩"],
+            ["Joachims et al.\n(2017) [8]", "排序點擊位置偏差校正／搜尋與推薦互動日誌", "反事實逆傾向加權（IPS）排序", "可修正高名次先被看見偏差；但須先可靠估計觀察機率", "記錄名次並排除自動預選 Rank #1 先控偏差"],
         ],
-        widths=[1.55, 1.95, 1.60, 1.60],
+        widths=[1.05, 1.50, 1.35, 1.55, 1.25],
     )
 
     # 四、5 cores & 3 trade-offs
@@ -686,6 +686,30 @@ def build_report() -> Path:
         "③ 多源擷取與品質閘門（可抽換 Connector＋SQLite WAL；POC 以限速受控輪詢運作，商轉預留訂閱制 Push/MQTT 介面，不與老師主張的理想即時推播架構衝突）；"
         "④ 風險校準與規則引擎（200 KB portable_model.json、0 格過濾、專用車格隔離、Valhalla 實際步行與動態權重排序）；"
         "⑤ 隱性回饋與 Agent 自進化閉環（前端即時偏好調整＋後台 PDCA / Heartbeat QC 漂移巡檢觸發離線重訓與 86 項測試回歸）。",
+    )
+    d.add_heading("5.1 五層級 AI Agent 架構對照（L1–L5）與一中街實例流向", 2)
+    table(
+        d,
+        ["架構層級", "ParkLens 對應元件與職責", "一中街滿位改選實例（L1 → L5）"],
+        [
+            ["L1 感知與 OpenData 層", "臺中開放資料 158166 / 83931 / 116052、Valhalla OSM、可抽換 Connector（POC 受控輪詢／預留 Push）", "載入一中街周邊最新路邊剩餘格與路外 RGB 燈號快照（標註 UNVERIFIED）"],
+            ["L2 工具與行動層", "roadside_snapshot、offstreet_snapshot、pedestrian_routes、taichung_prediction（200 KB JSON）", "Agent 平行調用快照工具與校準滿位風險推論，取得候選與步行距離"],
+            ["L3 記憶與狀態管理層", "任務條件記憶、excluded_entity_keys、SQLite WAL 去重、localStorage 匿名隱性回饋", "首選遭回報滿位後將 0544401 寫入排除清單，保留預算與步行限制"],
+            ["L4 推理、規劃與決策層", "品質閘門、0 格過濾、單項最小放寬試算、Isotonic 風險＋偏好權重排序、PDCA 巡檢", "排除 0 格與 0544401 後重算排序，選定 302m 外剩 9 格之 0544402"],
+            ["L5 互動與多模態輸出層", "一鍵找附近車位、繁中語音、Generative UI 視圖、1 首選＋1 備選卡、單題追問與 8 步 Trace", "更新首選推薦卡、呈現改推理由並記錄曝光（不誤計自動選中）"],
+        ],
+        widths=[1.55, 2.75, 2.40],
+    )
+    d.add_heading("5.2 AI 技術成功路徑與進階演進（Success Path）", 2)
+    table(
+        d,
+        ["演進階段", "核心 AI 與系統技術", "驗證定位與對應條件"],
+        [
+            ["Stage 1：透明基準與閘門", "Persistence 基準、SHA-256 去重、四級證據標示、硬性規則與重試／降級", "奠定防幻覺底線，杜絕低品質資料誤導（已上線）"],
+            ["Stage 2：POC 校準與回饋", "Decision Tree＋Isotonic 校準、一鍵＋單題追問、本機匿名隱性回饋與 PDCA 巡檢", "臺中 +30m Top-1 達 96.28%、ECE 0.0045（已完成 POC 驗證）"],
+            ["Stage 3：POS / POB 進階技術", "ST-GNN 跨路段時空圖、反事實 IPS 點擊去偏、訂閱制 Push/MQTT 與線上 A/B 重訓", "待累積跨季連續序列並取得來源推播授權後導入（Future Work）"],
+        ],
+        widths=[1.65, 2.85, 2.20],
     )
 
     # 六、雙城實驗結果

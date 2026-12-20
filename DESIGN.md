@@ -31,6 +31,16 @@ flowchart LR
 
 ① 前端收合 10 欄位表單提供一鍵啟動與單題追問；② Agent 核心維護任務條件、`excluded_entity_keys` 與決策 Trace；③ 擷取層採可抽換 Connector 解耦（**POC 採限速受控輪詢保護政府 REST 來源，商轉預留訂閱制 Push / MQTT 推播介面**）；④ 規則與校準模型負責硬性過濾與風險排序；⑤ 雙層閉環兼顧即時偏好調權重與後台 PDCA / Heartbeat QC 漂移巡檢。新北分支僅作獨立離線基準。
 
+### 五層級 AI Agent 架構映射（L1–L5）與一中街實例流向
+
+| 層級 | ParkLens 對應元件與職責 | 一中街滿位改選實例（L1 → L5） |
+|---|---|---|
+| **L1 感知與 OpenData** | 臺中開放資料 `158166` / `83931` / `116052`、Valhalla OSM、可抽換 Connector（POC 受控輪詢／預留 Push） | 載入一中街周邊路邊剩餘格與路外 RGB 燈號快照（標註 `UNVERIFIED`） |
+| **L2 工具與行動** | `roadside_snapshot`、`offstreet_snapshot`、`pedestrian_routes`、`taichung_prediction`（200 KB JSON） | Agent 調用快照工具與校準滿位風險推論，取得候選與步行距離 |
+| **L3 記憶與狀態管理** | 任務條件記憶、`excluded_entity_keys`、SQLite WAL 去重、`localStorage` 匿名隱性回饋 | 首選遭回報滿位後將 `0544401` 寫入排除清單，保留預算與步行限制 |
+| **L4 推理、規劃與決策** | 品質閘門、0 格過濾、單項最小放寬試算、Isotonic 風險＋偏好權重排序、PDCA 巡檢 | 排除 0 格與 `0544401` 後重算排序，選定 302m 外剩 9 格之 `0544402` |
+| **L5 互動與多模態輸出** | 一鍵找附近車位、繁中語音、Generative UI 視圖、1 首選＋1 備選卡、單題追問與 8 步 Trace | 更新首選推薦卡、交代改推理由並記錄曝光（不誤計自動選中） |
+
 ## 3. Components and Implementation Mapping
 
 | 元件 | 責任 | 實作位置 |
